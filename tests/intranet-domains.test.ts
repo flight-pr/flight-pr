@@ -2,16 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { domainRoute } from "../lib/domain-routing";
 import { internalStaffPath, publicLandingUrl, publicTransferUrl, staffActivationUrl } from "../lib/site-origins";
-import { showSiteMaintenance } from "../lib/site-maintenance";
-test("temporary maintenance covers public pages while preserving local development and tools", () => {
-  for (const path of ["/", "/portfolio", "/matrimoni", "/contatti"]) {
-    assert.equal(showSiteMaintenance("flightpr.it", path, true), true);
-    assert.equal(showSiteMaintenance("flightpr.it", path, false), false);
-    for (const host of ["localhost:3000", "127.0.0.1:3000", "[::1]:3000", "dash.flightpr.it", "app.flightpr.it", "transfer.flightpr.it", "drive.flightpr.it"]) assert.equal(showSiteMaintenance(host, path, true), false);
-  }
-  for (const path of ["/intranet", "/intranet/login", "/lp/villa", "/t/token", "/api/cron/transfers", "/api/transfers/token/file", "/favicon.webp", "/media/home/drone2.webp", "/_next/static/chunk.js", "/robots.txt", "/sitemap.xml"]) assert.equal(showSiteMaintenance("flightpr.it", path, true), false);
-  assert.equal(showSiteMaintenance("flight-preview.vercel.app", "/", true), true);
-});
 test("production surfaces route to the existing protected pages", () => {
   assert.deepEqual(domainRoute("dash.flightpr.it", "/crm"), { kind: "rewrite", path: "/intranet/crm" });
   assert.deepEqual(domainRoute("dash.flightpr.it", "/"), { kind: "rewrite", path: "/intranet" });

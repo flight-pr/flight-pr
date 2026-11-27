@@ -1,0 +1,63 @@
+.button {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 400;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--orange);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--orange);
+  box-shadow: 0 6px 24px #0004;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color .2s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.icon { display: block; flex: none; width: 28px; height: 28px; background: currentColor; mask: url("/whatsapp.svg") center / contain no-repeat; }
+.label {
+  max-width: 0;
+  margin-right: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width .25s ease, margin-right .25s ease, opacity .2s ease;
+}
+
+.button:focus-visible { color: var(--orange); outline: 2px solid var(--amber); outline-offset: 4px; }
+.button:focus-visible::before { opacity: 0; }
+.button:focus-visible .label { max-width: 190px; margin-right: 12px; opacity: 1; }
+
+@media (hover: hover) {
+  .button:hover { color: var(--orange); }
+  .button:hover::before { opacity: 0; }
+  .button:hover .label { max-width: 190px; margin-right: 12px; opacity: 1; }
+}
+
+/* Keep the local annotation tools above the contact button. */
+:global(.site-annotation-toolbar) { bottom: 94px !important; }
+/* The wizard reserves a dedicated slot in its footer for this contact. */
+.contactPage { bottom: max(14px, env(safe-area-inset-bottom)); right: max(18px, env(safe-area-inset-right)); }
+.contactPage .label { position: absolute; bottom: calc(100% + 10px); right: 0; border-radius: 999px; background: var(--ink); color: var(--orange); }
+.contactPage:hover .label,.contactPage:focus-visible .label { padding: 14px 18px; margin-right: 0; }
+@media (max-height: 520px) { .contactPage { padding: 10px; } .contactPage .icon { width: 24px; height: 24px; } }
+:global(body:has(.mobile-menu)) .button { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button::before, .label { transition: none; }
+}

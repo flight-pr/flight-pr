@@ -1,0 +1,188 @@
+{
+  "environment": "production build localhost; Chrome headless desktop CPU with simulated mobile viewport; 150ms latency 1.6Mbps download 4x CPU slowdown; one browser context per sample cold HTTP cache; observation 4.5s after DOMContentLoaded; no real user INP",
+  "rows": [
+    {
+      "path": "/",
+      "run": 1,
+      "lcp": 824,
+      "cls": 0,
+      "ttfb": 151.29999995231628,
+      "videoSources": [
+        ""
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fhome%2Fhero-new.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "run": 2,
+      "lcp": 1164,
+      "cls": 0,
+      "ttfb": 150.70000004768372,
+      "videoSources": [
+        ""
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fhome%2Fhero-new.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "run": 3,
+      "lcp": 724,
+      "cls": 0,
+      "ttfb": 151.09999990463257,
+      "videoSources": [
+        ""
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fhome%2Fhero-new.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "run": 1,
+      "lcp": 2480,
+      "cls": 0,
+      "ttfb": 151.09999990463257,
+      "videoSources": [
+        "http://localhost:3107/media/optimized/portfolio-mobile.mp4"
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fselezione%2Fportfolio%2Fmatrimonio-all-aperto%2Fcover.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "run": 2,
+      "lcp": 2480,
+      "cls": 0,
+      "ttfb": 151.29999995231628,
+      "videoSources": [
+        "http://localhost:3107/media/optimized/portfolio-mobile.mp4"
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fselezione%2Fportfolio%2Fmatrimonio-all-aperto%2Fcover.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "run": 3,
+      "lcp": 2524,
+      "cls": 0,
+      "ttfb": 150.70000004768372,
+      "videoSources": [
+        "http://localhost:3107/media/optimized/portfolio-mobile.mp4"
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fselezione%2Fportfolio%2Fmatrimonio-all-aperto%2Fcover.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/matrimoni",
+      "run": 1,
+      "lcp": 1336,
+      "cls": 0,
+      "ttfb": 150.60000002384186,
+      "videoSources": [
+        "http://localhost:3107/media/selezione/matrimoni-editoriale/teaser.mp4",
+        ""
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/media/selezione/matrimoni-editoriale/poster-mobile.webp",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/matrimoni",
+      "run": 2,
+      "lcp": 1284,
+      "cls": 0,
+      "ttfb": 151,
+      "videoSources": [
+        "http://localhost:3107/media/selezione/matrimoni-editoriale/teaser.mp4",
+        ""
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/media/selezione/matrimoni-editoriale/poster-mobile.webp",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/matrimoni",
+      "run": 3,
+      "lcp": 864,
+      "cls": 0,
+      "ttfb": 151.30000007152557,
+      "videoSources": [
+        "http://localhost:3107/media/selezione/matrimoni-editoriale/teaser.mp4",
+        ""
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/media/selezione/matrimoni-editoriale/poster-mobile.webp",
+          "loaded": true
+        }
+      ]
+    }
+  ]
+}

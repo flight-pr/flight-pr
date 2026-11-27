@@ -1,0 +1,65 @@
+{
+  "environment": "production build localhost; Chrome headless desktop CPU with simulated mobile viewport; 150ms latency 1.6Mbps download 4x CPU slowdown; one browser context per sample cold HTTP cache; observation 4.5s after DOMContentLoaded; no real user INP",
+  "rows": [
+    {
+      "path": "/portfolio",
+      "run": 1,
+      "lcp": 2508,
+      "cls": 0,
+      "ttfb": 150.70000004768372,
+      "videoSources": [
+        "http://localhost:3107/media/optimized/portfolio-mobile.mp4"
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fselezione%2Fportfolio%2Fmatrimonio-all-aperto%2Fcover.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "run": 2,
+      "lcp": 2520,
+      "cls": 0,
+      "ttfb": 150.70000004768372,
+      "videoSources": [
+        "http://localhost:3107/media/optimized/portfolio-mobile.mp4"
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fselezione%2Fportfolio%2Fmatrimonio-all-aperto%2Fcover.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "run": 3,
+      "lcp": 2504,
+      "cls": 0,
+      "ttfb": 150.5,
+      "videoSources": [
+        "http://localhost:3107/media/optimized/portfolio-mobile.mp4"
+      ],
+      "images": [
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Ffavicon.webp&w=640&q=75",
+          "loaded": true
+        },
+        {
+          "src": "http://localhost:3107/_next/image?url=%2Fmedia%2Fselezione%2Fportfolio%2Fmatrimonio-all-aperto%2Fcover.webp&w=1200&q=75",
+          "loaded": true
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,12 @@ export function ContactPopup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [whatsAppUrl, setWhatsAppUrl] = useState("");
   useEffect(() => {
+    const element = dialogRef.current;
+    const dismiss = (event: MouseEvent) => { if (event.target === element) element?.close(); };
+    element?.addEventListener("click", dismiss);
+    return () => element?.removeEventListener("click", dismiss);
+  }, []);
+  useEffect(() => {
     const open = () => { setWhatsAppUrl(""); dialogRef.current?.showModal(); };
     window.addEventListener(OPEN_EVENT, open);
     return () => window.removeEventListener(OPEN_EVENT, open);
@@ -34,7 +40,7 @@ export function ContactPopup() {
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  return <dialog className="va-dialog" ref={dialogRef} aria-labelledby="va-dialog-title" onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current?.close(); }} onClose={() => setWhatsAppUrl("")}>
+  return <dialog className="va-dialog" ref={dialogRef} aria-labelledby="va-dialog-title" onClose={() => setWhatsAppUrl("")}>
     <div className="va-dialog-inner"><button className="va-dialog-close" type="button" aria-label="Chiudi il modulo" onClick={() => dialogRef.current?.close()}><X size={18}/></button>
       <p className="va-kicker">WHITE MAISON · ROMA</p><h2 id="va-dialog-title">Raccontaci il tuo<br/><em>prossimo momento.</em></h2><p className="va-dialog-intro">Lasciaci qualche dettaglio: prepareremo un primo contatto su misura per te.</p>
       {whatsAppUrl ? <div className="va-form-success"><Heart size={20}/><p>Il tuo messaggio è pronto. Completa l’invio nella finestra WhatsApp appena aperta.</p><a href={whatsAppUrl} target="_blank" rel="noreferrer">Apri WhatsApp <ArrowUpRight size={14}/></a></div> : <form className="va-contact-form" onSubmit={submit}>

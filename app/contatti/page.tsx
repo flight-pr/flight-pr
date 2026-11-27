@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Camera, Mail, MessageCircle, Phone } from "lucide-react";
+import { jsonLd, organizationId, absoluteUrl } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
-import { Eyebrow } from "@/components/ui";
-export const metadata: Metadata = { title: "Contatti", description: "Contatta Flight P.R. per fotografia, video e drone del tuo matrimonio, festa, evento o conferenza.", alternates: { canonical: "/contatti" } };
-export default function Contact() { return <main id="main" className="contact-page"><header className="page-header"><Eyebrow>Iniziamo da una conversazione</Eyebrow><h1>Parliamo della<br/><em>vostra storia.</em></h1><p>Un matrimonio, un diciottesimo, un compleanno, un evento o una conferenza: raccontateci luogo, data e ciò che conta per voi.</p></header><section className="contact-layout"><ContactForm/><aside><h2>Contatti diretti</h2><a href="mailto:info@flightpr.it"><Mail/> <span><small>Email</small>info@flightpr.it</span></a><a href="tel:+393713991692"><Phone/> <span><small>Telefono</small>+39 371 399 1692</span></a><a href="https://wa.me/393713991692?text=Ciao,%20vorrei%20avere%20pi%C3%B9%20informazioni!"><MessageCircle/> <span><small>WhatsApp</small>Scrivici ora</span></a><a href="https://instagram.com/flight_pr"><Camera/> <span><small>Camera</small>@flight_pr</span></a><div className="hours"><small>Orari d’assistenza pubblicati</small><p>Lunedì – Domenica<br/>8:00 – 21:00</p></div></aside></section></main>; }
+
+export const metadata: Metadata = {
+  title: "Contatti e preventivi foto e video a Roma",
+  description: "Contattate Flight P.R., agenzia di produzione visiva con sede a Roma. Richiedete disponibilità e preventivo per fotografia, video e drone.",
+  alternates: { canonical: "/contatti" },
+  openGraph: { title: "Parliamo del vostro progetto | Flight P.R.", description: "Scegliete l’occasione, indicate le vostre esigenze e lasciate un recapito. Il team riceverà la richiesta per approfondire il vostro progetto fotografico o video.", url: "/contatti", type: "website", locale: "it_IT", siteName: "Flight P.R.", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Contatta Flight P.R. per fotografia e video" }] },
+  twitter: { card: "summary_large_image", title: "Contatti e preventivi | Flight P.R.", description: "Richiedete disponibilità e informazioni per fotografia, video e riprese aeree del vostro progetto.", images: ["/og.png"] },
+};
+
+export default function Contact() { return <main id="main" className="contact-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@context": "https://schema.org", "@type": "ContactPage", "@id": absoluteUrl("/contatti#page"), url: absoluteUrl("/contatti"), name: "Contatti e preventivi Flight P.R.", inLanguage: "it-IT", about: { "@id": organizationId }, isPartOf: { "@id": absoluteUrl("/#website") } }) }}/><ContactForm/></main>; }

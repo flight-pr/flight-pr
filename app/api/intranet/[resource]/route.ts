@@ -21,14 +21,20 @@ export async function GET(request: Request, context: Context) {
           if (!result.data || result.data.length < 500) return rows;
         }
       };
+      // `parts` lets the client refresh only what changed instead of the whole workspace.
+      const requested = new URL(request.url).searchParams.get("parts");
+      const parts = new Set((requested || "contacts,landings,staff,transfers,activities").split(","));
       const [contacts, landings, staff, transfers, recent] = await Promise.all([
-        all("contacts"), all("landing_pages", "*", "updated_at"), all("staff_profiles"), all("transfers", "id,title,recipient,message,contact_id,expires_at,status,revoked_at,created_at,created_by,transfer_files(id,name,size,type,completed)"),
-        db.from("contact_activities").select("*").order("created_at", { ascending: false }).limit(12),
+        parts.has("contacts") ? all("contacts") : undefined,
+        parts.has("landings") ? all("landing_pages", "*", "updated_at") : undefined,
+        parts.has("staff") ? all("staff_profiles") : undefined,
+        parts.has("transfers") ? all("transfers", "id,title,recipient,message,contact_id,expires_at,status,revoked_at,created_at,created_by,transfer_files(id,name,size,type,completed)") : undefined,
+        parts.has("activities") ? db.from("contact_activities").select("*").order("created_at", { ascending: false }).limit(12) : undefined,
       ]);
-      dbError(recent.error);
+      if (recent) dbError(recent.error);
       // Bulk workspace responses never include sharing credentials.
-      const summaries = transfers.map((row) => Object.fromEntries(Object.entries(row as Record<string, unknown>).filter(([key]) => !["token_hash", "token_ciphertext"].includes(key))));
-      return json({ contacts, landings, staff, transfers: summaries, activities: recent.data, r2Configured: r2Configured(), profile });
+      const summaries = transfers?.map((row) => Object.fromEntries(Object.entries(row as Record<string, unknown>).filter(([key]) => !["token_hash", "token_ciphertext"].includes(key))));
+      return json({ ...(contacts && { contacts }), ...(landings && { landings }), ...(staff && { staff }), ...(summaries && { transfers: summaries }), ...(recent && { activities: recent.data }), r2Configured: r2Configured(), profile });
     }
     const table = tables[resource];
     if (!table) throw new ApiError(404, "Risorsa non trovata.");
@@ -92,10 +98,22 @@ export async function PATCH(request: Request, context: Context) {
 export async function DELETE(request: Request, context: Context) {
   try {
     checkOrigin(request);
-    const { db } = await requireStaff();
     const { resource } = await context.params;
-    if (!["contacts", "landings"].includes(resource)) throw new ApiError(404, "Risorsa non trovata.");
+    const { db, profile } = await requireStaff(resource === "staff");
+    if (!["contacts", "landings", "staff"].includes(resource)) throw new ApiError(404, "Risorsa non trovata.");
     const id = z.uuid().parse(new URL(request.url).searchParams.get("id"));
+    if (resource === "staff") {
+      if (id === profile.id) throw new ApiError(400, "Non puoi rimuovere il tuo account.");
+      const admin = adminDb();
+      const member = await admin.from("staff_profiles").select("id").eq("id", id).maybeSingle();
+      dbError(member.error);
+      if (!member.data) throw new ApiError(404, "Utente non trovato.");
+      // The database cascades the Auth deletion to the profile, keeping business
+      // records with nullable attribution. A failure rolls back the whole deletion.
+      const { error } = await admin.auth.admin.deleteUser(id);
+      if (error) throw new ApiError(400, "Impossibile rimuovere l’utente. Riprova o contatta l’assistenza.");
+      return json({ id });
+    }
     const { data, error } = await db.from(tables[resource]).delete().eq("id", id).select("id").single();
     dbError(error); return json(data);
   } catch (error) { return apiError(error); }

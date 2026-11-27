@@ -1,0 +1,1625 @@
+{
+  "build": "production localhost",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Flight P.R. | Fotografia, video e riprese drone a Roma",
+      "description": "Agenzia di produzione visiva con sede a Roma: fotografia, video e riprese drone per matrimoni, feste ed eventi, dall’idea alla post-produzione.",
+      "canonical": "https://flightpr.it/",
+      "ogImage": "https://flightpr.it/og.png",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/matrimoni",
+      "title": "Fotografia, video e drone per matrimoni a Roma | Flight P.R.",
+      "description": "Fotografia di matrimonio, wedding film e riprese drone con Flight P.R., agenzia con sede a Roma. Scoprite gli album e richiedete disponibilità.",
+      "canonical": "https://flightpr.it/matrimoni",
+      "ogImage": "https://flightpr.it/media/selezione/matrimoni-editoriale/poster.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": "https://flightpr.it/matrimoni#service",
+          "name": "Fotografia, film e riprese aeree per matrimoni",
+          "url": "https://flightpr.it/matrimoni",
+          "description": "Fotografia di matrimonio, wedding film e riprese aeree, dai preparativi alla festa. Il servizio e le consegne vengono definiti nel preventivo.",
+          "serviceType": "Fotografia e video per matrimoni",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Italia"
+          },
+          "provider": {
+            "@id": "https://flightpr.it/#organization"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/portfolio",
+      "title": "Portfolio fotografico: matrimoni, feste e moda | Flight P.R.",
+      "description": "Esplora gli album fotografici di Flight P.R.: matrimoni, diciottesimi, compleanni e moda. Scopri ogni progetto attraverso immagini e racconti.",
+      "canonical": "https://flightpr.it/portfolio",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "@id": "https://flightpr.it/portfolio#page",
+          "url": "https://flightpr.it/portfolio",
+          "name": "Portfolio fotografico di Flight P.R.",
+          "description": "Album fotografici di matrimoni, diciottesimi, compleanni e moda.",
+          "inLanguage": "it-IT",
+          "publisher": {
+            "@id": "https://flightpr.it/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://flightpr.it/#website"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/contatti",
+      "title": "Contatti e preventivi foto e video a Roma | Flight P.R.",
+      "description": "Contattate Flight P.R., agenzia di produzione visiva con sede a Roma. Richiedete disponibilità e preventivo per fotografia, video e drone.",
+      "canonical": "https://flightpr.it/contatti",
+      "ogImage": "https://flightpr.it/og.png",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": "https://flightpr.it/contatti#page",
+          "url": "https://flightpr.it/contatti",
+          "name": "Contatti e preventivi Flight P.R.",
+          "inLanguage": "it-IT",
+          "about": {
+            "@id": "https://flightpr.it/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://flightpr.it/#website"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=128&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=256&q=75 2x"
+    },
+    {
+      "path": "/portfolio/matrimonio-all-aperto",
+      "title": "Matrimonio all’aperto: reportage fotografico | Flight P.R.",
+      "description": "Il reportage di un matrimonio all’aperto: cerimonia in giardino, ricevimento a bordo piscina e festa serale. Sfoglia l’album di Flight P.R.",
+      "canonical": "https://flightpr.it/portfolio/matrimonio-all-aperto",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ImageGallery",
+              "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery",
+              "url": "https://flightpr.it/portfolio/matrimonio-all-aperto",
+              "name": "Matrimonio all’aperto",
+              "description": "Una cerimonia sotto un arco in giardino, le tavole del ricevimento a bordo piscina e la festa che continua dopo il tramonto. Questo album fotografico segue il matrimonio attraverso momenti e ambienti diversi: gli sguardi degli sposi durante il rito, il ballo sotto le luci e il taglio della torta fra le fontane luminose. Le immagini d’insieme della villa e i dettagli della giornata si alternano ai ritratti, per restituire sia le persone sia il luogo in cui si incontrano. Sfoglia la selezione per conoscere il racconto fotografico di Flight P.R.",
+              "inLanguage": "it-IT",
+              "image": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/cover.webp",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#breadcrumb"
+              },
+              "hasPart": [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-1",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/01.webp",
+                  "name": "Gli sposi al taglio della torta tra fontane luminose",
+                  "caption": "Gli sposi al taglio della torta tra fontane luminose",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-2",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/02.webp",
+                  "name": "La villa e la piscina viste dall’alto",
+                  "caption": "La villa e la piscina viste dall’alto",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-3",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/03.webp",
+                  "name": "La tavola del ricevimento allestita a bordo piscina",
+                  "caption": "La tavola del ricevimento allestita a bordo piscina",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-4",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/04.webp",
+                  "name": "Gli sposi sotto l’arco della cerimonia",
+                  "caption": "Gli sposi sotto l’arco della cerimonia",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-5",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/05.webp",
+                  "name": "La sposa sorride allo sposo durante la cerimonia",
+                  "caption": "La sposa sorride allo sposo durante la cerimonia",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-6",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/06.webp",
+                  "name": "Gli sposi ballano sotto le luci del ricevimento",
+                  "caption": "Gli sposi ballano sotto le luci del ricevimento",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-7",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/07.webp",
+                  "name": "Gli sposi si baciano davanti alla torta",
+                  "caption": "Gli sposi si baciano davanti alla torta",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#photo-8",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/matrimonio-all-aperto/08.webp",
+                  "name": "La location del matrimonio illuminata di notte",
+                  "caption": "La location del matrimonio illuminata di notte",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#gallery"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://flightpr.it/portfolio/matrimonio-all-aperto#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://flightpr.it/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Portfolio",
+                  "item": "https://flightpr.it/portfolio"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Matrimonio all’aperto",
+                  "item": "https://flightpr.it/portfolio/matrimonio-all-aperto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/portfolio/18-silvia",
+      "title": "18 anni di Silvia: album fotografico del diciottesimo | Flight P.R.",
+      "description": "Il diciottesimo di Silvia nelle fotografie di Flight P.R.: ritratti in giardino, abbracci, balli e torta con gli invitati. Sfoglia l’album.",
+      "canonical": "https://flightpr.it/portfolio/18-silvia",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/18-silvia/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ImageGallery",
+              "@id": "https://flightpr.it/portfolio/18-silvia#gallery",
+              "url": "https://flightpr.it/portfolio/18-silvia",
+              "name": "18 Silvia",
+              "description": "Il diciottesimo di Silvia raccontato attraverso i ritratti in giardino, gli incontri con gli ospiti e i momenti della festa. L’abito color oro e l’allestimento con palloncini dorati accompagnano la prima parte della selezione; poi il racconto passa al ballo, agli abbracci e alle fotografie davanti alle fontane luminose. L’album si chiude con gli invitati riuniti intorno alla torta. Una sequenza fotografica che mette insieme dettagli, persone e cambi di atmosfera, per mostrare come Flight P.R. racconta un compleanno dalle foto individuali ai ricordi condivisi.",
+              "inLanguage": "it-IT",
+              "image": "https://flightpr.it/media/selezione/portfolio/18-silvia/cover.webp",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://flightpr.it/portfolio/18-silvia#breadcrumb"
+              },
+              "hasPart": [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-1",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/01.webp",
+                  "name": "Silvia sotto l’arco del giardino illuminato",
+                  "caption": "Silvia sotto l’arco del giardino illuminato",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-2",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/02.webp",
+                  "name": "Ritratto di Silvia in abito color oro",
+                  "caption": "Ritratto di Silvia in abito color oro",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-3",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/03.webp",
+                  "name": "Silvia riceve un bacio sulle guance",
+                  "caption": "Silvia riceve un bacio sulle guance",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-4",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/04.webp",
+                  "name": "L’allestimento con palloncini dorati",
+                  "caption": "L’allestimento con palloncini dorati",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-5",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/05.webp",
+                  "name": "Silvia con due ospiti in giardino",
+                  "caption": "Silvia con due ospiti in giardino",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-6",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/06.webp",
+                  "name": "Silvia balla tra gli invitati",
+                  "caption": "Silvia balla tra gli invitati",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-7",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/07.webp",
+                  "name": "Silvia abbraccia un ospite sulla pista da ballo",
+                  "caption": "Silvia abbraccia un ospite sulla pista da ballo",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-8",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/08.webp",
+                  "name": "Silvia davanti alle fontane luminose",
+                  "caption": "Silvia davanti alle fontane luminose",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-silvia#photo-9",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-silvia/09.webp",
+                  "name": "Gli invitati riuniti attorno alla torta",
+                  "caption": "Gli invitati riuniti attorno alla torta",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-silvia#gallery"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://flightpr.it/portfolio/18-silvia#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://flightpr.it/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Portfolio",
+                  "item": "https://flightpr.it/portfolio"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "18 Silvia",
+                  "item": "https://flightpr.it/portfolio/18-silvia"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/portfolio/18-viola",
+      "title": "18 anni di Viola: fotografie della festa di compleanno | Flight P.R.",
+      "description": "Ritratti in giardino, brindisi e balli per il diciottesimo di Viola. Scopri la selezione fotografica della festa nell’album di Flight P.R.",
+      "canonical": "https://flightpr.it/portfolio/18-viola",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/18-viola/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ImageGallery",
+              "@id": "https://flightpr.it/portfolio/18-viola#gallery",
+              "url": "https://flightpr.it/portfolio/18-viola",
+              "name": "18 Viola",
+              "description": "Dai ritratti lungo il viale del giardino ai balli con le amiche: il diciottesimo di Viola prende forma in una selezione di fotografie dedicate a momenti diversi della festa. I fiori e l’abito rosa caratterizzano i ritratti iniziali; gli abbracci, il brindisi a tavola e la pista da ballo portano il racconto fra gli invitati. Le fotografie intorno alla torta riuniscono infine la festeggiata e il gruppo. L’album di Flight P.R. permette di passare dai dettagli della preparazione del ritratto alle relazioni e all’energia del compleanno.",
+              "inLanguage": "it-IT",
+              "image": "https://flightpr.it/media/selezione/portfolio/18-viola/cover.webp",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://flightpr.it/portfolio/18-viola#breadcrumb"
+              },
+              "hasPart": [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-1",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/01.webp",
+                  "name": "Viola in abito rosa lungo il viale del giardino",
+                  "caption": "Viola in abito rosa lungo il viale del giardino",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-2",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/02.webp",
+                  "name": "Viola posa accanto al tronco di un albero",
+                  "caption": "Viola posa accanto al tronco di un albero",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-3",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/03.webp",
+                  "name": "Ritratto di Viola tra i fiori",
+                  "caption": "Ritratto di Viola tra i fiori",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-4",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/04.webp",
+                  "name": "Viola abbraccia un’invitata",
+                  "caption": "Viola abbraccia un’invitata",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-5",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/05.webp",
+                  "name": "Il brindisi degli invitati a tavola",
+                  "caption": "Il brindisi degli invitati a tavola",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-6",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/06.webp",
+                  "name": "Viola balla con le amiche",
+                  "caption": "Viola balla con le amiche",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-7",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/07.webp",
+                  "name": "Un abbraccio sulla pista da ballo",
+                  "caption": "Un abbraccio sulla pista da ballo",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-8",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/08.webp",
+                  "name": "Viola alza le braccia davanti alla torta accesa",
+                  "caption": "Viola alza le braccia davanti alla torta accesa",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/18-viola#photo-9",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/18-viola/09.webp",
+                  "name": "Foto di gruppo attorno alla torta",
+                  "caption": "Foto di gruppo attorno alla torta",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/18-viola#gallery"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://flightpr.it/portfolio/18-viola#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://flightpr.it/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Portfolio",
+                  "item": "https://flightpr.it/portfolio"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "18 Viola",
+                  "item": "https://flightpr.it/portfolio/18-viola"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/portfolio/50-compleanno",
+      "title": "50° compleanno: fotografie di cena, brindisi e festa | Flight P.R.",
+      "description": "Un cinquantesimo compleanno raccontato da Flight P.R.: cena, brindisi, balli e fotografie con gli invitati. Scopri l’album della festa.",
+      "canonical": "https://flightpr.it/portfolio/50-compleanno",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/50-compleanno/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ImageGallery",
+              "@id": "https://flightpr.it/portfolio/50-compleanno#gallery",
+              "url": "https://flightpr.it/portfolio/50-compleanno",
+              "name": "50° compleanno",
+              "description": "Un cinquantesimo compleanno fra cena, brindisi e balli in sala. La selezione fotografica alterna i ritratti del festeggiato ai gesti degli invitati: i sorrisi, le bottiglie pronte per il brindisi e il momento al microfono durante la cena. L’ingresso fra gli ospiti e le fontane luminose introduce l’atmosfera della festa, che prosegue fino alla torta e alla fotografia di gruppo. In questo album Flight P.R. raccoglie sia gli episodi condivisi con tutta la sala sia i piccoli incontri che rendono personale il racconto di un compleanno.",
+              "inLanguage": "it-IT",
+              "image": "https://flightpr.it/media/selezione/portfolio/50-compleanno/cover.webp",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://flightpr.it/portfolio/50-compleanno#breadcrumb"
+              },
+              "hasPart": [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-1",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/01.webp",
+                  "name": "Il festeggiato e un’invitata si sorridono",
+                  "caption": "Il festeggiato e un’invitata si sorridono",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-2",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/02.webp",
+                  "name": "Le bottiglie pronte per il brindisi",
+                  "caption": "Le bottiglie pronte per il brindisi",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-3",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/03.webp",
+                  "name": "Tre invitate brindano",
+                  "caption": "Tre invitate brindano",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-4",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/04.webp",
+                  "name": "Gli invitati ballano in sala",
+                  "caption": "Gli invitati ballano in sala",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-5",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/05.webp",
+                  "name": "Il festeggiato al microfono durante la cena",
+                  "caption": "Il festeggiato al microfono durante la cena",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-6",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/06.webp",
+                  "name": "Il festeggiato entra tra gli ospiti e le fontane luminose",
+                  "caption": "Il festeggiato entra tra gli ospiti e le fontane luminose",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-7",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/07.webp",
+                  "name": "Brindisi davanti alla torta",
+                  "caption": "Brindisi davanti alla torta",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/50-compleanno#photo-8",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/50-compleanno/08.webp",
+                  "name": "Foto di gruppo con gli invitati",
+                  "caption": "Foto di gruppo con gli invitati",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/50-compleanno#gallery"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://flightpr.it/portfolio/50-compleanno#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://flightpr.it/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Portfolio",
+                  "item": "https://flightpr.it/portfolio"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "50° compleanno",
+                  "item": "https://flightpr.it/portfolio/50-compleanno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/portfolio/60-fabio",
+      "title": "60° compleanno: album fotografico tra musica e festa | Flight P.R.",
+      "description": "Il racconto fotografico di un sessantesimo compleanno con musica dal vivo, balli e torta. Sfoglia l’album della festa realizzato da Flight P.R.",
+      "canonical": "https://flightpr.it/portfolio/60-fabio",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/60-fabio/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ImageGallery",
+              "@id": "https://flightpr.it/portfolio/60-fabio#gallery",
+              "url": "https://flightpr.it/portfolio/60-fabio",
+              "name": "60° compleanno",
+              "description": "La musica attraversa questo sessantesimo compleanno: il festeggiato al sassofono, la chitarra, la voce al microfono e la band riunita sul palco. Le fotografie seguono il passaggio dal concerto ai balli degli ospiti, affiancando ai musicisti i dettagli della sala e le persone che partecipano alla serata. Il momento della torta e la foto finale di gruppo completano la selezione. L’album di Flight P.R. racconta così un compleanno in cui palco e festa si incontrano, con immagini dedicate tanto all’esecuzione musicale quanto ai momenti vissuti insieme.",
+              "inLanguage": "it-IT",
+              "image": "https://flightpr.it/media/selezione/portfolio/60-fabio/cover.webp",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://flightpr.it/portfolio/60-fabio#breadcrumb"
+              },
+              "hasPart": [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-1",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/01.webp",
+                  "name": "Il festeggiato suona il sassofono",
+                  "caption": "Il festeggiato suona il sassofono",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-2",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/02.webp",
+                  "name": "La decorazione della sala con un’auto in miniatura",
+                  "caption": "La decorazione della sala con un’auto in miniatura",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-3",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/03.webp",
+                  "name": "Il chitarrista durante il concerto",
+                  "caption": "Il chitarrista durante il concerto",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-4",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/04.webp",
+                  "name": "La cantante al microfono",
+                  "caption": "La cantante al microfono",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-5",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/05.webp",
+                  "name": "La band riunita sul palco",
+                  "caption": "La band riunita sul palco",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-6",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/06.webp",
+                  "name": "Gli ospiti ballano durante la festa",
+                  "caption": "Gli ospiti ballano durante la festa",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-7",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/07.webp",
+                  "name": "Il festeggiato alza le braccia davanti alla torta",
+                  "caption": "Il festeggiato alza le braccia davanti alla torta",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/60-fabio#photo-8",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/60-fabio/08.webp",
+                  "name": "Foto finale di gruppo",
+                  "caption": "Foto finale di gruppo",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/60-fabio#gallery"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://flightpr.it/portfolio/60-fabio#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://flightpr.it/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Portfolio",
+                  "item": "https://flightpr.it/portfolio"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "60° compleanno",
+                  "item": "https://flightpr.it/portfolio/60-fabio"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/portfolio/couture-sposa",
+      "title": "Couture sposa: fotografie di sfilata e backstage | Flight P.R.",
+      "description": "Abiti da sposa, ritratti e preparazione nel backstage: scopri le fotografie di moda e passerella nella selezione Couture sposa di Flight P.R.",
+      "canonical": "https://flightpr.it/portfolio/couture-sposa",
+      "ogImage": "https://flightpr.it/media/selezione/portfolio/couture-sposa/cover.webp",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ImageGallery",
+              "@id": "https://flightpr.it/portfolio/couture-sposa#gallery",
+              "url": "https://flightpr.it/portfolio/couture-sposa",
+              "name": "Couture sposa",
+              "description": "Una selezione fotografica dedicata alla moda sposa, fra passerella, ritratti e preparazione nel backstage. Le fotografie mostrano veli, gioielli, ricami e abiti in movimento, alternando le uscite in passerella ai dettagli dell’acconciatura e ai ritratti accanto alle vetrate. Il bianco degli abiti si affianca al rosso e al colore della passerella, fino al saluto finale delle modelle. In questo album Flight P.R. riunisce i diversi punti di vista di un racconto di moda: il capo, la persona che lo indossa e il lavoro che precede la sfilata.",
+              "inLanguage": "it-IT",
+              "image": "https://flightpr.it/media/selezione/portfolio/couture-sposa/cover.webp",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://flightpr.it/portfolio/couture-sposa#breadcrumb"
+              },
+              "hasPart": [
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-1",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/01.webp",
+                  "name": "Un abito corto e un velo aperto in passerella",
+                  "caption": "Un abito corto e un velo aperto in passerella",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-2",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/02.webp",
+                  "name": "Ritratto di una modella accanto alle vetrate",
+                  "caption": "Ritratto di una modella accanto alle vetrate",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-3",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/03.webp",
+                  "name": "La preparazione di un’acconciatura nel backstage",
+                  "caption": "La preparazione di un’acconciatura nel backstage",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-4",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/04.webp",
+                  "name": "Un ritratto in passerella con velo e gioielli",
+                  "caption": "Un ritratto in passerella con velo e gioielli",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-5",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/05.webp",
+                  "name": "Una modella sfila in abito rosso",
+                  "caption": "Una modella sfila in abito rosso",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-6",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/06.webp",
+                  "name": "Un abito bianco in movimento sulla passerella",
+                  "caption": "Un abito bianco in movimento sulla passerella",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-7",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/07.webp",
+                  "name": "Un abito ricamato sulla passerella blu",
+                  "caption": "Un abito ricamato sulla passerella blu",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                },
+                {
+                  "@type": "ImageObject",
+                  "@id": "https://flightpr.it/portfolio/couture-sposa#photo-8",
+                  "contentUrl": "https://flightpr.it/media/selezione/portfolio/couture-sposa/08.webp",
+                  "name": "Il saluto finale delle modelle",
+                  "caption": "Il saluto finale delle modelle",
+                  "creator": {
+                    "@id": "https://flightpr.it/#organization"
+                  },
+                  "isPartOf": {
+                    "@id": "https://flightpr.it/portfolio/couture-sposa#gallery"
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://flightpr.it/portfolio/couture-sposa#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://flightpr.it/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Portfolio",
+                  "item": "https://flightpr.it/portfolio"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Couture sposa",
+                  "item": "https://flightpr.it/portfolio/couture-sposa"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/privacy",
+      "title": "Informativa privacy | Flight P.R.",
+      "description": "Come Flight P.R. tratta i dati delle richieste di contatto, della navigazione e degli accessi riservati. Recapiti e diritti degli interessati.",
+      "canonical": "https://flightpr.it/privacy",
+      "robots": "noindex, follow",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    },
+    {
+      "path": "/cookie-policy",
+      "title": "Cookie e tecnologie del sito | Flight P.R.",
+      "description": "Informazioni sui cookie tecnici, sulle sessioni dell’area riservata e sui servizi esterni utilizzati dal sito Flight P.R.",
+      "canonical": "https://flightpr.it/cookie-policy",
+      "robots": "noindex, follow",
+      "h1": 1,
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://flightpr.it/#organization",
+              "name": "Flight P.R.",
+              "legalName": "Flight P.R. di Simone Angelini",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Viale Bruno Pelizzi 163",
+                "postalCode": "00173",
+                "addressLocality": "Roma",
+                "addressCountry": "IT"
+              },
+              "alternateName": "Flight Personal Recording",
+              "url": "https://flightpr.it/",
+              "logo": "https://flightpr.it/favicon.webp",
+              "description": "Agenzia di produzione di contenuti visivi: fotografia, video e riprese aeree con drone, dall’ideazione alla post-produzione per matrimoni, eventi e progetti di comunicazione.",
+              "email": "info@flightpr.it",
+              "telephone": "+393713991692",
+              "vatID": "IT18244501005",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Italia"
+              },
+              "sameAs": [
+                "https://instagram.com/flight_pr"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://flightpr.it/#website",
+              "url": "https://flightpr.it/",
+              "name": "Flight P.R.",
+              "inLanguage": "it-IT",
+              "publisher": {
+                "@id": "https://flightpr.it/#organization"
+              }
+            }
+          ]
+        }
+      ],
+      "srcset": "/_next/image?url=%2Ffavicon.webp&w=256&q=75 1x, /_next/image?url=%2Ffavicon.webp&w=640&q=75 2x"
+    }
+  ],
+  "checks": {
+    "sitemap": 10,
+    "albumDescriptionsUnique": true,
+    "noJsReadable": true,
+    "overflow": false,
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "menuAligned": true,
+    "discovery": true
+  }
+}

@@ -1,0 +1,2815 @@
+{
+  "base": "http://localhost:3000",
+  "max_pages": 500,
+  "delay_seconds": 1,
+  "respects_robots": true,
+  "pages": [
+    {
+      "path": "",
+      "status": 200,
+      "final_url": "http://localhost:3000/",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </media/home/hero-new.webp>; rel=preload; as=\"image\"",
+        "Cache-Control": "no-store",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:46 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Flight P.R. | Fotografia e Video per Matrimoni ed Eventi",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Ci sono momenti che non tornano. Le immagini restano."
+        },
+        {
+          "tag": "h2",
+          "text": "Ogni storia merita il proprio film."
+        },
+        {
+          "tag": "h2",
+          "text": "Storie da sfogliare."
+        },
+        {
+          "tag": "h2",
+          "text": "Ogni storia ha un ritmo. Il vostro si sente."
+        },
+        {
+          "tag": "h2",
+          "text": "Un solo team. Ogni prospettiva."
+        },
+        {
+          "tag": "h3",
+          "text": "Fotografia"
+        },
+        {
+          "tag": "h3",
+          "text": "Video"
+        },
+        {
+          "tag": "h3",
+          "text": "Drone"
+        },
+        {
+          "tag": "h3",
+          "text": "Eventi"
+        },
+        {
+          "tag": "h2",
+          "text": "Un’altra prospettiva sulla vostra storia."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamo del vostro evento"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Scopri i matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Esplora tutti gli album"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni Reportage e wedding film Scopri i matrimoni"
+        },
+        {
+          "href": "/portfolio/18-viola",
+          "text": "Feste private Diciottesimi e compleanni Sfoglia l’album"
+        },
+        {
+          "href": "/matrimoni#roma-sposa",
+          "text": "RomaSposa Passerella e backstage Guarda il backstage"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "Sposi al taglio della torta durante il ricevimento di matrimonio",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/home/hero-new.webp"
+        },
+        {
+          "alt": "Sposi si guardano, la sposa tiene una rosa rossa",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/home/about-new.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/home-editoriale/matrimoni-bouquet.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/home-editoriale/viola-ritratto.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-position:50% 0%;color:transparent",
+          "src": "/media/selezione/home-editoriale/romasposa-biglietto.webp"
+        },
+        {
+          "alt": "La villa del ricevimento vista dall’alto di notte",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/home/drone-banner.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [
+        {
+          "class": [
+            "showreel-module__FgexNG__video"
+          ],
+          "src": "https://www.andreban.com/storage/flightpr/home.mp4",
+          "poster": "/media/selezione/home/showreel.webp",
+          "autoplay": "",
+          "muted": "",
+          "loop": "",
+          "playsinline": "",
+          "preload": "metadata",
+          "aria-hidden": "true"
+        }
+      ],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 246,
+      "main_text": "Flight Personal Recording Ci sono momenti che non tornano. Le immagini restano. Fotografia, film e riprese aeree per matrimoni, diciottesimi, compleanni, eventi e conferenze. Ogni storia merita il proprio sguardo. Parliamo del vostro evento Scopri i matrimoni Il vostro giorno, il nostro sguardo Ogni storia merita il proprio film. Fotografi, videografi e dronisti uniti dalla stessa sensibilità. Lavoriamo in tutta Italia per riconoscere emozioni vere e trasformarle in ricordi senza tempo. Dal portfolio Storie da sfogliare. Esplora tutti gli album Matrimoni Reportage e wedding film Scopri i matrimoni Feste private Diciottesimi e compleanni Sfoglia l’album RomaSposa Passerella e backstage Guarda il backstage Ogni storia ha un ritmo. Il vostro si sente. I nostri servizi Un solo team. Ogni prospettiva. Fotografia, video e riprese aeree lavorano insieme sulla stessa giornata. Scegliete ciò che serve: lo sguardo resta uno solo. Fotografia Uno sguardo naturale ed editoriale. Gesti, luce e persone, senza costruzioni forzate. Video Dai matrimoni agli eventi: atmosfera, voci e movimento diventano un film con il ritmo della vostra storia. Drone Prospettive aeree fluide e nitide per raccontare la relazione tra il giorno e il paesaggio. Eventi Fotografia e video per diciottesimi, compleanni, eventi e conferenze, con la stessa cura cinematografica. 25 + Matrimoni · 2025 220 + Feste · 2025 20 + Eventi · 2025 Drone · operatori certificati ENAC/EASA Un’altra prospettiva sulla vostra storia. Riprese aeree cinematografiche con droni di livello televisivo e standard RAI. Il paesaggio entra nel film e diventa parte del racconto.",
+      "html_bytes": 49680
+    },
+    {
+      "path": "/matrimoni",
+      "status": 200,
+      "final_url": "http://localhost:3000/matrimoni",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </media/selezione/matrimoni-editoriale/preparativi.webp>; rel=preload; as=\"image\"",
+        "Cache-Control": "no-store",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:47 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Matrimoni | Flight P.R.",
+      "description": "Fotografia, wedding film e drone per matrimoni autentici in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it/matrimoni",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Un giorno. Una storia irripetibile."
+        },
+        {
+          "tag": "h2",
+          "text": "Presenti in ogni istante. Discreti in ogni immagine."
+        },
+        {
+          "tag": "h3",
+          "text": "Fotografia"
+        },
+        {
+          "tag": "h3",
+          "text": "Film"
+        },
+        {
+          "tag": "h3",
+          "text": "Drone"
+        },
+        {
+          "tag": "h2",
+          "text": "Cinque capitoli, una sola giornata."
+        },
+        {
+          "tag": "h3",
+          "text": "Preparativi"
+        },
+        {
+          "tag": "h3",
+          "text": "Cerimonia"
+        },
+        {
+          "tag": "h3",
+          "text": "Ritratto"
+        },
+        {
+          "tag": "h3",
+          "text": "Ricevimento"
+        },
+        {
+          "tag": "h3",
+          "text": "Party"
+        },
+        {
+          "tag": "h2",
+          "text": "Il luogo diventa parte del racconto."
+        },
+        {
+          "tag": "h2",
+          "text": "Dal primo incontro all’ultimo fotogramma."
+        },
+        {
+          "tag": "h3",
+          "text": "Ci conosciamo"
+        },
+        {
+          "tag": "h3",
+          "text": "Pianifichiamo"
+        },
+        {
+          "tag": "h3",
+          "text": "Raccontiamo"
+        },
+        {
+          "tag": "h3",
+          "text": "Consegniamo"
+        },
+        {
+          "tag": "h2",
+          "text": "RomaSposa Da dietro le quinte."
+        },
+        {
+          "tag": "h2",
+          "text": "Ogni storia ha il proprio ritmo."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/contatti",
+          "text": "Raccontateci la vostra data"
+        },
+        {
+          "href": "#drone",
+          "text": "Salta"
+        },
+        {
+          "href": "/portfolio/matrimonio-all-aperto",
+          "text": "Sfoglia l’album del matrimonio in villa"
+        },
+        {
+          "href": "/portfolio/couture-sposa",
+          "text": "Sfoglia l’album Couture sposa"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamo della vostra"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "src": "/media/selezione/matrimoni-editoriale/poster.webp",
+          "alt": "",
+          "width": "1920",
+          "height": "1080",
+          "fetchpriority": "high"
+        },
+        {
+          "alt": "Le fedi sul cuscino prima della cerimonia",
+          "data-active": "true",
+          "aria-hidden": "false",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/preparativi.webp"
+        },
+        {
+          "alt": "Gli sposi si baciano sotto l’arco della cerimonia all’aperto",
+          "data-active": "false",
+          "aria-hidden": "true",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/cerimonia.webp"
+        },
+        {
+          "alt": "Gli sposi si guardano davanti alla torta nuziale",
+          "data-active": "false",
+          "aria-hidden": "true",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/ritratto.webp"
+        },
+        {
+          "alt": "La tavola del ricevimento apparecchiata a bordo piscina",
+          "data-active": "false",
+          "aria-hidden": "true",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/ricevimento.webp"
+        },
+        {
+          "alt": "Gli sposi ballano sotto le luci del ricevimento",
+          "data-active": "false",
+          "aria-hidden": "true",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/party.webp"
+        },
+        {
+          "alt": "La villa e la piscina viste dall’alto, tra gli alberi",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/drone.webp"
+        },
+        {
+          "alt": "Una modella durante gli ultimi ritocchi all’acconciatura",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/roma-sposa/backstage.webp"
+        },
+        {
+          "alt": "Le modelle in abiti da sposa salutano sulla passerella",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/roma-sposa/finale.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/matrimoni-editoriale/ritratto.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [
+        {
+          "class": [
+            "weddings-module__ZLwySG__romaFilm"
+          ],
+          "loop": "",
+          "muted": "",
+          "playsinline": "",
+          "preload": "auto",
+          "poster": "/media/selezione/roma-sposa/video-poster.webp",
+          "src": "/media/selezione/roma-sposa/passerella.mp4",
+          "aria-label": "Video di RomaSposa, passerella senza audio"
+        }
+      ],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 336,
+      "main_text": "Un giorno. Una storia irripetibile. Non costruiamo momenti. Li riconosciamo. Raccontateci la vostra data Presenti in ogni istante. Discreti in ogni immagine. Dal silenzio dei preparativi al ritmo del party: fotografia, cinema e riprese aeree lavorano insieme per restituire la giornata nella sua interezza. Fotografia Reportage naturale ed editoriale: gesti, luce e persone, senza costruzioni forzate. Film Atmosfera, voci e movimento diventano un racconto con il ritmo della vostra storia. Drone Prospettive aeree fluide per raccontare il rapporto tra il giorno e il luogo. Preparativi ✦ Cerimonia ✦ Ritratto ✦ Ricevimento ✦ Party ✦ Preparativi ✦ Cerimonia ✦ Ritratto ✦ Ricevimento ✦ Party ✦ Preparativi ✦ Cerimonia ✦ Ritratto ✦ Ricevimento ✦ Party ✦ Cinque capitoli, una sola giornata. 0 1 Preparativi Il silenzio prima di tutto: i dettagli, le mani che si sfiorano, l’ultimo respiro prima del grande momento. 0 2 Cerimonia Il sì, gli sguardi, l’emozione degli invitati. Siamo lì, ma senza che ve ne accorgiate. 0 3 Ritratto Pochi minuti soltanto per voi due, con naturalezza e senza pose forzate. 0 4 Ricevimento I luoghi, le tavole apparecchiate, la luce che cambia durante la giornata. 0 5 Party Il ritmo della festa, le risate, fino all’ultimo ballo. Salta Sfoglia l’album del matrimonio in villa Il luogo diventa parte del racconto. Operatori certificati ENAC/EASA, riprese aeree cinematografiche con droni di livello televisivo e cura del racconto in ogni fase. Dal primo incontro all’ultimo fotogramma. 1 Ci conosciamo Una chiacchierata per capire voi, la giornata e come immaginate il racconto. 2 Pianifichiamo Luoghi, tempi e luce: costruiamo insieme la scaletta, lasciando spazio all’imprevisto. 3 Raccontiamo Il giorno stesso siamo presenti e discreti, in ogni momento che conta. 4 Consegniamo Selezione curata delle immagini e film montato con attenzione al ritmo. ROMASPOSA RomaSposa Da dietro le quinte. Backstage Finale di sfilata Il lavoro del backstage, gli abiti in movimento e l’ultimo saluto in passerella. Un racconto fotografico e video dedicato alla moda sposa. Sfoglia l’album Couture sposa Ogni storia ha il proprio ritmo. Parliamo della vostra",
+      "html_bytes": 59361
+    },
+    {
+      "path": "/portfolio",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/_0jwzg_p8tz8j3._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:48 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Portfolio | Flight P.R.",
+      "description": "Gli album fotografici di Flight P.R., tra matrimoni, feste e moda.",
+      "robots": null,
+      "canonical": "https://flightpr.it/portfolio",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Storie. Ognuna diversa."
+        },
+        {
+          "tag": "h2",
+          "text": "Matrimonio all’aperto"
+        },
+        {
+          "tag": "h2",
+          "text": "18 Silvia"
+        },
+        {
+          "tag": "h2",
+          "text": "18 Viola"
+        },
+        {
+          "tag": "h2",
+          "text": "50° compleanno"
+        },
+        {
+          "tag": "h2",
+          "text": "60° compleanno"
+        },
+        {
+          "tag": "h2",
+          "text": "Couture sposa"
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio/matrimonio-all-aperto",
+          "text": "Matrimonio · 8 foto Matrimonio all’aperto Apri album"
+        },
+        {
+          "href": "/portfolio/18-silvia",
+          "text": "Diciottesimo · 9 foto 18 Silvia Apri album"
+        },
+        {
+          "href": "/portfolio/18-viola",
+          "text": "Diciottesimo · 9 foto 18 Viola Apri album"
+        },
+        {
+          "href": "/portfolio/50-compleanno",
+          "text": "Compleanno · 8 foto 50° compleanno Apri album"
+        },
+        {
+          "href": "/portfolio/60-fabio",
+          "text": "Compleanno · 8 foto 60° compleanno Apri album"
+        },
+        {
+          "href": "/portfolio/couture-sposa",
+          "text": "Moda e passerella · 8 foto Couture sposa Apri album"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/cover.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [
+        {
+          "class": [
+            "portfolio-module___G9K8W__video"
+          ],
+          "src": "https://drive.flightpr.it/media/h-portfolio.mp4",
+          "autoplay": "",
+          "muted": "",
+          "loop": "",
+          "playsinline": "",
+          "preload": "metadata",
+          "aria-hidden": "true",
+          "tabindex": "-1"
+        }
+      ],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 68,
+      "main_text": "Portfolio · Album Storie. Ognuna diversa. Matrimoni, compleanni e moda. Apri un album per sfogliare il racconto fotografico. Matrimonio · 8 foto Matrimonio all’aperto Apri album Diciottesimo · 9 foto 18 Silvia Apri album Diciottesimo · 9 foto 18 Viola Apri album Compleanno · 8 foto 50° compleanno Apri album Compleanno · 8 foto 60° compleanno Apri album Moda e passerella · 8 foto Couture sposa Apri album",
+      "html_bytes": 36343
+    },
+    {
+      "path": "/contatti",
+      "status": 200,
+      "final_url": "http://localhost:3000/contatti",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\"",
+        "Cache-Control": "no-store",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:49 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Contatti | Flight P.R.",
+      "description": "Contatta Flight P.R. per fotografia, video e drone del tuo matrimonio, festa, evento o conferenza.",
+      "robots": null,
+      "canonical": "https://flightpr.it/contatti",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Contatta Flight P.R."
+        },
+        {
+          "tag": "h2",
+          "text": "Di che si tratta?"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "https://wa.me/393713991692",
+          "text": "WhatsApp"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "120",
+          "height": "45",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 43,
+      "main_text": "Contatta Flight P.R. 1 / 5 Di che si tratta? Scegliete l’argomento: ci aiuta a capire da dove partire. Di che si tratta Matrimonio Diciottesimo Compleanno Anniversario Evento Conferenza Servizi Enterprise Altro Indietro Preferite parlarci subito? WhatsApp +39 371 399 1692 info@flightpr.it Continua",
+      "html_bytes": 27207
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "final_url": "http://localhost:3000/privacy",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\"",
+        "Cache-Control": "no-store",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:50 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Privacy Policy | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": "noindex",
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Privacy Policy"
+        },
+        {
+          "tag": "h2",
+          "text": "Dati raccolti"
+        },
+        {
+          "tag": "h2",
+          "text": "Contatti"
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 76,
+      "main_text": "Documento legale Privacy Policy Placeholder da validare. Il testo definitivo dovrà essere redatto o approvato da un consulente, includendo titolare del trattamento, basi giuridiche, tempi di conservazione, diritti degli interessati e fornitori effettivamente utilizzati. Dati raccolti Il modulo contatti raccoglie nome, cognome, telefono, eventuale email e azienda, informazioni sul progetto e preferenze di ricontatto. Le richieste sono salvate nel database del sito e consultabili esclusivamente dal team autorizzato per rispondere alla richiesta. Contatti Per informazioni: info@flightpr.it.",
+      "html_bytes": 22457
+    },
+    {
+      "path": "/cookie-policy",
+      "status": 200,
+      "final_url": "http://localhost:3000/cookie-policy",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\"",
+        "Cache-Control": "no-store",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:51 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Cookie Policy | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": "noindex",
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Cookie Policy"
+        },
+        {
+          "tag": "h2",
+          "text": "Cookie tecnici"
+        },
+        {
+          "tag": "h2",
+          "text": "Consenso"
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 69,
+      "main_text": "Documento legale Cookie Policy Placeholder da validare. Questa anteprima non installa strumenti di profilazione né incorpora video o social feed esterni. La policy dovrà essere aggiornata prima della pubblicazione in base ai servizi effettivamente attivati. Cookie tecnici Potranno essere utilizzati solo cookie necessari al corretto funzionamento e alla sicurezza del sito. Consenso Se saranno introdotti analytics, video embed o strumenti di marketing, verranno bloccati fino al consenso quando richiesto.",
+      "html_bytes": 22301
+    },
+    {
+      "path": "/portfolio/18-viola",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio/18-viola",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/app_portfolio_1ime-3gb2dq_i._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:52 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "18 Viola — Album | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "18 Viola"
+        },
+        {
+          "tag": "h2",
+          "text": "Raccontateci il vostro prossimo evento."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Tutti gli album"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "class": [
+            "portfolio-module___G9K8W__image"
+          ],
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/01.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/02.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/03.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/04.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/05.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/06.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/07.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/08.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/09.webp"
+        },
+        {
+          "alt": "Viola in abito rosa lungo il viale del giardino",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-viola/01.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 35,
+      "main_text": "Tutti gli album Diciottesimo 18 Viola 9 foto · Seleziona una foto per sfogliare l’album. 18 Viola 1 / 9 Viola in abito rosa lungo il viale del giardino Raccontateci il vostro prossimo evento. Parliamone",
+      "html_bytes": 36028
+    },
+    {
+      "path": "/portfolio/matrimonio-all-aperto",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio/matrimonio-all-aperto",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/app_portfolio_1ime-3gb2dq_i._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:53 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Matrimonio all’aperto — Album | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Matrimonio all’aperto"
+        },
+        {
+          "tag": "h2",
+          "text": "Raccontateci il vostro prossimo evento."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Tutti gli album"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "class": [
+            "portfolio-module___G9K8W__image"
+          ],
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/01.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/02.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/03.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/04.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/05.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/06.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/07.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/08.webp"
+        },
+        {
+          "alt": "Gli sposi al taglio della torta tra fontane luminose",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/matrimonio-all-aperto/01.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 35,
+      "main_text": "Tutti gli album Matrimonio Matrimonio all’aperto 8 foto · Seleziona una foto per sfogliare l’album. Matrimonio all’aperto 1 / 8 Gli sposi al taglio della torta tra fontane luminose Raccontateci il vostro prossimo evento. Parliamone",
+      "html_bytes": 35754
+    },
+    {
+      "path": "/portfolio/couture-sposa",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio/couture-sposa",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/app_portfolio_1ime-3gb2dq_i._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:55 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "Couture sposa — Album | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "Couture sposa"
+        },
+        {
+          "tag": "h2",
+          "text": "Raccontateci il vostro prossimo evento."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Tutti gli album"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "class": [
+            "portfolio-module___G9K8W__image"
+          ],
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/01.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/02.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/03.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/04.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/05.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/06.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/07.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/08.webp"
+        },
+        {
+          "alt": "Un abito corto e un velo aperto in passerella",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/couture-sposa/01.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 37,
+      "main_text": "Tutti gli album Moda e passerella Couture sposa 8 foto · Seleziona una foto per sfogliare l’album. Couture sposa 1 / 8 Un abito corto e un velo aperto in passerella Raccontateci il vostro prossimo evento. Parliamone",
+      "html_bytes": 35432
+    },
+    {
+      "path": "/portfolio/18-silvia",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio/18-silvia",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/app_portfolio_1ime-3gb2dq_i._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:56 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "18 Silvia — Album | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "18 Silvia"
+        },
+        {
+          "tag": "h2",
+          "text": "Raccontateci il vostro prossimo evento."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Tutti gli album"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "class": [
+            "portfolio-module___G9K8W__image"
+          ],
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/01.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/02.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/03.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/04.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/05.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/06.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/07.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/08.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/09.webp"
+        },
+        {
+          "alt": "Silvia sotto l’arco del giardino illuminato",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/18-silvia/01.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 32,
+      "main_text": "Tutti gli album Diciottesimo 18 Silvia 9 foto · Seleziona una foto per sfogliare l’album. 18 Silvia 1 / 9 Silvia sotto l’arco del giardino illuminato Raccontateci il vostro prossimo evento. Parliamone",
+      "html_bytes": 36096
+    },
+    {
+      "path": "/portfolio/50-compleanno",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio/50-compleanno",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/app_portfolio_1ime-3gb2dq_i._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:57 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "50° compleanno — Album | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "50° compleanno"
+        },
+        {
+          "tag": "h2",
+          "text": "Raccontateci il vostro prossimo evento."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Tutti gli album"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "class": [
+            "portfolio-module___G9K8W__image"
+          ],
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/01.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/02.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/03.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/04.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/05.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/06.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/07.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/08.webp"
+        },
+        {
+          "alt": "Il festeggiato e un’invitata si sorridono",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/50-compleanno/01.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 32,
+      "main_text": "Tutti gli album Compleanno 50° compleanno 8 foto · Seleziona una foto per sfogliare l’album. 50° compleanno 1 / 8 Il festeggiato e un’invitata si sorridono Raccontateci il vostro prossimo evento. Parliamone",
+      "html_bytes": 35342
+    },
+    {
+      "path": "/portfolio/60-fabio",
+      "status": 200,
+      "final_url": "http://localhost:3000/portfolio/60-fabio",
+      "headers": {
+        "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+        "Link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/874bb4d331e19bfc-s.p.3skrc41owg6lo.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/f24fbafb5d1fcd83-s.p.1nft4zud2zk37.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </favicon.webp>; rel=preload; as=\"image\", </_next/static/chunks/%5Broot-of-the-server%5D__0gvaii6gzr64c._.css>; rel=preload; as=\"style\", </_next/static/chunks/app_portfolio_1ime-3gb2dq_i._.css>; rel=preload; as=\"style\"",
+        "Cache-Control": "no-store",
+        "x-nextjs-cache": "HIT",
+        "x-nextjs-prerender": "1",
+        "X-Powered-By": "Next.js",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 27 Nov 2026 00:27:58 GMT",
+        "Connection": "keep-alive",
+        "Keep-Alive": "timeout=5",
+        "Transfer-Encoding": "chunked"
+      },
+      "title": "60° compleanno — Album | Flight P.R.",
+      "description": "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
+      "robots": null,
+      "canonical": "https://flightpr.it",
+      "headings": [
+        {
+          "tag": "h1",
+          "text": "60° compleanno"
+        },
+        {
+          "tag": "h2",
+          "text": "Raccontateci il vostro prossimo evento."
+        },
+        {
+          "tag": "h3",
+          "text": "Esplora"
+        },
+        {
+          "tag": "h3",
+          "text": "Servizi"
+        },
+        {
+          "tag": "h3",
+          "text": "Contatti"
+        }
+      ],
+      "links": [
+        {
+          "href": "#main",
+          "text": "Vai al contenuto"
+        },
+        {
+          "href": "/",
+          "text": "FLIGHT P.R."
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Tutti gli album"
+        },
+        {
+          "href": "/contatti",
+          "text": "Parliamone"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Matrimoni"
+        },
+        {
+          "href": "/portfolio",
+          "text": "Portfolio"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Fotografia"
+        },
+        {
+          "href": "/matrimoni",
+          "text": "Video"
+        },
+        {
+          "href": "/matrimoni#drone",
+          "text": "Drone"
+        },
+        {
+          "href": "mailto:info@flightpr.it",
+          "text": "info@flightpr.it"
+        },
+        {
+          "href": "tel:+393713991692",
+          "text": "+39 371 399 1692"
+        },
+        {
+          "href": "https://instagram.com/flight_pr",
+          "text": "@flight_pr"
+        },
+        {
+          "href": "/privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/cookie-policy",
+          "text": "Cookie"
+        },
+        {
+          "href": "https://dash.flightpr.it/login",
+          "text": "Area staff"
+        },
+        {
+          "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+          "text": "Scrivici su Whatsapp"
+        }
+      ],
+      "images": [
+        {
+          "alt": "",
+          "width": "200",
+          "height": "75",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        },
+        {
+          "alt": "",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "class": [
+            "portfolio-module___G9K8W__image"
+          ],
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/cover.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/01.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/02.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/03.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/04.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/05.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/06.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/07.webp"
+        },
+        {
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/08.webp"
+        },
+        {
+          "alt": "Il festeggiato suona il sassofono",
+          "loading": "lazy",
+          "decoding": "async",
+          "data-nimg": "fill",
+          "style": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent",
+          "src": "/media/selezione/portfolio/60-fabio/01.webp"
+        },
+        {
+          "alt": "Logo Flight P.R.",
+          "loading": "lazy",
+          "width": "180",
+          "height": "180",
+          "decoding": "async",
+          "data-nimg": "1",
+          "style": "color:transparent",
+          "src": "/favicon.webp"
+        }
+      ],
+      "videos": [],
+      "schema": [
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Flight P.R. — Flight Personal Recording",
+          "url": "https://flightpr.it",
+          "email": "info@flightpr.it",
+          "telephone": "+39 371 399 1692",
+          "vatID": "IT18244501005",
+          "areaServed": "Italia",
+          "sameAs": [
+            "https://instagram.com/flight_pr"
+          ]
+        }
+      ],
+      "main_words": 31,
+      "main_text": "Tutti gli album Compleanno 60° compleanno 8 foto · Seleziona una foto per sfogliare l’album. 60° compleanno 1 / 8 Il festeggiato suona il sassofono Raccontateci il vostro prossimo evento. Parliamone",
+      "html_bytes": 35188
+    }
+  ],
+  "skipped": []
+}

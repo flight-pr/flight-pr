@@ -12,6 +12,12 @@ export function ManzoneContact({ children, className = "", "aria-label": ariaLab
     if (open && !el.open) el.showModal();
     if (!open && el.open) el.close();
   }, [open]);
+  useEffect(() => {
+    const element = dialog.current;
+    const dismiss = (event: MouseEvent) => { if (event.target === element) setOpen(false); };
+    element?.addEventListener("click", dismiss);
+    return () => element?.removeEventListener("click", dismiss);
+  }, []);
   function submit(data: FormData) {
     const name = String(data.get("name") ?? "").trim();
     const date = String(data.get("date") ?? "").trim();
@@ -24,7 +30,7 @@ export function ManzoneContact({ children, className = "", "aria-label": ariaLab
   }
   return <>
     <button type="button" className={className} aria-label={ariaLabel} onClick={() => setOpen(true)}>{children}</button>
-    <dialog className="man-dialog" ref={dialog} onClick={e => { if (e.target === dialog.current) setOpen(false); }} onClose={() => setOpen(false)} aria-labelledby="man-dialog-title">
+    <dialog className="man-dialog" ref={dialog} onClose={() => setOpen(false)} aria-labelledby="man-dialog-title">
       <div className="man-dialog-inner">
         <button className="man-dialog-close" type="button" onClick={() => setOpen(false)} aria-label="Chiudi"><X size={18}/></button>
         <p className="man-kicker">Il vostro giorno, raccontato dai fiori</p>

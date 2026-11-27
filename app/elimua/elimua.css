@@ -45,3 +45,5 @@
 .eli-service-link{grid-area:auto!important;grid-column:3!important}
 @media(max-width:900px){.eli-service{grid-template-columns:minmax(190px,1fr) minmax(220px,1.3fr) 36px!important}}
 @media(max-width:640px){.eli-service{grid-template-columns:minmax(0,1fr) 36px!important}.eli-service h3{grid-area:1/1!important}.eli-service p{grid-area:2/1!important}.eli-service-link{grid-area:1/2!important}}
+
+@media(max-width:640px){.eli-booking{grid-template-columns:minmax(0,1fr)}.eli-booking-copy{min-width:0}.eli-booking h2{font-size:clamp(36px,13.5vw,69px)}}

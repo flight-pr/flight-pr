@@ -1,16 +1,130 @@
+.album {
+  padding: 0 clamp(16px, 6vw, 96px) clamp(55px, 8vw, 110px);
+}
+
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  padding: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 24px);
+  max-width: 1440px;
+  margin-inline: auto;
 }
 
 .photo {
   position: relative;
   aspect-ratio: 3 / 2;
-  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #191713;
+  cursor: zoom-in;
 }
 
-@media (max-width: 768px) {
-  .gallery { grid-template-columns: 1fr; }
+.photo img {
+  object-fit: cover;
+}
+
+.zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  background: #090909b8;
+  color: white;
+}
+
+.dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 1400px);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: clamp(12px, 2.4vw, 30px);
+  border: 0;
+  background: #100e0d;
+  color: #fff;
+}
+
+.dialog::backdrop {
+  background: #100e0d;
+}
+
+.topBar,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topBar {
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.controls {
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.dialog button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dialog button:hover {
+  background: #ffffff1c;
+}
+
+.dialog button:focus-visible,
+.photo:focus-visible {
+  outline: 3px solid var(--amber, #ffba62);
+  outline-offset: 2px;
+}
+
+.slide {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 0;
+  margin: 12px 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.fullPhoto {
+  position: relative;
+}
+
+.fullPhoto img {
+  object-fit: contain;
+}
+
+.slide figcaption {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.slide figcaption span:first-child {
+  color: var(--amber, #ffba62);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

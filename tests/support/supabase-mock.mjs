@@ -12,14 +12,17 @@ export async function startMockService(port = 0) {
   const tables = { staff_profiles: [
     { id: ADMIN_ID, name: "Andrea Demo", email: "admin@example.test", role: "admin", active: true, created_at: new Date().toISOString() },
     { id: STAFF_ID, name: "Giulia Demo", email: "staff@example.test", role: "staff", active: true, created_at: new Date().toISOString() },
-  ], contacts: [], contact_activities: [], landing_pages: [], transfers: [], transfer_files: [], quote_settings: [{ id: "default", values: {} }] };
+  ], contact_requests: [], portfolio_albums: [], contacts: [], contact_activities: [], landing_pages: [], transfers: [], transfer_files: [], quote_settings: [{ id: "default", values: {} }] };
   function user(id) { return { id, aud: "authenticated", role: "authenticated", email: tables.staff_profiles.find((s) => s.id === id)?.email || "outside@example.test", email_confirmed_at: new Date().toISOString(), app_metadata: { provider: "email", providers: ["email"] }, user_metadata: {}, identities: [], created_at: new Date().toISOString() }; }
+  const authUsers = new Map([ADMIN_ID, STAFF_ID, NONSTAFF_ID].map((id) => [id, user(id)]));
+  const passwords = new Map([...authUsers.keys()].map((id) => [id, TEST_PASSWORD]));
   function session(id) {
     const enc = (v) => Buffer.from(JSON.stringify(v)).toString("base64url");
     const input = `${enc({ alg: "HS256", typ: "JWT" })}.${enc({ sub: id, aud: "authenticated", role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 })}`;
     return { access_token: `${input}.${createHmac("sha256", "test-only").update(input).digest("base64url")}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: "fixture-refresh-token", user: user(id) };
   }
   const mediaObjects = new Map();
+  const requestLimits = new Map();
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     res.setHeader("Content-Type", "application/json");
@@ -36,10 +39,43 @@ export async function startMockService(port = 0) {
     let raw = ""; for await (const chunk of req) raw += chunk; const body = raw ? JSON.parse(raw) : {};
     const authorization = req.headers.authorization || ""; let id;
     try { id = JSON.parse(Buffer.from(authorization.replace("Bearer ", "").split(".")[1], "base64url").toString()).sub; } catch { /* Anonymous or service key. */ }
-    if (url.pathname === "/auth/v1/token") { if (body.password !== TEST_PASSWORD && url.searchParams.get("grant_type") !== "refresh_token") return send({ msg: "Invalid credentials" }, 400); const member = tables.staff_profiles.find((s) => s.email === body.email); return send(session(member?.id || NONSTAFF_ID)); }
-    if (url.pathname === "/auth/v1/user") return id ? send(user(id)) : send({ msg: "Invalid token" }, 401);
+    if (url.pathname === "/auth/v1/token") {
+      const member = [...authUsers.values()].find((u) => u.email === body.email);
+      if (!member || body.password !== passwords.get(member.id)) return send({ msg: "Invalid credentials" }, 400);
+      return send(session(member.id));
+    }
+    if (url.pathname === "/auth/v1/user") return id && authUsers.has(id) ? send(authUsers.get(id)) : send({ msg: "Invalid token" }, 401);
     if (url.pathname === "/auth/v1/logout") return send({});
-    if (url.pathname === "/auth/v1/invite") { const newUser = user(randomUUID()); newUser.email = body.email; return send(newUser); }
+    if (url.pathname === "/auth/v1/invite" || url.pathname === "/auth/v1/admin/users" && req.method === "POST") {
+      if (authorization !== "Bearer mock-service-key") return send({ msg: "Forbidden" }, 403);
+      if ([...authUsers.values()].some((u) => u.email.toLowerCase() === body.email.toLowerCase())) return send({ msg: "User already registered" }, 422);
+      const newUser = { ...user(randomUUID()), email: body.email, user_metadata: body.user_metadata || body.data || {} };
+      authUsers.set(newUser.id, newUser); passwords.set(newUser.id, body.password || TEST_PASSWORD);
+      return send(newUser);
+    }
+    if (url.pathname.startsWith("/auth/v1/admin/users/") && req.method === "DELETE") {
+      if (authorization !== "Bearer mock-service-key") return send({ msg: "Forbidden" }, 403);
+      const targetId = url.pathname.split("/").at(-1);
+      if (!authUsers.has(targetId)) return send({ msg: "User not found" }, 404);
+      const member = tables.staff_profiles.find((s) => s.id === targetId);
+      if (member?.active && member.role === "admin" && !tables.staff_profiles.some((s) => s.id !== targetId && s.active && s.role === "admin")) return send({ msg: "At least one active administrator is required" }, 422);
+      const deleted = authUsers.get(targetId); authUsers.delete(targetId); passwords.delete(targetId);
+      tables.staff_profiles = tables.staff_profiles.filter((s) => s.id !== targetId);
+      for (const [table, field] of [["contacts", "owner_id"], ["contact_activities", "author_id"], ["transfers", "created_by"], ["quote_settings", "updated_by"]]) {
+        for (const row of tables[table]) if (row[field] === targetId) row[field] = null;
+      }
+      return send(deleted);
+    }
+    if (url.pathname === "/rest/v1/rpc/submit_contact_request" && req.method === "POST") {
+      if (authorization !== "Bearer mock-service-key") return send({ message: "Forbidden" }, 403);
+      const request = body.p_request;
+      if (tables.contact_requests.some((item) => item.id === request.id)) return send(request.id);
+      const attempts = requestLimits.get(body.p_key) || 0;
+      if (attempts >= 5) return send({ code: "P0001", message: "contact_request_rate_limit" }, 400);
+      requestLimits.set(body.p_key, attempts + 1);
+      tables.contact_requests.push({ ...request, status: "Nuova", privacy_accepted_at: new Date().toISOString(), created_at: new Date().toISOString(), updated_at: new Date().toISOString() });
+      return send(request.id);
+    }
     const table = url.pathname.split("/")[3]; if (!tables[table]) return send({ message: "Not found" }, 404);
     let rows = tables[table].filter((row) => [...url.searchParams].every(([key, filter]) => {
       if (["select", "order", "limit", "offset", "or"].includes(key)) return true;
@@ -51,7 +87,7 @@ export async function startMockService(port = 0) {
     const accept = req.headers.accept || "";
     if (req.method === "POST") {
       const items = Array.isArray(body) ? body : [body]; rows = items.map((item) => ({ id: randomUUID(), created_at: new Date().toISOString(), updated_at: new Date().toISOString(), ...(table === "staff_profiles" ? { active: true } : {}), ...item }));
-      for (const row of rows) { if (table === "landing_pages" && tables[table].some((r) => r.slug === row.slug)) return send({ code: "23505", message: "Duplicate slug" }, 409); }
+      for (const row of rows) { if (["landing_pages", "portfolio_albums"].includes(table) && tables[table].some((r) => r.slug === row.slug)) return send({ code: "23505", message: "Duplicate slug" }, 409); }
       tables[table].push(...rows);
       if (table === "contacts") for (const c of rows) tables.contact_activities.push({ id: randomUUID(), contact_id: c.id, author_id: id, body: `Contatto creato · ${c.status}`, created_at: new Date().toISOString() });
       res.statusCode = 201;

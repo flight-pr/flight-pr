@@ -1,33 +1,24 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Camera, CalendarDays, Clapperboard, Heart, Plane, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Eyebrow, Reveal } from "@/components/ui";
 import { media } from "@/data/media";
-import { services } from "@/data/services";
-import { Showreel } from "@/components/showreel";
-import { PortfolioGrid } from "@/components/portfolio-grid";
-import { Eyebrow, Reveal, TextLink } from "@/components/ui";
+import { HomeOriginalSections } from "./home-original-sections";
 
-const showFeaturedStories = false;
-const processSteps = [
-  { Icon: Heart, title: "Conosciamoci", copy: "Ascoltiamo chi siete, l’evento e il racconto che desiderate." },
-  { Icon: Sparkles, title: "Progettiamo", copy: "Definiamo stile, tempi, location e copertura della giornata." },
-  { Icon: Camera, title: "Viviamo il giorno", copy: "Raccontiamo ogni momento in modo naturale, discreto e presente." },
-  { Icon: Clapperboard, title: "Il vostro racconto", copy: "Selezione, color grading, montaggio e consegna finale." },
-];
+export const metadata: Metadata = {
+  title: { absolute: "Flight P.R. | Fotografia, video e riprese drone a Roma" },
+  description: "Agenzia di produzione visiva con sede a Roma: fotografia, video e riprese drone per matrimoni, feste ed eventi, dall’idea alla post-produzione.",
+  alternates: { canonical: "/" },
+  openGraph: { title: "Flight P.R. — Fotografia, video e riprese drone", description: "Un team per ideare, realizzare e montare il racconto visivo del vostro progetto. Scoprite i servizi e gli album fotografici.", url: "/", type: "website", locale: "it_IT", siteName: "Flight P.R.", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Flight P.R. — Fotografia e produzione video" }] },
+  twitter: { card: "summary_large_image", title: "Flight P.R. — Fotografia, video e riprese drone", description: "Produzione di contenuti visivi per matrimoni, feste ed eventi, dall’ideazione alla post-produzione.", images: ["/og.png"] },
+};
 
 export default function Home() {
-  return <main id="main">
-    <section className="hero home-hero"><Image src={media.hero} fill unoptimized priority sizes="100vw" alt="Matrimonio italiano, immagine stock temporanea" /><div className="hero-overlay"/><div className="hero-grain"/><div className="hero-content"><Reveal><Eyebrow>Flight Personal Recording · Italia</Eyebrow><h1>Ci sono momenti<br/>che non tornano.<br/><em>Le immagini restano.</em></h1><p>Fotografia, film e riprese aeree per matrimoni, diciottesimi, compleanni, eventi e conferenze. Ogni storia merita il proprio sguardo.</p><div className="hero-actions"><Link href="/contatti" className="button-primary">Parliamo del vostro evento <ArrowRight/></Link><Link href="/matrimoni" className="button-ghost">Scopri i matrimoni <ArrowRight/></Link><Link href="/eventi" className="button-ghost">Scopri gli eventi <ArrowRight/></Link></div></Reveal></div><a href="#manifesto" className="scroll-cue">Scopri il nostro sguardo <ArrowDown/></a></section>
-    <section id="manifesto" className="section manifesto"><Reveal className="manifesto-copy"><Eyebrow>Il vostro giorno, il nostro sguardo</Eyebrow><h2>Ogni storia merita<br/>il proprio <em>film.</em></h2><p>Fotografi, videografi e dronisti uniti dalla stessa sensibilità. Lavoriamo in tutta Italia per riconoscere emozioni vere e trasformarle in ricordi senza tempo.</p><TextLink href="/chi-siamo">Il nostro modo di vedere</TextLink></Reveal><Reveal className="manifesto-image" delay={.1}><Image src={media.manifesto} fill unoptimized sizes="(max-width: 768px) 100vw, 42vw" alt="Due persone sorridono e si abbracciano durante una festa"/></Reveal><div className="flight-line" aria-hidden="true"/></section>
-    {showFeaturedStories && <section className="section stories"><div className="section-heading"><Reveal><Eyebrow>Storie · portfolio demo</Eyebrow><h2>Ogni storia<br/>è diversa.</h2></Reveal><TextLink href="/portfolio">Esplora il portfolio</TextLink></div><PortfolioGrid compact/></section>}
-    <Showreel/>
-    <section className="section services"><div className="services-heading"><div className="services-heading-inner"><Eyebrow>I nostri servizi</Eyebrow><h2><span>Un solo team.</span><em>Ogni prospettiva.</em></h2><nav className="service-index" aria-label="Vai a un servizio">{services.map((s) => <a key={s.number} href={`#service-${s.number}`}>{s.title}</a>)}</nav></div></div><div className="service-list">{services.map((s) => <article className="service" id={`service-${s.number}`} key={s.number}><div className="service-image"><Image src={s.image} fill unoptimized sizes="(max-width: 768px) 100vw, 48vw" alt={`${s.title} — Flight P.R.`}/></div><div className="service-copy"><span>{s.number}</span><h3>{s.title}</h3><p>{s.copy}</p></div></article>)}</div></section>
-    <section className="section event-preview"><div><Eyebrow>Oltre il matrimonio</Eyebrow><h2>Ogni occasione<br/><em>ha una storia.</em></h2><p>Il matrimonio resta il cuore del nostro lavoro. Portiamo lo stesso sguardo anche nelle feste private e negli eventi professionali.</p><TextLink href="/eventi">Scopri la copertura eventi</TextLink></div><div className="event-preview-list" aria-label="Tipologie di eventi"><span><Heart aria-hidden="true"/>Diciottesimi</span><span><Sparkles aria-hidden="true"/>Compleanni</span><span><CalendarDays aria-hidden="true"/>Eventi privati</span><span><Clapperboard aria-hidden="true"/>Conferenze</span></div></section>
-    <section className="numbers" aria-label="I numeri Flight P.R.">{[["75+", "Matrimoni"], ["180+", "Feste"], ["20+", "Eventi"]].map(([n,l]) => <Reveal key={l}><strong>{n}</strong><span>{l} · 2025</span></Reveal>)}</section>
-    <section className="section why"><Reveal><Eyebrow>Perché Flight</Eyebrow><h2>Il vostro evento.<br/><em>Mai quello di qualcun altro.</em></h2><p className="why-intro">Un unico team segue ogni fase del racconto: operatori certificati ENAC/EASA e pionieri nelle riprese aeree cinematografiche con droni di livello televisivo, secondo standard RAI.</p></Reveal><div className="why-grid">{[["01","Autenticità","Niente pose forzate. Cerchiamo gesti, sguardi e momenti reali."],["02","Unicità","Ogni storia ha un linguaggio diverso. Anche il racconto deve averlo."],["03","Qualità aerea","Operatori certificati ENAC/EASA e riprese con droni di livello televisivo, secondo standard RAI."],["04","Un solo team","Fotografia, cinema e riprese aeree coordinate per rispettare il ritmo della giornata e ogni momento che conta."]].map(([n,t,c])=><Reveal key={n} className="why-item"><span>{n}</span><h3>{t}</h3><p>{c}</p></Reveal>)}</div></section>
-    <section id="drone" className="drone"><Image src={media.homeDroneBanner} fill unoptimized sizes="100vw" alt="Ripresa aerea per il racconto di Flight P.R."/><div className="hero-overlay"/><Reveal className="drone-copy"><Eyebrow><Plane aria-hidden="true"/> Drone · operatori certificati ENAC/EASA</Eyebrow><h2>Un’altra prospettiva<br/><em>sulla vostra storia.</em></h2><p>Riprese aeree cinematografiche con droni di livello televisivo e standard RAI. Il paesaggio entra nel film e diventa parte del racconto.</p><TextLink href="/matrimoni#drone" inverse>Scopri le riprese drone</TextLink></Reveal></section>
-    <section className="section process"><div><Eyebrow>Il metodo Flight P.R.</Eyebrow><h2>Come<br/><em>lavoriamo.</em></h2><p>Un percorso chiaro, dal primo incontro alla consegna del vostro racconto.</p></div><ol>{processSteps.map(({Icon, title, copy},i)=><li key={title}><span className="process-marker"><span>0{i+1}</span><Icon aria-hidden="true"/></span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol></section>
-    <section className="social"><div className="social-heading"><Eyebrow>Follow the stories</Eyebrow><a href="https://instagram.com/flight_pr"><Camera/> @flight_pr</a></div></section>
-    <section className="final-cta"><Image src={media.finalCta} fill unoptimized sizes="100vw" alt="Coppia durante il ricevimento, immagine stock temporanea"/><div className="hero-overlay"/><Reveal><Eyebrow>Iniziamo da qui</Eyebrow><h2>Ogni occasione passa.<br/><em>Il racconto resta.</em></h2><p>Un matrimonio, una festa o un evento da ricordare: raccontateci cosa state organizzando.</p><hr aria-hidden="true" style={{ border: 0, borderTop: "1px solid rgba(255,255,255,.3)", margin: "32px 0" }}/><div><Link className="button-primary" href="/contatti">Parliamo del vostro evento <ArrowRight/></Link><a className="button-ghost" href="https://wa.me/393713991692">WhatsApp</a></div></Reveal></section>
-  </main>;
+  return (
+    <main id="main">
+    <section className="hero home-hero"><div className="home-hero-media"><Image src={media.homeHero} fill preload sizes="100vw" alt="Sposi al taglio della torta durante il ricevimento di matrimonio" /></div><div className="home-hero-shade" aria-hidden="true"/><div className="hero-content"><Reveal><Eyebrow>Flight Personal Recording</Eyebrow><h1>Ci sono momenti<br/>che non tornano.<br/><em>Le immagini restano.</em></h1><p>Fotografia, film e riprese aeree per matrimoni, diciottesimi, compleanni, eventi e conferenze. Ogni storia merita il proprio sguardo.</p><div className="hero-actions"><Link href="/contatti" className="button-primary">Parliamo del vostro evento <ArrowRight/></Link><div className="home-hero-links"><Link href="/matrimoni">Scopri i matrimoni <ArrowRight aria-hidden="true"/></Link></div></div></Reveal></div></section>
+      <HomeOriginalSections />
+    </main>
+  );
 }

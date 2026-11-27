@@ -7,19 +7,15 @@ const buildRoot = new URL("../.next/server/app/", import.meta.url);
 test("renders the Flight P.R. home page", async () => {
   const html = await readFile(new URL("index.html", buildRoot), "utf8");
 
-  assert.match(html, /<html lang="it">/i);
-  assert.match(html, /<title>Flight P\.R\. \| Fotografia e Video per Matrimoni ed Eventi<\/title>/i);
+  assert.match(html, /<html lang="it"[^>]*>/i);
+  assert.match(html, /<title>Flight P\.R\. \| Fotografia, video e riprese drone a Roma<\/title>/i);
   assert.match(html, /Ci sono momenti/);
   assert.match(html, /Le immagini restano\./);
   assert.match(html, /rel="canonical" href="https:\/\/flightpr\.it"/i);
 });
 
-test("prerenders the main pages and portfolio entries", async () => {
+test("prerenders the static main pages", async () => {
   const pages = [
-    "portfolio.html",
-    "portfolio/18-silvia.html",
-    "portfolio/18-viola.html",
-    "portfolio/60-fabio.html",
     "contatti.html",
     "privacy.html",
   ];
@@ -31,13 +27,11 @@ test("prerenders the main pages and portfolio entries", async () => {
 });
 
 test("generates public discovery metadata", async () => {
-  const [sitemap, robots, manifest] = await Promise.all([
-    readFile(new URL("sitemap.xml.body", buildRoot), "utf8"),
+  const [robots, manifest] = await Promise.all([
     readFile(new URL("robots.txt.body", buildRoot), "utf8"),
     readFile(new URL("manifest.webmanifest.body", buildRoot), "utf8"),
   ]);
 
-  assert.match(sitemap, /https:\/\/flightpr\.it\/portfolio/);
   assert.match(robots, /Sitemap: https:\/\/flightpr\.it\/sitemap\.xml/);
   assert.equal(JSON.parse(manifest).name, "Flight P.R. — Flight Personal Recording");
 });

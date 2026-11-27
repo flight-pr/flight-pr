@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/site-shell";
+import { jsonLd, organizationSchema, siteDescription } from "@/lib/seo";
 
 const manrope = Manrope({ variable: "--font-sans", subsets: ["latin"] });
 const serif = Cormorant_Garamond({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"] });
@@ -11,11 +12,10 @@ const display = Montserrat({ variable: "--font-display", subsets: ["latin"], wei
 export const metadata: Metadata = {
   metadataBase: new URL("https://flightpr.it"),
   title: { default: "Flight P.R. | Fotografia e Video per Matrimoni ed Eventi", template: "%s | Flight P.R." },
-  description: "Fotografia, film e riprese drone per matrimoni, diciottesimi, compleanni, eventi e conferenze in tutta Italia.",
-  alternates: { canonical: "/" },
+  description: siteDescription,
   openGraph: { title: "Flight P.R. — Le immagini restano", description: "Fotografia, cinema e riprese aeree per storie autentiche.", type: "website", locale: "it_IT", siteName: "Flight P.R.", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Flight P.R. — Le immagini restano" }] },
   twitter: { card: "summary_large_image", title: "Flight P.R. — Le immagini restano", description: "Fotografia, cinema e riprese aeree per storie autentiche.", images: ["/og.png"] },
-  icons: { icon: "/favicon.png", shortcut: "/favicon.png" },
+  icons: { icon: [{ url: "/favicon.ico?v=2", sizes: "any" }, { url: "/favicon.png?v=2", type: "image/png", sizes: "512x512" }], shortcut: "/favicon.ico?v=2", apple: "/favicon.png?v=2" },
 };
 
 export default function RootLayout({
@@ -24,6 +24,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it"><body className={`${manrope.variable} ${serif.variable} ${brand.variable} ${display.variable}`}><a className="skip-link" href="#main">Vai al contenuto</a><SiteShell>{children}</SiteShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: "Flight P.R. — Flight Personal Recording", url: "https://flightpr.it", email: "info@flightpr.it", telephone: "+39 371 399 1692", vatID: "IT18244501005", areaServed: "Italia", sameAs: ["https://instagram.com/flight_pr"] }) }} /></body></html>
+    <html lang="it" data-scroll-behavior="smooth"><body className={`${manrope.variable} ${serif.variable} ${brand.variable} ${display.variable}`}><a className="skip-link" href="#main">Vai al contenuto</a><SiteShell>{children}</SiteShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema) }} /></body></html>
   );
 }

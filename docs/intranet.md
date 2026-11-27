@@ -6,6 +6,8 @@ L’interfaccia interna usa il tema chiaro: sfondo chiaro, schede e navigazione 
 
 ## Collegamento configurato il 26 ottobre 2026
 
+Verifica del 26 novembre 2026: collegamento CLI e API al progetto attivo confermato. Le migrazioni `20261126120000_staff_deletion.sql` e `20261126130000_portfolio_albums.sql` risultavano già eseguite manualmente: verificati vincoli, trigger, protezione dell’ultimo amministratore, policy RLS e permessi, quindi allineato lo storico remoto marcandole come applicate. Il portfolio remoto contiene i sei album e le 50 fotografie previsti, verificati tramite API pubblica e server. Nessun account è stato eliminato e nessun album duplicato.
+
 Il progetto Supabase **Database** (`avltlzhtdzbodidxtbtz`) nell’organizzazione **FLIGHT PR DB** è stato riattivato e collegato a questo workspace. La migrazione intranet è applicata e registrata nello storico remoto; le tabelle dell’intranet hanno RLS attiva. L’amministratore iniziale è **info@flightpr.it**: la password viene impostata personalmente nella pagina di attivazione.
 
 Le credenziali runtime sono in `.env.local`, escluso da Git e leggibile solo dall’utente locale. Le registrazioni pubbliche sono disabilitate e la password minima è di 12 caratteri. Il Site URL Auth è `https://dash.flightpr.it`; i redirect consentiti includono `https://dash.flightpr.it/activate`, `http://localhost:3000/intranet/activate` e il precedente `https://flightpr.net/intranet/activate` per compatibilità. Le variabili di produzione sono configurate nei segreti del progetto Vercel, con `APP_URL=https://dash.flightpr.it`.
@@ -30,9 +32,11 @@ returning id, email, role;
 
 5. In Auth → URL Configuration impostare Site URL su `https://dash.flightpr.it` e consentire **esattamente** `https://dash.flightpr.it/activate` tra i redirect URL. Aggiungere `http://localhost:3000/intranet/activate` solo per lo sviluppo. Impostare `APP_URL` sul dominio canonico, senza slash finale.
 6. Configurare un SMTP di produzione per inviti e recupero password. L’app supporta sia il codice PKCE del recupero password sia i token degli inviti Supabase. Non rimuovere i parametri dai template email standard senza aggiornare il flusso.
-7. Riavviare Next.js e accedere a `/intranet/login`. Da **Team e impostazioni** l’amministratore può invitare, sospendere, riattivare e assegnare ruoli. L’invito invia una mail; un errore SMTP viene mostrato nel portale. Il ruolo viene assegnato esclusivamente dal server, mai dai metadata forniti dall’utente.
+7. Riavviare Next.js e accedere a `/intranet/login`. Da **Team e impostazioni → Team e accessi**, con **Aggiungi utente**, l’amministratore può creare un account con nome, email, password (almeno 12 caratteri) e ruolo. Deselezionando **Imposta manualmente email e password** può inviare un invito via email. Può inoltre sospendere, riattivare, assegnare ruoli e rimuovere gli utenti. L’invito invia una mail; un errore SMTP viene mostrato nel portale. Il ruolo viene assegnato esclusivamente dal server, mai dai metadata forniti dall’utente.
 
-Le policy RLS richiedono un profilo attivo per leggere e modificare i dati. Gli account Auth senza profilo non possono entrare. La sospensione è controllata a ogni richiesta, anche con una sessione ancora valida. Solo le API amministrative possono scrivere i profili. Il proprio account amministratore non si può declassare o sospendere; un trigger protegge anche l’ultimo amministratore attivo. La rimozione definitiva degli account non è prevista, per conservare i riferimenti storici.
+Le policy RLS richiedono un profilo attivo per leggere e modificare i dati. Gli account Auth senza profilo non possono entrare. La sospensione è controllata a ogni richiesta, anche con una sessione ancora valida. Solo le API amministrative possono scrivere i profili. Il proprio account amministratore non si può declassare, sospendere o rimuovere; un trigger protegge anche l’ultimo amministratore attivo. **Rimuovi** richiede conferma ed elimina definitivamente l’account Auth e il profilo staff: l’accesso viene revocato anche per le sessioni già emesse, perché ogni richiesta richiede un profilo attivo. Clienti, note, impostazioni preventivi e trasferimenti rimangono disponibili; i riferimenti all’utente eliminato vengono impostati a `null`. È possibile creare nuovamente un account con la stessa email, con un nuovo identificativo. La sospensione resta disponibile per le revoche temporanee.
+
+Per abilitare la rimozione applicare prima la migrazione `supabase/migrations/20261126120000_staff_deletion.sql`: rende atomica la cancellazione Auth/profilo e conserva i dati collegati. Senza questa migrazione il database rifiuta la cancellazione e il portale mostra un errore; non viene rimosso solo il profilo.
 
 ## 2. Cloudflare R2
 
@@ -158,13 +162,9 @@ APP_URL=https://dash.flightpr.it node scripts/verify-r2.mjs --admin-email info@f
 
 Il servizio SMTP e la consegna effettiva delle email di invito/recupero richiedono ancora la configurazione di produzione. In locale restano disponibili i percorsi `/intranet`, `/lp/slug` e `/t/token`; le mutazioni richiedono `APP_URL` coerente con l’origine dell’ambiente. Le variabili configurate qui sono limitate a Production; le preview richiedono una propria configurazione.
 
-### Manutenzione temporanea del sito pubblico
+### Sito pubblico
 
-La manutenzione è pubblicata nel deployment **dpl_2orMJK7qXdrQTXCPsDY5s5bYq3fb** ([Vercel](https://vercel.com/flight-pr/flightpr-web/2orMJK7qXdrQTXCPsDY5s5bYq3fb)).
-
-`SITE_MAINTENANCE=true` è configurato soltanto in Vercel **Production**. Il proxy mostra una pagina Flight P.R. di manutenzione sulle pagine del sito principale e sugli indirizzi pubblici Vercel dello stesso deployment. Gli alias `.net` e `www` mantengono il redirect al dominio principale. La risposta è HTTP 503 con `Retry-After: 3600` e `Cache-Control: private, no-store`.
-
-Localhost, intranet, landing, transfer, API, job, file e immagini restano disponibili. Per ripristinare il sito impostare `SITE_MAINTENANCE=false` in Production e ridistribuire l’app; nessuna pagina originale è stata rimossa.
+Il blocco di manutenzione è stato rimosso dal proxy: le pagine pubbliche vengono servite normalmente. La variabile `SITE_MAINTENANCE` non è più utilizzata e può essere eliminata dalla configurazione Vercel. La modifica diventa effettiva in produzione dopo il deploy di questa versione.
 
 ## Verifica
 
@@ -180,3 +180,23 @@ npx tsc --noEmit
 Prima dell’uso reale, con credenziali configurate: provare un invito e un recupero password, un accesso staff sospeso, il ciclo CRM, un upload multi-blocco maggiore di 64 MiB, il download da finestra anonima, la revoca e il job di scadenza. Verificare una landing in bozza (non pubblica), la pubblicazione, l’aggiornamento e il ritiro. Il trasferimento R2 reale descritto sopra è stato eseguito usando le credenziali del bucket configurato. Gli inviti e il recupero password via email restano da verificare dopo la configurazione SMTP.
 
 Riferimenti: [Supabase SSR e sessioni](https://supabase.com/docs/guides/auth/server-side/creating-a-client), [upload multipart R2](https://developers.cloudflare.com/r2/objects/upload-objects/), [lifecycle R2](https://developers.cloudflare.com/r2/buckets/object-lifecycles/), [Supabase Cron e Vault](https://supabase.com/docs/guides/functions/schedule-functions).
+
+
+## Portfolio e album
+
+In **Portfolio e album** (`/intranet/portfolio`, oppure `/portfolio` su `dash.flightpr.it`) lo staff attivo può creare e modificare album: titolo, categoria, indirizzo, posizione, copertina, ordine delle foto e descrizioni alternative. I sei album preesistenti sono importati dalla migrazione `supabase/migrations/20261126130000_portfolio_albums.sql` e diventano modificabili nello stesso editor. Applicare questa migrazione prima del deploy. La tabella usa RLS: il pubblico legge solo gli album pubblicati, lo staff attivo può gestire anche le bozze.
+
+**Nuovo album → Carica ZIP** apre l’archivio nel browser, anche con sottocartelle, e carica una fotografia alla volta: massimo 1 GB di ZIP e di contenuto estratto, 300 foto per album, 25 MB per foto. Sono supportati JPG, PNG, WebP e AVIF; file di servizio e altri formati vengono ignorati. ZIP cifrati, immagini non valide e archivi con dimensioni incoerenti vengono rifiutati. L’importazione offre avanzamento e annullamento e richiede di lasciare aperta la finestra. Le immagini sono ridimensionate fino a 2560 px, convertite in WebP, ricontrollate dal server con Sharp e private dei metadata prima del salvataggio nel bucket pubblico del sito. Lo ZIP originale non viene inviato al server né conservato: si evita così il limite delle richieste serverless.
+
+Dopo l’importazione si può scegliere una foto come copertina o caricarne una separata, aggiungere foto singole, rimuoverle e riordinarle. **Salva bozza** conserva un album non pubblico; **Pubblica album** e **Salva e aggiorna sito** rendono visibili le modifiche senza rebuild. Per un album pubblicato **Ritira e salva bozza** lo nasconde dal sito. Il salvataggio avviene solo dopo conferma e i conflitti tra sessioni vengono rifiutati anziché sovrascrivere modifiche recenti. Una importazione fallita o annullata non sostituisce le foto esistenti. Cambiare l’indirizzo interrompe il vecchio link, tranne il reindirizzamento storico `50-anniversario`.
+
+La cancellazione rimuove l’album dall’archivio ma non cancella fisicamente le immagini da R2, per preservare copertine e fotografie eventualmente condivise. Anche gli upload abbandonati prima del salvataggio possono lasciare oggetti non referenziati: la loro pulizia va eseguita separatamente verificando i riferimenti. Non usare il bucket privato dei trasferimenti per il portfolio.
+
+
+## Richieste dal sito — modulo Contatti
+
+Il design a passi di `/contatti` comprende il percorso eventi (argomento, quando/dove, servizi, recapiti, riepilogo) e il percorso **Servizi Enterprise** (argomento, recapiti e azienda, messaggio, riepilogo). **Invia richiesta** salva direttamente in Supabase tramite `/api/contact-requests`; la conferma compare soltanto dopo la risposta positiva del server. WhatsApp ed email restano disponibili come conversazione aggiuntiva dopo l’invio; i collegamenti diretti del footer rimangono contatti esterni. Non viene spedita un’email automatica.
+
+Le risposte si consultano in **Richieste dal sito** (`/intranet/requests`, `/requests` su `dash.flightpr.it`), riservata allo staff attivo, con tutti i campi raccolti e pagine da 50 richieste. Il team può impostare **Nuova**, **In lavorazione**, **Gestita** o **Archiviata**. Le richieste sono separate dall’anagrafica CRM; non creano o sovrascrivono automaticamente i contatti.
+
+La migrazione `supabase/migrations/20261127090000_contact_requests.sql`, applicata al progetto Supabase collegato il 27 novembre 2026, crea l’archivio privato, RLS e una funzione di ricezione invocabile solo dal server. I browser anonimi non possono leggere o modificare le risposte. Il modulo registra la presa visione dell’informativa privacy, mantiene i dati in caso di errore e riusa lo stesso identificativo per ritentare senza duplicazioni. Il server valida i campi e limita il corpo JSON a 16 KiB; un campo esca intercetta gli invii automatici più semplici. Un contatore atomico nel database limita a cinque nuove richieste ogni ora per indirizzo client, identificato su Vercel tramite header di piattaforma e conservato solo come HMAC. In locale o in assenza dell’header il limite è condiviso; su altri hosting occorre adattare l’estrazione dell’indirizzo a un proxy fidato. Le chiavi di limitazione scadute vengono ripulite al ricevimento di una nuova richiesta.

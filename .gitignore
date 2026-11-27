@@ -41,3 +41,6 @@ yarn-error.log*
 /outputs/
 /work/
 /source-media/
+
+# Local SEO audit cache
+.seo-cache/

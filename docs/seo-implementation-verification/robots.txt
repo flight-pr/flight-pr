@@ -1,0 +1,13 @@
+User-Agent: *
+Allow: /
+Disallow: /intranet
+Disallow: /api/
+Disallow: /t/
+Disallow: /lp/
+Disallow: /portfolio/demo-
+Disallow: /veronica
+Disallow: /elimua
+Disallow: /manzone
+Disallow: /private-robots
+
+Sitemap: https://flightpr.it/sitemap.xml

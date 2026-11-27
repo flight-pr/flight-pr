@@ -27,6 +27,8 @@ test("landing links reject script URLs, protocol-relative destinations and malfo
 test("staff inputs reject active/identity injection and unknown roles", () => {
   assert.ok(staffInviteSchema.safeParse({ name: "Test", email: "staff@example.test", role: "staff" }).success);
   assert.equal(staffInviteSchema.safeParse({ name: "Test", email: "staff@example.test", role: "owner" }).success, false);
+  assert.ok(staffInviteSchema.safeParse({ name: "Test", email: "staff@example.test", role: "staff", password: "strong-test-password" }).success);
+  assert.equal(staffInviteSchema.safeParse({ name: "Test", email: "staff@example.test", role: "staff", password: "short" }).success, false);
   assert.equal(staffUpdateSchema.safeParse({ role: "admin", active: true, id: "forged" }).success, false);
 });
 test("multipart accepts files larger than one block and enforces size, count and expiration", () => {

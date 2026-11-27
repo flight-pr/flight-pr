@@ -1,0 +1,7 @@
+/* Native page crossfade: opacity only, with no duplicate React trees. */
+::view-transition-group(root){animation-duration:220ms}
+::view-transition-old(root){animation:page-crossfade-out 220ms ease-out both}
+::view-transition-new(root){animation:page-crossfade-in 220ms ease-out both}
+@keyframes page-crossfade-out{to{opacity:0}}
+@keyframes page-crossfade-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

@@ -1,0 +1,28 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #080808;
+}
+
+.video,
+.image,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.video,
+.image { object-fit: cover; }
+
+.shade {
+  background: linear-gradient(0deg, var(--ink) 0%, #080808e6 10%, #08080880 28%, transparent 60%), linear-gradient(90deg, #000b, #0003 75%);
+}
+
+.content { position: relative; z-index: 1; }
+.hero .content > p { color: #e1ded7; }
+
+.loading { min-height: 420px; display: grid; place-items: center; color: var(--muted); font-size: 14px; }

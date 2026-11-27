@@ -1,0 +1,697 @@
+[
+  {
+    "name": "home-desktop",
+    "path": "/",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "scrollWidth": 1920,
+    "horizontalOverflow": false,
+    "h1": [
+      {
+        "text": "Ci sono momenti\nche non tornano.\nLe immagini restano.",
+        "box": {
+          "x": 110,
+          "y": 374.484375,
+          "width": 620,
+          "height": 232.78125
+        },
+        "visible": true,
+        "opacity": "1"
+      }
+    ],
+    "aboveFoldControls": [
+      {
+        "tag": "A",
+        "text": "Flight P.R. — Home",
+        "href": "/",
+        "box": {
+          "x": 110,
+          "y": 33,
+          "width": 62,
+          "height": 50
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "A",
+        "text": "HOME",
+        "href": "/",
+        "box": {
+          "x": 1411.28125,
+          "y": 49,
+          "width": 39.59375,
+          "height": 18
+        },
+        "fontSize": "12px"
+      },
+      {
+        "tag": "A",
+        "text": "MATRIMONI",
+        "href": "/matrimoni",
+        "box": {
+          "x": 1484.875,
+          "y": 49,
+          "width": 77.25,
+          "height": 18
+        },
+        "fontSize": "12px"
+      },
+      {
+        "tag": "A",
+        "text": "PORTFOLIO",
+        "href": "/portfolio",
+        "box": {
+          "x": 1596.125,
+          "y": 49,
+          "width": 75.953125,
+          "height": 18
+        },
+        "fontSize": "12px"
+      },
+      {
+        "tag": "A",
+        "text": "PARLIAMONE",
+        "href": "/contatti",
+        "box": {
+          "x": 1708.078125,
+          "y": 36,
+          "width": 147.921875,
+          "height": 44
+        },
+        "fontSize": "12px"
+      },
+      {
+        "tag": "A",
+        "text": "PARLIAMO DEL VOSTRO EVENTO",
+        "href": "/contatti",
+        "box": {
+          "x": 110,
+          "y": 731.359375,
+          "width": 285.09375,
+          "height": 54
+        },
+        "fontSize": "11px"
+      },
+      {
+        "tag": "A",
+        "text": "Scopri i matrimoni",
+        "href": "/matrimoni",
+        "box": {
+          "x": 110,
+          "y": 805.359375,
+          "width": 139.203125,
+          "height": 37
+        },
+        "fontSize": "14px"
+      },
+      {
+        "tag": "A",
+        "text": "Scrivici su Whatsapp",
+        "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+        "box": {
+          "x": 1840,
+          "y": 1000,
+          "width": 58,
+          "height": 58
+        },
+        "fontSize": "14px"
+      }
+    ],
+    "smallTouchTargets": [
+      {
+        "text": "HOME",
+        "box": {
+          "x": 1411.28125,
+          "y": 49,
+          "width": 39.59375,
+          "height": 18
+        }
+      },
+      {
+        "text": "MATRIMONI",
+        "box": {
+          "x": 1484.875,
+          "y": 49,
+          "width": 77.25,
+          "height": 18
+        }
+      },
+      {
+        "text": "PORTFOLIO",
+        "box": {
+          "x": 1596.125,
+          "y": 49,
+          "width": 75.953125,
+          "height": 18
+        }
+      },
+      {
+        "text": "PARLIAMONE",
+        "box": {
+          "x": 1708.078125,
+          "y": 36,
+          "width": 147.921875,
+          "height": 44
+        }
+      },
+      {
+        "text": "Scopri i matrimoni",
+        "box": {
+          "x": 110,
+          "y": 805.359375,
+          "width": 139.203125,
+          "height": 37
+        }
+      }
+    ]
+  },
+  {
+    "name": "home-mobile",
+    "path": "/",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "h1": [
+      {
+        "text": "Ci sono momenti\nche non tornano.\nLe immagini restano.",
+        "box": {
+          "x": 26.25,
+          "y": 351.15625,
+          "width": 322.5,
+          "height": 105.5625
+        },
+        "visible": true,
+        "opacity": "1"
+      }
+    ],
+    "aboveFoldControls": [
+      {
+        "tag": "A",
+        "text": "Flight P.R. — Home",
+        "href": "/",
+        "box": {
+          "x": 26.25,
+          "y": 23,
+          "width": 56,
+          "height": 44
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Apri menu",
+        "href": null,
+        "box": {
+          "x": 331,
+          "y": 33,
+          "width": 24,
+          "height": 24
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "A",
+        "text": "PARLIAMO DEL VOSTRO EVENTO",
+        "href": "/contatti",
+        "box": {
+          "x": 26.25,
+          "y": 594,
+          "width": 322.5,
+          "height": 54
+        },
+        "fontSize": "11px"
+      },
+      {
+        "tag": "A",
+        "text": "Scopri i matrimoni",
+        "href": "/matrimoni",
+        "box": {
+          "x": 26.25,
+          "y": 668,
+          "width": 122.75,
+          "height": 34
+        },
+        "fontSize": "12px"
+      },
+      {
+        "tag": "A",
+        "text": "Scrivici su Whatsapp",
+        "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+        "box": {
+          "x": 295,
+          "y": 732,
+          "width": 58,
+          "height": 58
+        },
+        "fontSize": "14px"
+      }
+    ],
+    "smallTouchTargets": [
+      {
+        "text": "Flight P.R. — Home",
+        "box": {
+          "x": 26.25,
+          "y": 23,
+          "width": 56,
+          "height": 44
+        }
+      },
+      {
+        "text": "Apri menu",
+        "box": {
+          "x": 331,
+          "y": 33,
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "text": "Scopri i matrimoni",
+        "box": {
+          "x": 26.25,
+          "y": 668,
+          "width": 122.75,
+          "height": 34
+        }
+      }
+    ]
+  },
+  {
+    "name": "mobile-menu",
+    "links": [
+      "01Home",
+      "02Matrimoni",
+      "03Portfolio",
+      "04Parliamone"
+    ],
+    "overflow": false
+  },
+  {
+    "name": "matrimoni-mobile",
+    "path": "/matrimoni",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "h1": [
+      {
+        "text": "Un giorno.\nUna storia irripetibile.",
+        "box": {
+          "x": 39.1875,
+          "y": 291.484375,
+          "width": 296.625,
+          "height": 80.53125
+        },
+        "visible": true,
+        "opacity": "1"
+      }
+    ],
+    "aboveFoldControls": [
+      {
+        "tag": "A",
+        "text": "Flight P.R. — Home",
+        "href": "/",
+        "box": {
+          "x": 26.25,
+          "y": 23,
+          "width": 56,
+          "height": 44
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Apri menu",
+        "href": null,
+        "box": {
+          "x": 331,
+          "y": 33,
+          "width": 24,
+          "height": 24
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "A",
+        "text": "RACCONTATECI LA VOSTRA DATA",
+        "href": "/contatti",
+        "box": {
+          "x": 39.1875,
+          "y": 506.515625,
+          "width": 296.625,
+          "height": 54
+        },
+        "fontSize": "11px"
+      },
+      {
+        "tag": "A",
+        "text": "Scrivici su Whatsapp",
+        "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+        "box": {
+          "x": 295,
+          "y": 732,
+          "width": 58,
+          "height": 58
+        },
+        "fontSize": "14px"
+      }
+    ],
+    "smallTouchTargets": [
+      {
+        "text": "Flight P.R. — Home",
+        "box": {
+          "x": 26.25,
+          "y": 23,
+          "width": 56,
+          "height": 44
+        }
+      },
+      {
+        "text": "Apri menu",
+        "box": {
+          "x": 331,
+          "y": 33,
+          "width": 24,
+          "height": 24
+        }
+      }
+    ]
+  },
+  {
+    "name": "portfolio-mobile",
+    "path": "/portfolio",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "h1": [
+      {
+        "text": "Storie.\nOgnuna diversa.",
+        "box": {
+          "x": 22.5,
+          "y": 189.59375,
+          "width": 330,
+          "height": 91.1875
+        },
+        "visible": true,
+        "opacity": "1"
+      }
+    ],
+    "aboveFoldControls": [
+      {
+        "tag": "A",
+        "text": "Flight P.R. — Home",
+        "href": "/",
+        "box": {
+          "x": 26.25,
+          "y": 23,
+          "width": 56,
+          "height": 44
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Apri menu",
+        "href": null,
+        "box": {
+          "x": 331,
+          "y": 33,
+          "width": 24,
+          "height": 24
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "A",
+        "text": "MATRIMONIO · 8 FOTO\nMatrimonio all’aperto\nAPRI ALBUM",
+        "href": "/portfolio/matrimonio-all-aperto",
+        "box": {
+          "x": 18,
+          "y": 467.15625,
+          "width": 339,
+          "height": 420
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "A",
+        "text": "Scrivici su Whatsapp",
+        "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+        "box": {
+          "x": 295,
+          "y": 732,
+          "width": 58,
+          "height": 58
+        },
+        "fontSize": "14px"
+      }
+    ],
+    "smallTouchTargets": [
+      {
+        "text": "Flight P.R. — Home",
+        "box": {
+          "x": 26.25,
+          "y": 23,
+          "width": 56,
+          "height": 44
+        }
+      },
+      {
+        "text": "Apri menu",
+        "box": {
+          "x": 331,
+          "y": 33,
+          "width": 24,
+          "height": 24
+        }
+      }
+    ]
+  },
+  {
+    "name": "contatti-mobile",
+    "path": "/contatti",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "h1": [
+      {
+        "text": "Contatta Flight P.R.",
+        "box": {
+          "x": -1,
+          "y": -1,
+          "width": 1,
+          "height": 1
+        },
+        "visible": false,
+        "opacity": "1"
+      }
+    ],
+    "aboveFoldControls": [
+      {
+        "tag": "A",
+        "text": "Flight P.R. — torna al sito",
+        "href": "/",
+        "box": {
+          "x": 18,
+          "y": 14,
+          "width": 78,
+          "height": 55.953125
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "A",
+        "text": "Chiudi e torna al sito",
+        "href": "/",
+        "box": {
+          "x": 315,
+          "y": 20.96875,
+          "width": 42,
+          "height": 42
+        },
+        "fontSize": "16px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 33,
+          "y": 261.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 207.5,
+          "y": 261.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 33,
+          "y": 375.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 207.5,
+          "y": 375.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 33,
+          "y": 489.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 207.5,
+          "y": 489.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 33,
+          "y": 603.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "href": null,
+        "box": {
+          "x": 207.5,
+          "y": 603.390625,
+          "width": 13,
+          "height": 13
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Indietro",
+        "href": null,
+        "box": {
+          "x": 18,
+          "y": 749,
+          "width": 97.5625,
+          "height": 46
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Continua",
+        "href": null,
+        "box": {
+          "x": 143.5625,
+          "y": 744,
+          "width": 213.4375,
+          "height": 56
+        },
+        "fontSize": "15px"
+      },
+      {
+        "tag": "A",
+        "text": "Scrivici su Whatsapp",
+        "href": "https://wa.me/393713991692?text=Ciao%20Flight%20P.R.%2C%20vorrei%20maggiori%20informazioni.",
+        "box": {
+          "x": 295,
+          "y": 626,
+          "width": 58,
+          "height": 58
+        },
+        "fontSize": "14px"
+      }
+    ],
+    "smallTouchTargets": [
+      {
+        "text": "Chiudi e torna al sito",
+        "box": {
+          "x": 315,
+          "y": 20.96875,
+          "width": 42,
+          "height": 42
+        }
+      },
+      {
+        "text": "Indietro",
+        "box": {
+          "x": 18,
+          "y": 749,
+          "width": 97.5625,
+          "height": 46
+        }
+      }
+    ]
+  },
+  {
+    "name": "no-js-home",
+    "elements": [
+      {
+        "text": "Ci sono momentiche non tornano.Le immagini restano.",
+        "opacity": "1",
+        "parentOpacity": "0"
+      },
+      {
+        "text": "Ogni storia meritail proprio film.",
+        "opacity": "1",
+        "parentOpacity": "0"
+      }
+    ],
+    "hiddenInline": 19
+  }
+]

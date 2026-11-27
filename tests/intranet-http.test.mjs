@@ -115,14 +115,15 @@ integration("location and business pages publish their complete content and gall
   }
 });
 
-integration("public maintenance returns a temporary response while localhost and staff remain available", async () => {
+integration("public pages serve site content on production hosts and localhost", async () => {
   for (const path of ["/", "/portfolio", "/matrimoni", "/contatti"]) {
-    const page = await hosted("flightpr.it", path); assert.equal(page.status, 503);
-    assert.equal(page.headers.get("retry-after"), "3600"); assert.match(page.headers.get("cache-control"), /no-store/);
-    assert.match(await page.text(), /Manutenzione/);
+    const page = await hosted("flightpr.it", path); assert.equal(page.status, 200);
+    assert.equal(page.headers.get("retry-after"), null);
+    assert.ok(!(await page.text()).includes("<em>in corso.</em>"));
   }
   const local = await fetch(`${base}/`); assert.equal(local.status, 200); assert.ok(!(await local.text()).includes("<em>in corso.</em>"));
   assert.equal((await hosted("flightpr.it", "/favicon.webp")).status, 200);
+  const llms = await hosted("flightpr.it", "/llms.txt"); assert.equal(llms.status, 200); assert.match(await llms.text(), /Flight P\.R\. di Simone Angelini/);
 });
 
 integration("production hosts redirect aliases and isolate staff and transfer surfaces", async () => {
@@ -229,4 +230,142 @@ integration("public-image upload requires staff and stores only compressed WebP 
   assert.equal((await upload(admin, base, Buffer.from("not an image"))).status, 400);
   const result = await upload(staff); assert.equal(result.status, 201); const image = await result.json(); assert.match(image.url, /^https:\/\/drive\.flightpr\.it\/media\/[a-f0-9-]+\.webp$/); assert.equal(image.width, 2560); assert.equal(image.height, 1440);
   const stored = await fetch(`${mockUrl}/site-assets${new URL(image.url).pathname}`); assert.equal(stored.status, 200); assert.equal(stored.headers.get("content-type"), "image/webp"); assert.match(stored.headers.get("cache-control"), /immutable/); const compressed = Buffer.from(await stored.arrayBuffer()); assert.equal((await sharp(compressed).metadata()).format, "webp"); assert.equal((await sharp(compressed).metadata()).exif, undefined);
+});
+
+integration("only administrators can remove users; self-deletion and invalid requests are rejected", async () => {
+  const path = `/api/intranet/staff?id=${STAFF_ID}`;
+  for (const [session, status] of [["", 401], [outsider, 403], [staff, 403]]) {
+    assert.equal((await request(path, { method: "DELETE", session })).status, status);
+  }
+  assert.equal((await request(path, { method: "DELETE", origin: "https://evil.test" })).status, 403);
+  assert.equal((await request(`/api/intranet/staff?id=${ADMIN_ID}`, { method: "DELETE" })).status, 400);
+  assert.equal((await request("/api/intranet/staff?id=invalid", { method: "DELETE" })).status, 400);
+  assert.equal((await request(`/api/intranet/staff?id=${crypto.randomUUID()}`, { method: "DELETE" })).status, 404);
+  assert.equal((await request("/api/intranet/overview", { session: staff })).status, 200);
+});
+
+integration("administrators create accounts, remove access and retain related business records", async () => {
+  const input = { name: "Utente temporaneo", email: "temporary@example.test", role: "staff", password: TEST_PASSWORD };
+  const created = await request("/api/intranet/staff", { method: "POST", data: input });
+  assert.equal(created.status, 201); const member = await created.json();
+  assert.equal(member.role, "staff"); assert.equal(member.password, undefined);
+  const issuedSession = await cookie(input.email);
+  assert.equal((await request("/api/intranet/overview", { session: issuedSession })).status, 200);
+  assert.equal((await request("/api/intranet/staff", { method: "POST", data: input })).status, 409);
+  const client = await (await request("/api/intranet/contacts", { method: "POST", data: { ...contact, owner_id: member.id } })).json();
+  const note = await (await request("/api/intranet/activities", { method: "POST", session: issuedSession, data: { contact_id: client.id, body: "Nota da conservare" } })).json();
+  const transferId = crypto.randomUUID();
+  const seed = await fetch(`${mockUrl}/rest/v1/transfers`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer mock-service-key" }, body: JSON.stringify({ id: transferId, title: "Da conservare", created_by: member.id, status: "ready", expires_at: new Date(Date.now() + 86400000).toISOString(), transfer_files: [] }) });
+  assert.equal(seed.status, 201);
+  const removed = await request(`/api/intranet/staff?id=${member.id}`, { method: "DELETE" });
+  assert.equal(removed.status, 200); assert.equal((await removed.json()).id, member.id);
+  assert.equal((await request("/api/intranet/overview", { session: issuedSession })).status, 401);
+  const overview = await (await request("/api/intranet/overview")).json();
+  assert.ok(!overview.staff.some((s) => s.id === member.id));
+  assert.equal(overview.contacts.find((c) => c.id === client.id).owner_id, null);
+  assert.equal(overview.activities.find((a) => a.id === note.id).author_id, null);
+  assert.equal(overview.transfers.find((t) => t.id === transferId).created_by, null);
+  const recreated = await request("/api/intranet/staff", { method: "POST", data: input });
+  assert.equal(recreated.status, 201); const replacement = await recreated.json();
+  assert.notEqual(replacement.id, member.id);
+  assert.equal((await request(`/api/intranet/staff?id=${replacement.id}`, { method: "DELETE" })).status, 200);
+  await request(`/api/intranet/contacts?id=${client.id}`, { method: "DELETE" });
+  await fetch(`${mockUrl}/rest/v1/transfers?id=eq.${transferId}`, { method: "DELETE", headers: { Authorization: "Bearer mock-service-key" } });
+});
+
+integration("administrators can add members through email invitations", async () => {
+  const created = await request("/api/intranet/staff", { method: "POST", data: { name: "Invito test", email: "invite@example.test", role: "staff" } });
+  assert.equal(created.status, 201); const member = await created.json();
+  assert.equal((await request(`/api/intranet/staff?id=${member.id}`, { method: "DELETE" })).status, 200);
+});
+
+integration("portfolio albums require staff and validate image origins and published content", async () => {
+  const path = "/api/intranet/albums";
+  const album = { title: "Album test", slug: "album-test", occasion: "Matrimonio", cover: "", images: [], status: "draft", position: 0 };
+  for (const [session, status] of [["", 401], [outsider, 403]]) {
+    assert.equal((await request(path, { session })).status, status);
+    assert.equal((await request(path, { method: "POST", session, data: album })).status, status);
+  }
+  assert.equal((await request(path, { method: "POST", origin: "https://evil.test", data: album })).status, 403);
+  assert.equal((await request(path, { method: "POST", data: { ...album, status: "published" } })).status, 400);
+  assert.equal((await request(path, { method: "POST", data: { ...album, cover: "https://evil.test/media/test.webp" } })).status, 400);
+  assert.equal((await request(path, { method: "POST", data: { ...album, role: "admin" } })).status, 400);
+  const dashboard = await request("/intranet/portfolio"); assert.equal(dashboard.status, 200); assert.match(await dashboard.text(), /Portfolio e album/);
+  const protectedPortfolio = await hosted("dash.flightpr.it", "/portfolio");
+  assert.equal(protectedPortfolio.status, 307); assert.match(protectedPortfolio.headers.get("location"), /login/);
+});
+
+integration("portfolio drafts, publishing, edits, stale saves, withdrawal and deletion work without a rebuild", async () => {
+  const input = { description: "Un racconto fotografico di prova, senza dati reali.", seo_title: "Titolo SEO di prova", seo_description: "Descrizione del servizio fotografico di prova.", title: "Album ZIP test", slug: "album-zip-test", occasion: "Compleanno", cover: "/media/test-cover.webp", images: [{ src: "/media/photo-1.webp", alt: "Prima foto" }, { src: "/media/photo-2.webp", alt: "Seconda foto" }], status: "draft", position: 2 };
+  const result = await request("/api/intranet/albums", { method: "POST", session: staff, data: input }); assert.equal(result.status, 201); let album = await result.json();
+  const path = `/api/intranet/albums?id=${album.id}`;
+  const publicPath = `/portfolio/${input.slug}`;
+  assert.equal((await request(publicPath, { session: "" })).status, 404);
+  assert.ok(!(await (await request("/sitemap.xml", { session: "" })).text()).includes(input.slug));
+  assert.ok(!(await (await request("/llms.txt", { session: "" })).text()).includes(input.slug));
+  const published = await request(path, { method: "PATCH", data: { ...input, status: "published", updated_at: album.updated_at } });
+  assert.equal(published.status, 200); album = await published.json();
+  const page = await request(publicPath, { session: "" }); assert.equal(page.status, 200); const html = await page.text(); assert.match(html, /Album ZIP test/);
+  assert.ok(html.includes(`rel="canonical" href="https://flightpr.it${publicPath}"`));
+  assert.match(html, /<title>Titolo SEO di prova \| Flight P\.R\.<\/title>/);
+  assert.ok(html.includes(input.seo_description)); assert.ok(html.includes(input.description));
+  assert.match(html, /ImageGallery/); assert.match(html, /BreadcrumbList/);
+  assert.ok(html.includes('https://flightpr.it/media/test-cover.webp'));
+  const sitemap = await (await request("/sitemap.xml", { session: "" })).text();
+  assert.ok(sitemap.includes(`https://flightpr.it${publicPath}`));
+  assert.ok(!sitemap.includes("/privacy")); assert.ok(!sitemap.includes("/cookie-policy"));
+  assert.ok((await (await request("/llms.txt", { session: "" })).text()).includes(input.seo_description));
+  const listing = await request("/portfolio", { session: "" }); assert.match(await listing.text(), /album-zip-test/);
+  const edit = { ...input, title: "Titolo modificato", cover: input.images[1].src, images: [...input.images].reverse(), status: "published" };
+  const changed = await request(path, { method: "PATCH", data: { ...edit, updated_at: album.updated_at } }); assert.equal(changed.status, 200); const newer = await changed.json();
+  assert.equal(newer.images[0].alt, "Seconda foto"); assert.equal(newer.cover, input.images[1].src);
+  assert.match(await (await request(publicPath, { session: "" })).text(), /Titolo modificato/);
+  assert.equal((await request(path, { method: "PATCH", data: { ...edit, updated_at: "2000-01-01T00:00:00.000Z" } })).status, 409);
+  assert.equal((await request(`${path}&updated_at=2000-01-01T00%3A00%3A00.000Z`, { method: "DELETE" })).status, 409);
+  const withdrawn = await request(path, { method: "PATCH", data: { ...edit, status: "draft", updated_at: newer.updated_at } }); assert.equal(withdrawn.status, 200); album = await withdrawn.json();
+  assert.equal((await request(publicPath, { session: "" })).status, 404);
+  assert.ok(!(await (await request("/sitemap.xml", { session: "" })).text()).includes(input.slug));
+  assert.ok(!(await (await request("/llms.txt", { session: "" })).text()).includes(input.slug));
+  assert.equal((await request(`${path}&updated_at=${encodeURIComponent(album.updated_at)}`, { method: "DELETE" })).status, 200);
+  assert.ok(!(await (await request("/api/intranet/albums")).json()).some((item) => item.id === album.id));
+});
+
+const publicInquiry = { requestId: crypto.randomUUID(), type: "Matrimonio", name: "Giulia", surname: "Rossi", phone: "+39 1234567890", email: "giulia@example.test", company: "", date: "2027-06-10", undecided: false, place: "Roma", services: ["Fotografia", "Drone"], note: "Una richiesta dal sito", channel: "Telefonata", slot: "Mattina · 9–12", privacyAccepted: true, website: "" };
+integration("public contact forms validate origin, privacy, payload size and honeypot without disclosing data", async () => {
+  const path = "/api/contact-requests";
+  assert.equal((await request(path, { method: "POST", session: "", origin: "https://evil.test", data: publicInquiry })).status, 403);
+  assert.equal((await request(path, { method: "POST", session: "", data: { ...publicInquiry, privacyAccepted: false } })).status, 400);
+  assert.equal((await request(path, { method: "POST", session: "", data: { ...publicInquiry, status: "Gestita" } })).status, 400);
+  assert.equal((await request(path, { method: "POST", session: "", data: { ...publicInquiry, note: "x".repeat(20000) } })).status, 413);
+  assert.equal((await request(path, { method: "POST", session: "", data: { ...publicInquiry, website: "https://spam.test" } })).status, 201);
+  assert.equal((await (await request("/api/intranet/requests")).json()).total, 0);
+  assert.equal((await request(path, { session: "" })).status, 405);
+});
+integration("site inquiries are received once, visible only to staff and retain event and enterprise answers", async () => {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const response = await request("/api/contact-requests", { method: "POST", session: "", data: publicInquiry }); assert.equal(response.status, 201); assert.deepEqual(await response.json(), { received: true });
+  }
+  for (const [session, status] of [["", 401], [outsider, 403]]) {
+    assert.equal((await request("/api/intranet/requests", { session })).status, status);
+    assert.equal((await request(`/api/intranet/requests?id=${publicInquiry.requestId}`, { method: "PATCH", session, data: { status: "Gestita" } })).status, status);
+  }
+  let inbox = await (await request("/api/intranet/requests", { session: staff })).json(); assert.equal(inbox.total, 1);
+  const inquiry = inbox.requests[0]; assert.equal(inquiry.id, publicInquiry.requestId); assert.equal(inquiry.preferred_slot, publicInquiry.slot); assert.equal(inquiry.event_date, publicInquiry.date); assert.deepEqual(inquiry.services, publicInquiry.services); assert.equal(inquiry.status, "Nuova");
+  const path = `/api/intranet/requests?id=${inquiry.id}`;
+  assert.equal((await request(path, { method: "PATCH", origin: "https://evil.test", data: { status: "Gestita" } })).status, 403);
+  assert.equal((await request(path, { method: "PATCH", data: { status: "Gestita", name: "Forged" } })).status, 400);
+  assert.equal((await request(path, { method: "PATCH", session: staff, data: { status: "In lavorazione" } })).status, 200);
+  const enterprise = { ...publicInquiry, requestId: crypto.randomUUID(), type: "Servizi Enterprise", company: "Studio test", note: "Servizio foto per il nostro catalogo", date: "2027-01-01", services: ["Video"], place: "Stale" };
+  assert.equal((await request("/api/contact-requests", { method: "POST", session: "", data: enterprise })).status, 201);
+  inbox = await (await request("/api/intranet/requests")).json(); assert.equal(inbox.total, 2);
+  const company = inbox.requests.find((item) => item.id === enterprise.requestId); assert.equal(company.company, enterprise.company); assert.equal(company.note, enterprise.note); assert.equal(company.event_date, null); assert.deepEqual(company.services, []); assert.equal(company.place, "");
+  const page = await request("/intranet/requests"); assert.equal(page.status, 200); assert.match(await page.text(), /Richieste dal sito/);
+  const hostedInbox = await hosted("dash.flightpr.it", "/requests"); assert.equal(hostedInbox.status, 307);
+});
+integration("contact submission rate limits persist across requests while successful retries remain idempotent", async () => {
+  let response;
+  for (let attempt = 0; attempt < 6; attempt++) { response = await request("/api/contact-requests", { method: "POST", session: "", data: { ...publicInquiry, requestId: crypto.randomUUID() } }); if (response.status === 429) break; assert.equal(response.status, 201); }
+  assert.equal(response.status, 429);
+  assert.equal((await request("/api/contact-requests", { method: "POST", session: "", data: publicInquiry })).status, 201);
+  assert.equal((await (await request("/api/intranet/requests")).json()).total, 5);
 });

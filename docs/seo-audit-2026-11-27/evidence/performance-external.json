@@ -1,0 +1,27 @@
+{
+  "measuredAt": "2026-11-27T00:27:42.125Z",
+  "production": {
+    "url": "https://flightpr.it/",
+    "status": 503,
+    "retryAfterSeconds": 3600
+  },
+  "pagespeed": {
+    "status": 429,
+    "reason": "unauthenticated public quota exhausted"
+  },
+  "media": [
+    {
+      "url": "https://www.andreban.com/storage/flightpr/home.mp4",
+      "status": 200,
+      "contentLength": 153307695
+    },
+    {
+      "url": "https://drive.flightpr.it/media/h-portfolio.mp4",
+      "status": 200,
+      "contentLength": 59401717
+    }
+  ],
+  "productionCwv": "unavailable",
+  "lighthouseScore": null,
+  "inp": null
+}
