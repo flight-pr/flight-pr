@@ -143,3 +143,9 @@ Prima dell’uso effettivo completare il collegamento OAuth in ChatGPT e provare
 ChatGPT aggiunge `ui_locales=it-IT` alla richiesta di autorizzazione. Il parser ignora questi parametri aggiuntivi all’ingresso, mantenendo obbligatori PKCE S256, risorsa, client e callback validi; il consenso firmato mantiene uno schema rigoroso.
 
 Se compare ancora `Richiesta OAuth non valida: sono richiesti PKCE S256 e resource.` con tutti i parametri presenti, controllare che il deployment attivo includa la correzione in `lib/mcp/oauth.ts` (`authorizationSchema.strip().safeParse(...)`). Salvare la modifica in Git, fare push e distribuire quel nuovo commit su Vercel. Il redeploy di un commit precedente continua a usare il parser precedente. Dopo il deploy avviare un nuovo collegamento OAuth da ChatGPT. Non servono migrazioni o cambi di variabili d’ambiente per questa correzione.
+
+## Errore di origine dopo il consenso
+
+Se dopo il pulsante di collegamento compare `access_denied` / `Origine non consentita.`, verificare la policy della pagina di consenso. Deve usare `Referrer-Policy: strict-origin`: `no-referrer` può far inviare `Origin: null` nei POST dei normali moduli HTML, che il server rifiuta correttamente. La policy è impostata sia nel documento HTML sia nella regola specifica di `next.config.ts`, dopo gli header globali, per evitare sovrascritture. Mantiene l’origine ed esclude percorso e query OAuth dal Referer. Il controllo POST continua ad accettare soltanto l’origine del server OAuth e mantiene la verifica di cookie firmato, nonce, scadenza e account staff.
+
+Dopo aver distribuito la correzione, avviare una nuova richiesta di collegamento da ChatGPT: la vecchia pagina di consenso già aperta conserva la policy precedente. Non servono modifiche al database né alle variabili d’ambiente.

@@ -96,6 +96,31 @@ integration("OAuth requires staff login, valid callbacks, explicit consent and C
   const denied = await approve(flow, "deny"); const target = new URL(denied.headers.get("location"));
   assert.equal(target.searchParams.get("error"), "access_denied"); assert.equal(target.searchParams.get("iss"), base); assert.equal(target.searchParams.get("state"), "fixture-state");
 });
+integration("OAuth consent preserves browser form origins and rejects null, absent and foreign origins", async () => {
+  const flow = await authorize();
+  const response = await fetch(`${base}/api/mcp/oauth/authorize?${flow.query}`, { headers: { Cookie: staffCookie } });
+  assert.equal(response.status, 200);
+  // Node's fetch does not calculate browser navigation Origin headers. Check the
+  // document policy explicitly so a no-referrer regression cannot pass via our
+  // helper's manually supplied Origin. The form must stay on the issuer host.
+  assert.equal(response.headers.get("referrer-policy"), "strict-origin");
+  const html = await response.text();
+  assert.ok(html.includes('name="referrer" content="strict-origin"'));
+  assert.ok(html.includes('method="post" action="/api/mcp/oauth/authorize"'));
+  assert.ok(!html.includes('name="referrer" content="no-referrer"'));
+  const nonce = html.match(/name="nonce" value="([^"]+)"/)?.[1]; assert.ok(nonce);
+  const cookie = response.headers.get("set-cookie").split(";")[0];
+  const current = { ...flow, nonce, cookie };
+  for (const origin of ["null", "", "https://evil.test"]) {
+    const failure = await approve(current, "allow", { Origin: origin });
+    assert.equal(failure.status, 403);
+    assert.equal((await failure.json()).error, "access_denied");
+  }
+  const missing = await postForm("/api/mcp/oauth/authorize", { nonce, decision: "allow" }, { Cookie: `${staffCookie}; ${cookie}` });
+  assert.equal(missing.status, 403);
+  const success = await approve(current); assert.equal(success.status, 303);
+  assert.ok(new URL(success.headers.get("location")).searchParams.get("code"));
+});
 integration("ChatGPT ui_locales is ignored while OAuth security fields remain mandatory", async () => {
   const flow = await authorize();
   const query = new URLSearchParams(flow.query); query.set("ui_locales", "it-IT"); query.set("prompt", "consent");

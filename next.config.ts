@@ -20,7 +20,12 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" },
-    ] }];
+    ] }, {
+      // This exact match follows the global rule so the consent form preserves
+      // Origin without sending the OAuth URL's path/query as its Referer.
+      source: "/api/mcp/oauth/authorize",
+      headers: [{ key: "Referrer-Policy", value: "strict-origin" }],
+    }];
   },
 };
 
