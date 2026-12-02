@@ -1,23 +1,24 @@
 import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-export async function verifyProposalPage({ origin, slug, id, commit, deploymentId, bypass, dir = 'artifacts/proposal-verification' }) {
+export async function verifyProposalPage({ origin, slug, id, commit, deploymentId, bypass, accessUrl, dir = 'artifacts/proposal-verification' }) {
 await mkdir(dir, { recursive: true });
 const browser = await chromium.launch();
 const report = { id, commit, deploymentId, slug, origin, checks: [], verified: false };
 try {
   // Bypass header is sent exclusively to the pinned deployment origin, never to assets/third parties.
   const context = await browser.newContext();
-  await context.route('**/*', async route => {
+  if (bypass) await context.route('**/*', async route => {
     const request = route.request();
     if (new URL(request.url()).origin === origin) await route.continue({ headers: { ...request.headers(), ...(bypass && { 'x-vercel-protection-bypass': bypass }) } });
     else await route.continue();
   });
   const page = await context.newPage();
+  if (accessUrl) { assert.equal(new URL(accessUrl).origin, origin); await page.goto(accessUrl, { waitUntil: 'domcontentloaded' }); }
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
-    const http = await page.goto(`${origin}/${slug}`, { waitUntil: 'networkidle' });
+    const http = await page.goto(`${origin}/${slug}`, { waitUntil: 'domcontentloaded' });
     assert.equal(http.status(), 200);
     assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex.*nofollow/);
     assert.match((await http.allHeaders())['x-robots-tag'], /noindex.*nofollow/);

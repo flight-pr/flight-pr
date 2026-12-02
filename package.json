@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/proposal-preload-manifest.mjs",
     "start": "next start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:intranet && npm run test:mcp && npm run test:mcp:db && npm run test:proposals",
     "test:intranet": "node --import tsx --test tests/intranet-validation.test.ts tests/intranet-quote.test.ts tests/intranet-transfer-token.test.ts tests/intranet-domains.test.ts tests/intranet-media.test.ts tests/portfolio.test.ts tests/contact-request.test.ts",

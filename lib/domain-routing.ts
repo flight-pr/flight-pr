@@ -8,7 +8,7 @@ export function domainRoute(hostname: string, pathname: string): DomainRoute {
     const preview = host.endsWith(".vercel.app") || ["localhost", "127.0.0.1", "["].includes(host);
     return host === "app.flightpr.it" || preview ? { kind: "next" } : { kind: "deny" };
   }
-  const staticAsset = pathname.startsWith("/_next/") || /^\/(?:favicon(?:\.png|\.webp|\.ico)?|manifest\.webmanifest|og\.png|media\/)/.test(pathname);
+  const staticAsset = pathname === "/proposal-preload.json" || pathname.startsWith("/_next/") || /^\/(?:favicon(?:\.png|\.webp|\.ico)?|manifest\.webmanifest|og\.png|media\/)/.test(pathname);
   if (["flightpr.net", "www.flightpr.net", "www.flightpr.it"].includes(host)) return { kind: "redirect", origin: SITE_ORIGIN, path: pathname };
   if (host === "dash.flightpr.it") {
     if (pathname.startsWith("/api/mcp/oauth/") || pathname === "/.well-known/oauth-authorization-server") return { kind: "next" };

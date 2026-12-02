@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { validatePackage, integrationFiles } from "../lib/code-proposals/package";
 import { CodeProposalService } from "../lib/code-proposals/service";
-import type { ProposalProviders, Deployment } from "../lib/code-proposals/providers";
+import { normalizeDeployment, type ProposalProviders, type Deployment } from "../lib/code-proposals/providers";
 import { parseScopes } from "../lib/mcp/config";
 import { domainRoute } from "../lib/domain-routing";
 import robots from "../app/robots";
@@ -82,4 +82,9 @@ test("preparing a new revision clears verification and stale expected_version ca
 test("registered proposals route on app and protected preview only, robots excludes every proposal",()=>{
  for(const {slug} of codeProposals){assert.equal(domainRoute('app.flightpr.it',`/${slug}`).kind,'next');assert.equal(domainRoute('build-preview.vercel.app',`/${slug}`).kind,'next');assert.equal(domainRoute('flightpr.it',`/${slug}`).kind,'deny');assert.equal(domainRoute('dash.flightpr.it',`/${slug}`).kind,'deny');assert((robots().rules as {disallow:string[]}).disallow.includes(`/${slug}`));}
  assert.equal(domainRoute('app.flightpr.it','/proposal-canvas/villa-test').kind,'next');
+});
+
+test("Vercel responses normalize uid/state and nested project identity", () => {
+ const deployment=normalizeDeployment({uid:"dpl_example",state:"READY",url:"preview.vercel.app",project:{id:"project"}} as Deployment & {uid:string;state:string;project:{id:string}});
+ assert.equal(deployment.id,"dpl_example");assert.equal(deployment.readyState,"READY");assert.equal(deployment.projectId,"project");
 });

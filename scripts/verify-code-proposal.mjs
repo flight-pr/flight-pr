@@ -10,9 +10,9 @@ assert(token && bypass, 'Configure scoped Vercel API token and Protection Bypass
 const response = await fetch(`https://api.vercel.com/v13/deployments/${deploymentId}?teamId=${team}`, { headers: { Authorization: `Bearer ${token}` }, redirect: 'error' });
 assert(response.ok, `Vercel API: ${response.status}`);
 const deployment = await response.json();
-assert.equal(deployment.projectId, project);
+assert.equal(deployment.projectId || deployment.project?.id, project);
 assert.equal(deployment.meta?.githubCommitSha || deployment.gitSource?.sha, commit);
-assert.equal(deployment.readyState, 'READY');
+assert.equal(deployment.readyState || deployment.state, 'READY');
 assert.notEqual(deployment.target, 'production');
 assert.match(deployment.url, /^[a-z0-9-]+\.vercel\.app$/);
 const origin = `https://${deployment.url}`;
