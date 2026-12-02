@@ -12,7 +12,7 @@ export async function startMockService(port = 0) {
   const tables = { staff_profiles: [
     { id: ADMIN_ID, name: "Andrea Demo", email: "admin@example.test", role: "admin", active: true, created_at: new Date().toISOString() },
     { id: STAFF_ID, name: "Giulia Demo", email: "staff@example.test", role: "staff", active: true, created_at: new Date().toISOString() },
-  ], contact_requests: [], portfolio_albums: [], contacts: [], contact_activities: [], landing_pages: [], transfers: [], transfer_files: [], quote_settings: [{ id: "default", values: {} }] };
+  ], site_pages: [], mcp_oauth_clients: [], mcp_oauth_codes: [], mcp_oauth_tokens: [], contact_requests: [], portfolio_albums: [], contacts: [], contact_activities: [], landing_pages: [], transfers: [], transfer_files: [], quote_settings: [{ id: "default", values: {} }] };
   function user(id) { return { id, aud: "authenticated", role: "authenticated", email: tables.staff_profiles.find((s) => s.id === id)?.email || "outside@example.test", email_confirmed_at: new Date().toISOString(), app_metadata: { provider: "email", providers: ["email"] }, user_metadata: {}, identities: [], created_at: new Date().toISOString() }; }
   const authUsers = new Map([ADMIN_ID, STAFF_ID, NONSTAFF_ID].map((id) => [id, user(id)]));
   const passwords = new Map([...authUsers.keys()].map((id) => [id, TEST_PASSWORD]));
@@ -76,8 +76,39 @@ export async function startMockService(port = 0) {
       tables.contact_requests.push({ ...request, status: "Nuova", privacy_accepted_at: new Date().toISOString(), created_at: new Date().toISOString(), updated_at: new Date().toISOString() });
       return send(request.id);
     }
-    const table = url.pathname.split("/")[3]; if (!tables[table]) return send({ message: "Not found" }, 404);
-    let rows = tables[table].filter((row) => [...url.searchParams].every(([key, filter]) => {
+    if (url.pathname === "/rest/v1/rpc/exchange_mcp_oauth_token" && req.method === "POST") {
+      if (authorization !== "Bearer mock-service-key") return send({ message: "Forbidden" }, 403);
+      let grant; let previous;
+      if (body.p_grant_type === "authorization_code") grant = tables.mcp_oauth_codes.find((row) => row.code_hash === body.p_old_hash && row.client_id === body.p_client_id && row.resource === body.p_resource && row.redirect_uri === body.p_redirect_uri && row.code_challenge === body.p_code_challenge && row.expires_at > new Date().toISOString());
+      else if (body.p_grant_type === "refresh_token") {
+        previous = tables.mcp_oauth_tokens.find((row) => row.refresh_hash === body.p_old_hash && row.client_id === body.p_client_id && row.resource === body.p_resource);
+        if (previous?.revoked_at) {
+          for (const row of tables.mcp_oauth_tokens) if (row.family_id === previous.family_id) row.revoked_at = new Date().toISOString();
+          return send({ error: "invalid_grant" });
+        }
+        if (previous && previous.refresh_expires_at > new Date().toISOString()) grant = previous;
+        if (grant && body.p_scope && body.p_scope.split(" ").some((scope) => !grant.scope.split(" ").includes(scope))) return send({ error: "invalid_scope" });
+      }
+      if (!grant || !tables.staff_profiles.some((row) => row.id === grant.user_id && row.active)) return send({ error: "invalid_grant" });
+      const scope = body.p_scope || grant.scope;
+      if (previous) previous.revoked_at = new Date().toISOString();
+      else tables.mcp_oauth_codes = tables.mcp_oauth_codes.filter((row) => row !== grant);
+      tables.mcp_oauth_tokens.push({ id: randomUUID(), client_id: grant.client_id, user_id: grant.user_id, resource: grant.resource, scope, family_id: previous?.family_id || randomUUID(), revoked_at: null, access_hash: body.p_access_hash, refresh_hash: body.p_refresh_hash, expires_at: new Date(Date.now() + 3600000).toISOString(), refresh_expires_at: previous?.refresh_expires_at || new Date(Date.now() + 30 * 86400000).toISOString(), created_at: new Date().toISOString() });
+      return send({ scope });
+    }
+    if (url.pathname === "/rest/v1/rpc/consume_mcp_oauth_limit" && req.method === "POST") return send(true);
+    if (url.pathname === "/rest/v1/rpc/revoke_mcp_oauth_token" && req.method === "POST") {
+      if (authorization !== "Bearer mock-service-key") return send({ message: "Forbidden" }, 403);
+      const token = tables.mcp_oauth_tokens.find((row) => row.client_id === body.p_client_id && [row.access_hash, row.refresh_hash].includes(body.p_hash));
+      if (token) for (const row of tables.mcp_oauth_tokens) if (row.family_id === token.family_id) row.revoked_at = new Date().toISOString();
+      return send(null);
+    }
+    const requestedTable = url.pathname.split("/")[3];
+    const publicPageView = requestedTable === "published_site_pages";
+    const table = publicPageView ? "site_pages" : requestedTable;
+    if (!tables[table]) return send({ code: "PGRST205", message: "Not found" }, 404);
+    if (publicPageView && req.method !== "GET") return send({ message: "Forbidden" }, 403);
+    let rows = tables[table].filter((row) => (!publicPageView || row.published !== null) && [...url.searchParams].every(([key, filter]) => {
       if (["select", "order", "limit", "offset", "or"].includes(key)) return true;
       if (filter.startsWith("eq.")) return String(row[key]) === filter.slice(3);
       if (filter.startsWith("gt.")) return row[key] > filter.slice(3);
@@ -87,17 +118,19 @@ export async function startMockService(port = 0) {
     const accept = req.headers.accept || "";
     if (req.method === "POST") {
       const items = Array.isArray(body) ? body : [body]; rows = items.map((item) => ({ id: randomUUID(), created_at: new Date().toISOString(), updated_at: new Date().toISOString(), ...(table === "staff_profiles" ? { active: true } : {}), ...item }));
-      for (const row of rows) { if (["landing_pages", "portfolio_albums"].includes(table) && tables[table].some((r) => r.slug === row.slug)) return send({ code: "23505", message: "Duplicate slug" }, 409); }
+      for (const row of rows) { if (["landing_pages", "portfolio_albums", "site_pages"].includes(table) && tables[table].some((r) => r.slug === row.slug)) return send({ code: "23505", message: "Duplicate slug" }, 409); }
       tables[table].push(...rows);
       if (table === "contacts") for (const c of rows) tables.contact_activities.push({ id: randomUUID(), contact_id: c.id, author_id: id, body: `Contatto creato · ${c.status}`, created_at: new Date().toISOString() });
       res.statusCode = 201;
     }
-    if (req.method === "PATCH") for (const row of rows) { if (table === "contacts" && body.status !== row.status) tables.contact_activities.push({ id: randomUUID(), contact_id: row.id, author_id: id, body: `Stato: ${row.status} → ${body.status}`, created_at: new Date().toISOString() }); Object.assign(row, body, { updated_at: new Date().toISOString() }); }
+    if (req.method === "PATCH") for (const row of rows) { if (table === "contacts" && body.status !== row.status) tables.contact_activities.push({ id: randomUUID(), contact_id: row.id, author_id: id, body: `Stato: ${row.status} → ${body.status}`, created_at: new Date().toISOString() }); Object.assign(row, body, { ...(table === "site_pages" && { version: row.version + 1 }), updated_at: new Date().toISOString() }); }
     if (req.method === "DELETE") { tables[table] = tables[table].filter((r) => !rows.includes(r)); if (table === "contacts") tables.contact_activities = tables.contact_activities.filter((a) => !rows.some((r) => r.id === a.contact_id)); }
     res.setHeader("Content-Range", `0-${Math.max(0, rows.length - 1)}/${rows.length}`);
     if (req.method === "HEAD") { res.end(); return; }
     const order = url.searchParams.get("order"); if (order) { const [field, dir] = order.split("."); rows = [...rows].sort((a, b) => String(a[field]).localeCompare(String(b[field])) * (dir === "desc" ? -1 : 1)); }
     const offset = Number(url.searchParams.get("offset") || 0); rows = rows.slice(offset, offset + Number(url.searchParams.get("limit") || 1000));
+    if (publicPageView) rows = rows.map(({ id, slug, published, published_at }) => ({ id, slug, published, published_at }));
+    if (table === "site_pages" && url.searchParams.get("select")?.includes("title:draft->>title")) rows = rows.map(({ id, slug, draft, version, published_at, updated_at }) => ({ id, slug, title: draft.title, version, published_at, updated_at }));
     if (accept.includes("vnd.pgrst.object")) return rows.length === 1 ? send(rows[0], res.statusCode) : send({ code: "PGRST116", message: "Not found" }, 406);
     return send(rows, res.statusCode);
   });

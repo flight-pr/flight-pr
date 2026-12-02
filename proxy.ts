@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
   if (target) target.search = request.nextUrl.search;
   const makeResponse = () => target ? NextResponse.rewrite(target, { request }) : NextResponse.next({ request });
   let response = makeResponse();
-  const staffRequest = hostname === "dash.flightpr.it" || request.nextUrl.pathname.startsWith("/intranet") || request.nextUrl.pathname.startsWith("/api/intranet/");
+  const staffRequest = hostname === "dash.flightpr.it" || request.nextUrl.pathname.startsWith("/intranet") || request.nextUrl.pathname.startsWith("/api/intranet/") || request.nextUrl.pathname === "/api/mcp/oauth/authorize";
   if (!staffRequest || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return response;
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, { cookies: {
     getAll: () => request.cookies.getAll(),

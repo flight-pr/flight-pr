@@ -126,3 +126,7 @@ client code and source control.
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+## Flight P.R. MCP
+
+Per creare e gestire nuove pagine del sito da ChatGPT Work, vedere [configurazione e collegamento MCP](docs/mcp-flight-pr.md).

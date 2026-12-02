@@ -8,7 +8,7 @@ import { useState } from "react";
 import { staffActivationUrl, SITE_ORIGIN } from "@/lib/site-origins";
 import { browserAuth } from "@/lib/intranet/browser";
 
-export function Login({ configured }: { configured: boolean }) {
+export function Login({ configured, returnTo = "/intranet" }: { configured: boolean; returnTo?: string }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [reset, setReset] = useState(false); const [notice, setNotice] = useState("");
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -23,7 +23,7 @@ export function Login({ configured }: { configured: boolean }) {
         const { error } = await auth.auth.signInWithPassword({ email, password });
         if (error) throw new Error("Email o password non valide. Verifica le credenziali.");
         // Reload the document after auth changes so previous staff state cannot persist.
-        window.location.assign(new URL("/intranet", window.location.origin).href);
+        window.location.assign(new URL(returnTo, window.location.origin).href);
       }
     } catch (error) { setError(error instanceof Error ? error.message : "Accesso non riuscito."); }
     finally { setBusy(false); }
