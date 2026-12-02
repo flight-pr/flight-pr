@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
         { key: "Content-Security-Policy", value: `sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' ${assetOrigin.origin} data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'` },
       ],
     }, {
+      source: "/media/proposals/:path*",
+      has: [{ type: "host" as const, value: ".*\\.vercel\\.app" }],
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    }, {
       source: "/_next/static/:path*",
       headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
     }, ...codeProposals.map((entry: { slug: string }) => ({
