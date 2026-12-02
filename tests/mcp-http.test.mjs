@@ -96,6 +96,28 @@ integration("OAuth requires staff login, valid callbacks, explicit consent and C
   const denied = await approve(flow, "deny"); const target = new URL(denied.headers.get("location"));
   assert.equal(target.searchParams.get("error"), "access_denied"); assert.equal(target.searchParams.get("iss"), base); assert.equal(target.searchParams.get("state"), "fixture-state");
 });
+integration("ChatGPT ui_locales is ignored while OAuth security fields remain mandatory", async () => {
+  const flow = await authorize();
+  const query = new URLSearchParams(flow.query); query.set("ui_locales", "it-IT"); query.set("prompt", "consent");
+  const response = await fetch(`${base}/api/mcp/oauth/authorize?${query}`, { headers: { Cookie: staffCookie } });
+  assert.equal(response.status, 200); const html = await response.text();
+  const nonce = html.match(/name="nonce" value="([^"]+)"/)?.[1]; assert.ok(nonce);
+  const cookie = response.headers.get("set-cookie").split(";")[0];
+  const approved = await approve({ ...flow, nonce, cookie }); assert.equal(approved.status, 303);
+  const code = new URL(approved.headers.get("location")).searchParams.get("code"); assert.ok(code);
+  const token = await postForm("/api/mcp/oauth/token", { grant_type: "authorization_code", client_id: app.client_id, code, code_verifier: flow.verifier, redirect_uri: callback, resource }); assert.equal(token.status, 200);
+  for (const field of ["code_challenge", "code_challenge_method", "resource"]) {
+    const invalid = new URLSearchParams(query); invalid.delete(field);
+    const failure = await fetch(`${base}/api/mcp/oauth/authorize?${invalid}`, { headers: { Cookie: staffCookie } });
+    assert.equal(failure.status, 400); assert.ok((await failure.json()).error_description.includes(field));
+  }
+  const duplicate = new URLSearchParams(query); duplicate.append("resource", "https://evil.test");
+  assert.equal((await fetch(`${base}/api/mcp/oauth/authorize?${duplicate}`, { headers: { Cookie: staffCookie } })).status, 400);
+  const plain = new URLSearchParams(query); plain.set("code_challenge_method", "plain");
+  assert.equal((await fetch(`${base}/api/mcp/oauth/authorize?${plain}`, { headers: { Cookie: staffCookie } })).status, 400);
+  const login = await fetch(`${base}/api/mcp/oauth/authorize?${query}`, { redirect: "manual" });
+  assert.equal(login.status, 303); assert.match(login.headers.get("location"), /login\?returnTo=/);
+});
 integration("OAuth binds single-use codes to PKCE, client and resource", async () => {
   const flow = await authorize();
   const response = await approve(flow); assert.equal(response.status, 303);

@@ -35,9 +35,15 @@ export async function registerClient(input: unknown) {
   return { ...data, client_id: result.data.id, client_id_issued_at: Math.floor(Date.now() / 1000), token_endpoint_auth_method: "none" };
 }
 export async function validateAuthorization(params: URLSearchParams) {
-  if ([...new Set(params.keys())].some((key) => params.getAll(key).length !== 1)) throw new OAuthError("invalid_request", "Parametri OAuth duplicati.");
-  const input = authorizationSchema.safeParse(Object.fromEntries(params));
-  if (!input.success) throw new OAuthError("invalid_request", "Richiesta OAuth non valida: sono richiesti PKCE S256 e resource.");
+  if (Object.keys(authorizationSchema.shape).some((key) => params.getAll(key).length > 1)) throw new OAuthError("invalid_request", "Parametri OAuth duplicati.");
+  // OAuth authorization endpoints must ignore unrecognized parameters (RFC 6749
+  // section 3.1). ChatGPT includes UI hints such as ui_locales=it-IT.
+  // Strip these only at the HTTP boundary; signed consent remains strict.
+  const input = authorizationSchema.strip().safeParse(Object.fromEntries(params));
+  if (!input.success) {
+    const fields = [...new Set(input.error.issues.map((issue) => issue.path.join(".")))].join(", ");
+    throw new OAuthError("invalid_request", `Richiesta OAuth non valida: verifica ${fields}. Sono richiesti PKCE S256 e resource.`);
+  }
   const config = mcpConfig(); const request = input.data;
   if (request.resource !== config.resource) throw new OAuthError("invalid_target", "Risorsa MCP non valida.");
   try { request.scope = parseScopes(request.scope).join(" "); } catch { throw new OAuthError("invalid_scope", "Permessi non supportati."); }

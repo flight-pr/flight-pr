@@ -137,3 +137,9 @@ I test HTTP avviano un server Next e un servizio Supabase **fittizio su loopback
 `test:mcp:db` usa PGlite (motore PostgreSQL in memoria) per applicare la migrazione reale e verificare RLS, privilegi per colonna, isolamento delle bozze, trigger di versione, transazioni dei token, revoca e limiti delle funzioni SQL. Il test inizializza una tabella staff minima per isolare la migrazione: il deploy deve comunque usare le migrazioni intranet complete del progetto.
 
 Prima dell’uso effettivo completare il collegamento OAuth in ChatGPT e provare creazione, anteprima, pubblicazione e ritiro con una pagina di prova. Il test tramite client SDK locale non equivale a una connessione già verificata nell’account ChatGPT.
+
+## Errore OAuth con ui_locales
+
+ChatGPT aggiunge `ui_locales=it-IT` alla richiesta di autorizzazione. Il parser ignora questi parametri aggiuntivi all’ingresso, mantenendo obbligatori PKCE S256, risorsa, client e callback validi; il consenso firmato mantiene uno schema rigoroso.
+
+Se compare ancora `Richiesta OAuth non valida: sono richiesti PKCE S256 e resource.` con tutti i parametri presenti, controllare che il deployment attivo includa la correzione in `lib/mcp/oauth.ts` (`authorizationSchema.strip().safeParse(...)`). Salvare la modifica in Git, fare push e distribuire quel nuovo commit su Vercel. Il redeploy di un commit precedente continua a usare il parser precedente. Dopo il deploy avviare un nuovo collegamento OAuth da ChatGPT. Non servono migrazioni o cambi di variabili d’ambiente per questa correzione.
