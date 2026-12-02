@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+
+const project = 'prj_zIaAud7og1m65zIkM3EsGfwDDTDI', team = 'team_Jq6l7PIRw0vpoDOtRZ0AM4km';
+const { PROPOSAL_ID: id, PROPOSAL_COMMIT: commit, PROPOSAL_SLUG: slug, PROPOSAL_DEPLOYMENT: deploymentId, PROPOSALS_VERCEL_TOKEN: token, PROPOSALS_VERCEL_BYPASS: bypass } = process.env;
+assert.match(id || '', /^[a-f0-9-]{36}$/);
+assert.match(commit || '', /^[a-f0-9]{40}$/);
+assert.match(slug || '', /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
+assert.match(deploymentId || '', /^dpl_[a-zA-Z0-9]+$/);
+assert(token && bypass, 'Configure scoped Vercel API token and Protection Bypass for Automation');
+const response = await fetch(`https://api.vercel.com/v13/deployments/${deploymentId}?teamId=${team}`, { headers: { Authorization: `Bearer ${token}` }, redirect: 'error' });
+assert(response.ok, `Vercel API: ${response.status}`);
+const deployment = await response.json();
+assert.equal(deployment.projectId, project);
+assert.equal(deployment.meta?.githubCommitSha || deployment.gitSource?.sha, commit);
+assert.equal(deployment.readyState, 'READY');
+assert.notEqual(deployment.target, 'production');
+assert.match(deployment.url, /^[a-z0-9-]+\.vercel\.app$/);
+const origin = `https://${deployment.url}`;
+const { verifyProposalPage } = await import('./lib/verify-proposal-page.mjs');
+await verifyProposalPage({ origin, slug, id, commit, deploymentId, bypass });

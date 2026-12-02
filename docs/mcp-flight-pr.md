@@ -1,8 +1,68 @@
 # Flight P.R. — MCP per ChatGPT Work
 
-Il progetto include un server MCP remoto Streamable HTTP, integrato in Next.js, per due flussi separati: **Proposte web e DEMO su `https://app.flightpr.it/<slug>`** e nuove pagine del sito principale su `https://flightpr.it/<slug>`. Entrambi usano lo stesso endpoint MCP `https://flightpr.it/api/mcp`; il dominio dell’endpoint non determina il dominio delle pagine generate. L’autenticazione usa gli account staff Supabase già esistenti, con consenso OAuth, PKCE S256 e registrazione dinamica dei client (DCR). Non servono chiavi OpenAI né un processo MCP separato.
+Il progetto include un server MCP remoto Streamable HTTP, integrato in Next.js, per tre flussi separati: proposte Next.js su misura (Cavallo di Troia), **Proposte web e DEMO su `https://app.flightpr.it/<slug>`** e nuove pagine del sito principale su `https://flightpr.it/<slug>`. Entrambi usano lo stesso endpoint MCP `https://flightpr.it/api/mcp`; il dominio dell’endpoint non determina il dominio delle pagine generate. L’autenticazione usa gli account staff Supabase già esistenti, con consenso OAuth, PKCE S256 e registrazione dinamica dei client (DCR). Non servono chiavi OpenAI né un processo MCP separato.
 
-Il codice e la migrazione sono pronti nel repository. Questo intervento **non applica la migrazione al database remoto, non modifica le variabili Vercel e non pubblica un deployment**. La connessione in ChatGPT richiede prima l’attivazione descritta sotto.
+Per attivare i nuovi strumenti servono il rilascio del codice server, la migrazione e i secret indicati sotto. Una preview di branch non aggiorna automaticamente l’endpoint MCP di produzione. La prova Villa dei Volsci deve restare in anteprima.
+
+## Cavallo di Troia: proposte Next.js su misura
+
+Questo flusso conserva il codice nel repository `flight-pr/flight-pr` e lo stato nelle tabelle **code_proposals** e **code_proposal_assets**. Non scrive `landing_pages`, `site_pages` o l’editor staff. Manzone, Eli MUA e Veronica restano pagine autonome; il nuovo registro permette altrettanta libertà visiva per ogni proposta senza aggiungere condizioni manuali per ogni slug.
+
+| Strumento | Scope | Uso |
+|---|---|---|
+| `flight_describe_proposals` | `proposals:read` | Contratto del pacchetto e sequenza operativa |
+| `flight_get_proposal` | `proposals:read` | ID, versione e revisione |
+| `flight_create_proposal` | `proposals:write` | Prenota slug e titolo dopo verifica collisioni |
+| `flight_prepare_proposal` | `proposals:write` | Pacchetto completo → branch, commit e build GitHub–Vercel |
+| `flight_begin_proposal_asset` | `proposals:write` | Inizia immagine multipart fino a 25 MiB |
+| `flight_proposal_asset_part` | `proposals:write` | URL PUT di una parte, valido 10 minuti |
+| `flight_complete_proposal_asset` | `proposals:write` | Verifica hash, dimensione e formato, rende immutabile l’asset |
+| `flight_proposal_preview` | `proposals:read` | Stato build, log, URL protetto ed esito verifica |
+| `flight_verify_proposal` | `proposals:write` | Avvia verifica browser della revisione esatta |
+| `flight_publish_proposal` | `proposals:publish` | Pubblica solo il commit verificato; attendi READY e HTTP prima dell’URL finale |
+
+Ogni famiglia richiede il proprio `:read`. Preparazione/verifica richiedono `proposals:read proposals:write`. Abilitare **anche `proposals:publish`** soltanto per permettere il successivo comando «pubblicalo». Gli scope `landings:*` e `pages:*` non concedono questi diritti. La pubblicazione è uno strumento separato, annotato distruttivo e vincolato dal server; l’intenzione dell’utente deve essere esplicita nella conversazione.
+
+### Pacchetto e isolamento
+
+Inviare a `flight_prepare_proposal` `{id, expected_version, files, asset_ids?}`. `files` sostituisce l’intero pacchetto; ogni file contiene `{path, content, encoding: "utf8" | "base64"}`. Percorsi relativi, ad esempio `page.tsx`, `villa.css`, `components/Gallery.tsx`, `assets/hero.webp`. `page.tsx` esporta un Client Component default. Vietati API, server actions, configurazioni, SVG attivi, import esterni o verso altri percorsi del repository. Sono disponibili React, lucide-react, framer-motion e next/image oltre agli import relativi interni. Per next/image usare immagini locali o il dominio media già configurato; il normale `<img>` funziona anche senza ottimizzatore.
+
+Il server accetta massimo 60 file, 400.000 byte per file inline e 700.000 byte decodificati complessivi, entro il trasporto MCP da 1 MiB. Il sorgente va in `app/_proposals/<slug>/`; i raster inline in `public/media/proposals/<slug>/`. Il server gestisce esclusivamente quei percorsi, `data/code-proposals.json` e `app/code-proposals.generated.tsx`. Aggiorna il registro da main senza sostituire altre proposte; routing, SiteShell, schema CMS/landing, robots e sitemap leggono quel registro. Nessun input può scegliere repository, progetto Vercel o percorsi di integrazione diversi.
+
+Per file grandi: dichiarare nome, byte, MIME e SHA256 con `flight_begin_proposal_asset`; chiedere ogni URL con `flight_proposal_asset_part`, caricare parti binarie da 5 MiB (ultima più piccola), completare con `parts: [{PartNumber, ETag}]`. Includere gli `asset_id` validati in `asset_ids`. Il server genera `assets.json`: `import assets from "./assets.json"`, poi `<img src={assets["hero.webp"]} ... />`. L’URL include hash del contenuto e non è sovrascrivibile tramite MCP. L’upload temporaneo usa `staging/code-proposals/`; configurare R2 per abortire multipart incompleti e cancellare staging dopo un giorno. Se il completamento fallisce per hash o formato, iniziare un nuovo upload. Configurare CORS R2 per PUT, header Content-Type ed esposizione ETag se il caricatore usa un browser.
+
+Ogni pagina è una route Next.js effettiva, con un canvas client isolato in iframe `sandbox="allow-scripts"` senza `allow-same-origin`. Questo mantiene CSS e interazioni propri senza eseguire il codice ricevuto durante SSR. CSP blocca connessioni, form reali, script esterni e incorporamenti; il wrapper blocca la navigazione esterna e mostra «Proposta Flight P.R.». I link `#sezione` restano navigabili; pulsanti e form restano demo. Nessuna credenziale viene passata al canvas. La pagina e il canvas hanno `noindex, nofollow`; gli slug registrati non entrano nella sitemap e sono esclusi da robots. Il dominio principale e dash rifiutano tali percorsi; app e preview Vercel li servono direttamente, senza riscriverli come landing del template.
+
+### Anteprima, verifica e pubblicazione
+
+1. `create` restituisce ID/versione, dopo aver controllato cartelle statiche, landing, CMS e registro. La migrazione prenota lo slug anche contro inserimenti concorrenti negli altri archivi.
+2. `prepare` crea `proposal/<id>/v<version>` dal main corrente e un commit atomico. La connessione GitHub–Vercel esistente avvia la preview. Rileggere con `preview` fino a `READY`; in errore restituisce log ripuliti dai secret. L’URL è del deployment immutabile con `/<slug>`, protetto da Vercel Authentication.
+3. `verify(id, commit)` richiede READY e branch ancora sul commit. Avvia il workflow attendibile **verify-code-proposal.yml su main**, senza eseguire il candidato sul runner. Il workflow controlla progetto/SHA/stato tramite Vercel e verifica nel browser desktop/mobile wrapper, noindex, sandbox, immagini, ancore e overflow. Screenshot e report sono negli artifact GitHub. `preview` registra `verified_commit` solo dopo quel workflow riuscito. Un aggiornamento azzera la verifica.
+4. Solo dopo richiesta esplicita, `publish(id, commit)` ricontrolla branch, ricevuta della verifica e main. Per preservare esattamente lo SHA verificato avanza main con fast-forward (`force:false`); se main è avanzato richiede nuova preparazione/verifica. Se le protezioni GitHub impediscono la scrittura, restituisce errore: nessun bypass dei branch rules. Ripetere la chiamata sullo stesso commit per attendere il deploy produzione. Nessuna promozione di altri progetti o merge con SHA diverso.
+5. L’URL `https://app.flightpr.it/<slug>` arriva solo se il deployment produzione è READY, il dominio punta allo stesso progetto e SHA e l’HTTP pubblico risponde 200 con digest della proposta e noindex. Se non è pronto, `public_url` è `null`. Il risultato può richiedere più polling.
+
+La prima introduzione del flusso va rilasciata su main senza la proposta di prova: il workflow deve già esistere su main prima che Work lo invochi. Il commit della prova Villa è separato dal commit infrastrutturale, così è possibile integrare il solo server mantenendo Villa in preview.
+
+### Configurazione server e GitHub Actions
+
+- Applicare `supabase/migrations/20261202231610_code_proposals.sql` dopo le migrazioni intranet e CMS/OAuth. RLS e grants negano gli archivi a anon/authenticated: solo il server con service role li legge/scrive.
+- Vercel, solo server: `PROPOSALS_GITHUB_TOKEN`, fine-grained token limitato a **flight-pr/flight-pr**, Contents read/write, Actions read/write, Metadata read; `PROPOSALS_VERCEL_TOKEN`, limitato al team e al solo progetto Flight P.R., lettura progetto/deployment/log. Nessuna creazione di nuovi progetti. I token non sono forniti da Work né salvati nel branch.
+- Repository e progetto sono fissati nel provider: `flight-pr/flight-pr`, `prj_zIaAud7og1m65zIkM3EsGfwDDTDI`, team `team_Jq6l7PIRw0vpoDOtRZ0AM4km`. Prima di scrivere il server controlla il collegamento GitHub del progetto e Deployment Protection. Mantenere attiva Vercel Authentication per le preview.
+- Nell’environment GitHub Actions **proposal-verification** impostare `PROPOSALS_VERCEL_TOKEN` e `PROPOSALS_VERCEL_BYPASS` (Protection Bypass for Automation del solo progetto). Il secondo è usato esclusivamente verso l’origine del deployment verificato; non viene restituito nei risultati MCP o nei link. Abilitare Actions e `workflow_dispatch`. Non concedere secret a codice candidato o pull_request_target.
+- Riusa R2_SITE_BUCKET e le credenziali R2_SITE già separate dagli upload intranet; configurare pulizia/CORS come sopra. Il progetto Vercel deve permettere la durata della funzione MCP (300 s).
+- Se main ha una policy che vieta il fast-forward al servizio, configurare un’identità di rilascio con il solo diritto necessario a questo repository, oppure mantenere la pubblicazione bloccata. Non disabilitare protezioni globali.
+
+### Aggiornare Work
+
+Dopo il rilascio del server, aprire la connessione esistente in [ChatGPT Plugins](https://chatgpt.com/plugins), selezionare **Refresh**, verificare i dieci nuovi strumenti `*_proposal*` e riconnettere l’account per concedere `proposals:read proposals:write` e, se desiderato, `proposals:publish`. Conservare endpoint `https://flightpr.it/api/mcp`, OAuth con DCR e account staff. Aprire una nuova conversazione con Cavallo di Troia e richiedere esplicitamente il flusso Next.js (`flight_describe_proposals`), evitando gli strumenti del template Attività. Le vecchie autorizzazioni non acquisiscono nuovi scope tramite refresh token. Non serve duplicare il server MCP.
+
+Riferimento per Refresh e nuova conversazione: [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt#refresh-metadata). Il plugin Cavallo di Troia mantiene la sua identità; questa estensione modifica il server nel repository, non ripubblica il pacchetto del plugin.
+
+### Test e prova
+
+`npm run test:proposals` verifica pacchetti, percorsi, slug, scope, stati preview, SHA pubblicabile e invalidazione della verifica. `npm run test:mcp:db` esegue PostgreSQL/PGlite per RLS e collisioni tra archivi. `INTRANET_TEST_MODE=production npm run test:intranet:integration` verifica discovery OAuth/MCP, scope pubblicazione e regressioni CMS/landing. `scripts/verify-code-proposal.mjs` è il verificatore del deployment; conserva report e screenshot desktop/mobile.
+
+Per Villa dei Volsci è stata usata `Villa-dei-Volsci-Nextjs.patch`, estraendo solo pagina, CSS e otto immagini. Le vecchie modifiche manuali a routing e sitemap della patch sono sostituite dal registro gestito. Metadati e dicitura sono garantiti dal wrapper; contenuto, layout e immagini illustrative restano quelli della patch. **Non pubblicare questa proposta durante la prova.**
 
 ## Proposte web su app.flightpr.it
 

@@ -1,7 +1,13 @@
 import { DASH_ORIGIN, LANDING_ORIGIN, SITE_ORIGIN, TRANSFER_ORIGIN } from "./site-origins";
+import { isCodeProposal } from "./code-proposals/registry";
 export type DomainRoute = { kind: "redirect" | "rewrite"; path: string; origin?: string } | { kind: "deny" } | { kind: "next" };
 export function domainRoute(hostname: string, pathname: string): DomainRoute {
   const host = hostname.toLowerCase().split(":")[0];
+  const slug = pathname.split("/")[1];
+  if (isCodeProposal(slug) || slug === "proposal-canvas") {
+    const preview = host.endsWith(".vercel.app") || ["localhost", "127.0.0.1", "["].includes(host);
+    return host === "app.flightpr.it" || preview ? { kind: "next" } : { kind: "deny" };
+  }
   const staticAsset = pathname.startsWith("/_next/") || /^\/(?:favicon(?:\.png|\.webp|\.ico)?|manifest\.webmanifest|og\.png|media\/)/.test(pathname);
   if (["flightpr.net", "www.flightpr.net", "www.flightpr.it"].includes(host)) return { kind: "redirect", origin: SITE_ORIGIN, path: pathname };
   if (host === "dash.flightpr.it") {

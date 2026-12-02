@@ -178,7 +178,9 @@ integration("OAuth binds single-use codes to PKCE, client and resource", async (
   assert.equal((await postForm("/api/mcp/oauth/token", params)).status, 400);
   const get = await fetch(resource, { headers: { Authorization: `Bearer ${tokens.access_token}` } }); assert.equal(get.status, 405);
   sdk = await connect(tokens.access_token);
-  const { tools } = await sdk.listTools(); assert.equal(tools.length, 14);
+  const { tools } = await sdk.listTools(); assert.equal(tools.length, 24);
+  const proposalPublish = tools.find(tool => tool.name === "flight_publish_proposal"); assert.deepEqual(proposalPublish._meta.securitySchemes[0].scopes, ["proposals:read", "proposals:publish"]);
+  const denied = await sdk.callTool({ name: "flight_publish_proposal", arguments: { id: crypto.randomUUID(), commit: "a".repeat(40) } }); assert.equal(denied.isError, true); assert.match(denied._meta["mcp/www_authenticate"][0], /proposals:publish/);
   const publish = tools.find((tool) => tool.name === "flight_publish_page"); assert.equal(publish.annotations.readOnlyHint, false); assert.equal(publish.annotations.destructiveHint, true);
   const structure = await sdk.callTool({ name: "flight_describe_pages", arguments: {} }); assert.ok(structure.structuredContent.content_schema);
 });
@@ -292,4 +294,16 @@ integration("proposal withdrawal, staff-editor conflicts and template isolation 
   const locationResponse = await fetch(`${base}/api/intranet/landings`, { method: "POST", headers: { Cookie: staffCookie, Origin: base, "Content-Type": "application/json" }, body: JSON.stringify({ ...data, slug: "location-isolata-mcp", template: "location" }) }); assert.equal(locationResponse.status, 201); const location = await locationResponse.json();
   assert.equal((await proposalSdk.callTool({ name: "flight_get_landing", arguments: { id: location.id } })).structuredContent.status, 404);
   await proposalSdk.close();
+});
+
+integration("registered code proposal has direct app routing, noindex, sandbox and no sitemap entry", async () => {
+  const { readFile } = await import('node:fs/promises');
+  const entries = JSON.parse(await readFile(new URL('../data/code-proposals.json', import.meta.url), 'utf8'));
+  for (const {slug} of entries) {
+    const response = await hosted('app.flightpr.it', `/${slug}`); assert.equal(response.status, 200);
+    const html = await response.text(); assert.match(html, /noindex, nofollow/); assert.match(html, /Proposta Flight P\.R\./); assert.match(html, /sandbox="allow-scripts"/);
+    assert.equal((await hosted('flightpr.it', `/${slug}`)).status,404);
+    const canvas=await hosted('app.flightpr.it', `/proposal-canvas/${slug}`);assert.equal(canvas.status,200);assert.match(canvas.headers.get('content-security-policy'),/connect-src 'none'.*form-action 'none'/);
+    assert(!(await (await hosted('flightpr.it','/sitemap.xml')).text()).includes(`/${slug}`));
+  }
 });

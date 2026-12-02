@@ -104,3 +104,18 @@ test("PostgreSQL rate limits persist across requests and isolate clients", async
   assert.equal((await db.query("select public.consume_mcp_oauth_limit('register',$1,false) as ok", [key])).rows[0].ok, false);
   assert.equal((await db.query("select public.consume_mcp_oauth_limit('register',$1,false) as ok", [hash("different-requester")])).rows[0].ok, true);
 });
+
+test("code proposals migration protects drafts and reserves slugs across the separate archives", async () => {
+  await db.exec('create table public.landing_pages(id uuid primary key default gen_random_uuid(), slug text unique)');
+  await db.exec(await readFile(new URL('../supabase/migrations/20261202231610_code_proposals.sql', import.meta.url), 'utf8'));
+  await db.query("insert into public.code_proposals(slug,title,created_by) values('reserved-proposal','Demo',$1)",[staff]);
+  await assert.rejects(db.query("insert into public.site_pages(slug,draft) values('reserved-proposal','{}')"), /Slug reserved/);
+  await assert.rejects(db.query("insert into public.landing_pages(slug) values('reserved-proposal')"), /Slug reserved/);
+  await db.query("insert into public.landing_pages(slug) values('landing-reserved')");
+  await assert.rejects(db.query("insert into public.code_proposals(slug,title) values('landing-reserved','Demo')"), /Slug already/);
+  for(const role of ['anon','authenticated']) {
+    await db.exec(`set role ${role}`);
+    try { await assert.rejects(db.query('select * from public.code_proposals'), /permission denied/); await assert.rejects(db.query('select * from public.code_proposal_assets'), /permission denied/); }
+    finally { await db.exec('reset role'); }
+  }
+});
