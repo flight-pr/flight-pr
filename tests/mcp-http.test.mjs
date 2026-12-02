@@ -121,6 +121,29 @@ integration("OAuth consent preserves browser form origins and rejects null, abse
   const success = await approve(current); assert.equal(success.status, 303);
   assert.ok(new URL(success.headers.get("location")).searchParams.get("code"));
 });
+integration("consent CSP permits the validated OAuth redirect and successful submission consumes its cookie", async () => {
+  const flow = await authorize();
+  const response = await fetch(`${base}/api/mcp/oauth/authorize?${flow.query}`, { headers: { Cookie: staffCookie } });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  // The document-level policy also works when Next/Vercel applies global CSP
+  // headers. A self-only form-action would block Chrome's external 303 redirect
+  // after the server had already cleared the consent cookie.
+  assert.ok(html.includes('http-equiv="Content-Security-Policy"'));
+  assert.ok(html.includes("form-action &#39;self&#39; https://chatgpt.com;"));
+  assert.ok(!html.includes("form-action &#39;self&#39;;"));
+  const policy = response.headers.get("content-security-policy") || "";
+  const headerFormAction = /(?:^|;)\s*form-action\s+([^;]+)/.exec(policy)?.[1];
+  if (headerFormAction) assert.equal(headerFormAction, "'self' https://chatgpt.com");
+  const nonce = html.match(/name="nonce" value="([^"]+)"/)?.[1]; assert.ok(nonce);
+  const cookie = response.headers.get("set-cookie").split(";")[0];
+  const current = { ...flow, nonce, cookie };
+  const approved = await approve(current); assert.equal(approved.status, 303);
+  const target = new URL(approved.headers.get("location")); assert.equal(target.origin, new URL(callback).origin); assert.ok(target.searchParams.get("code"));
+  assert.match(approved.headers.get("set-cookie"), /Max-Age=0/);
+  const repeated = await approve(current, "allow", { Cookie: staffCookie });
+  assert.equal(repeated.status, 403);
+});
 integration("ChatGPT ui_locales is ignored while OAuth security fields remain mandatory", async () => {
   const flow = await authorize();
   const query = new URLSearchParams(flow.query); query.set("ui_locales", "it-IT"); query.set("prompt", "consent");

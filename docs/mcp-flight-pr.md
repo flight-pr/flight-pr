@@ -149,3 +149,11 @@ Se compare ancora `Richiesta OAuth non valida: sono richiesti PKCE S256 e resour
 Se dopo il pulsante di collegamento compare `access_denied` / `Origine non consentita.`, verificare la policy della pagina di consenso. Deve usare `Referrer-Policy: strict-origin`: `no-referrer` può far inviare `Origin: null` nei POST dei normali moduli HTML, che il server rifiuta correttamente. La policy è impostata sia nel documento HTML sia nella regola specifica di `next.config.ts`, dopo gli header globali, per evitare sovrascritture. Mantiene l’origine ed esclude percorso e query OAuth dal Referer. Il controllo POST continua ad accettare soltanto l’origine del server OAuth e mantiene la verifica di cookie firmato, nonce, scadenza e account staff.
 
 Dopo aver distribuito la correzione, avviare una nuova richiesta di collegamento da ChatGPT: la vecchia pagina di consenso già aperta conserva la policy precedente. Non servono modifiche al database né alle variabili d’ambiente.
+
+## Il primo clic non torna a ChatGPT e il secondo risulta scaduto
+
+Se la console di Chrome mostra una violazione di `form-action 'self'`, la CSP sta bloccando il redirect OAuth dopo il POST. Il server ha già preparato il codice e cancellato il cookie di consenso; un secondo invio dalla vecchia pagina viene quindi rifiutato come scaduto.
+
+La pagina di consenso consente ora `form-action 'self'` più l’origine del callback validato per quel client. La policy viene inviata nell’header e nel documento HTML, così resta efficace anche con gli header globali di Next/Vercel. Il callback completo deve comunque corrispondere esattamente a quello registrato e configurato: non sono ammessi domini arbitrari. Restano attive tutte le verifiche di origine, nonce, account, PKCE e scadenza.
+
+Dopo il deploy chiudere la vecchia pagina di consenso e riavviare il collegamento da ChatGPT, usando una nuova richiesta OAuth.
