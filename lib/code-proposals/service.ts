@@ -47,7 +47,7 @@ export class CodeProposalService {
     files.push({ path: `app/_proposals/${proposal.slug}/assets.json`, content: JSON.stringify(assets) });
     for (const old of proposal.files) if ((old.startsWith(`app/_proposals/${proposal.slug}/`) || old.startsWith(`public/media/proposals/${proposal.slug}/`)) && main.paths.includes(old) && !files.some(f => f.path === old)) files.push({ path: old, sha: null });
     files.push(...integrationFiles([...entries.filter((entry) => entry.slug !== proposal.slug), { slug: proposal.slug, title: proposal.title, id: proposal.id, digest }]));
-    const locked = await this.db.from("code_proposals").update({ state: "preparing", version: proposal.version + 1, verified_commit: null, verified_at: null, verification_run: null, deployment_id: null }).eq("id", proposal.id).eq("version", proposal.version).select().maybeSingle(); dbError(locked.error);
+    const locked = await this.db.from("code_proposals").update({ state: "preparing", version: proposal.version + 1, verified_commit: null, verified_at: null, verification_run: null, deployment_id: null }).eq("id", proposal.id).eq("version", proposal.version).eq("state", proposal.state).select().maybeSingle(); dbError(locked.error);
     if (!locked.data) throw new ApiError(409, "La proposta è stata modificata.");
     const branch = `proposal/${proposal.id}/v${proposal.version + 1}`;
     try {

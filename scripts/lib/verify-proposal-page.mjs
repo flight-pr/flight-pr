@@ -46,8 +46,15 @@ try {
       assert(await frame.locator(`[id="${href.slice(1)}"]`).count(), `Missing navigation target ${href}`);
       if (await link.isVisible()) { await link.click(); assert.equal(new URL(page.url()).pathname, `/${slug}`); }
     }
+    await frame.locator('[data-proposal-content]').evaluate(root => {
+      const form = document.createElement('form'); form.method = 'POST'; root.appendChild(form); form.requestSubmit(); form.remove();
+    });
+    await frame.getByRole('status').filter({ hasText: 'nessuna richiesta' }).waitFor();
+    await frame.getByRole('button', { name: 'Chiudi avviso' }).click();
+    const details = frame.locator('[data-proposal-content] details');
+    if (await details.count()) { await details.first().locator('summary').click(); assert.equal(await details.first().getAttribute('open'), ''); }
     await page.screenshot({ path: `${dir}/${viewport.width}.png`, fullPage: true });
-    report.checks.push({ viewport, images: state.images.length, internalLinks: await links.count(), robots: true, sandbox: true, noOverflow: true });
+    report.checks.push({ viewport, images: state.images.length, internalLinks: await links.count(), robots: true, sandbox: true, demoSubmitIntercepted: true, noOverflow: true });
   }
   assert.deepEqual(errors, [], `Browser errors: ${errors.join('; ')}`);
   report.verified = true;
