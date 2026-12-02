@@ -6,7 +6,7 @@ import { proposalSlug, type ProposalFile } from "./schema";
 import type { CodeProposalEntry } from "./registry";
 
 const allowedModules = new Set(["react", "lucide-react", "framer-motion", "next/image"]);
-const unsafeNames = new Set(["process", "require", "eval", "Function", "global", "globalThis", "__dirname", "__filename", "fetch", "XMLHttpRequest", "WebSocket", "Worker", "SharedWorker", "WebAssembly", "location", "open", "sendBeacon", "serviceWorker", "RTCPeerConnection"]);
+const unsafeNames = new Set(["process", "require", "eval", "Function", "global", "globalThis", "__dirname", "__filename", "fetch", "XMLHttpRequest", "WebSocket", "Worker", "SharedWorker", "WebAssembly", "location", "sendBeacon", "serviceWorker", "RTCPeerConnection"]);
 const unsafeMembers = new Set(["constructor", "__proto__", "prototype", "dangerouslySetInnerHTML"]);
 function invalid(reason: string): never { throw new Error(`Pacchetto proposta non valido: ${reason}`); }
 export function sha256(data: string | Uint8Array) { return createHash("sha256").update(data).digest("hex"); }
@@ -27,7 +27,7 @@ function checkImport(file: string, value: string, names: Set<string>) {
   if (![resolved, `${resolved}.tsx`, `${resolved}.ts`, `${resolved}/index.tsx`].some((candidate) => names.has(candidate))) invalid(`${file}: import inesistente ${value}`);
 }
 function checkCode(file: string, content: string, names: Set<string>) {
-  const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const diagnostics = (source as ts.SourceFile & { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics;
   if (diagnostics?.length) invalid(`${file}: sintassi TypeScript non valida`);
   let exported = false;

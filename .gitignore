@@ -44,3 +44,6 @@ yarn-error.log*
 
 # Local SEO audit cache
 .seo-cache/
+
+# Generated after Next builds for authenticated sandbox asset loading.
+/public/proposal-preload.json

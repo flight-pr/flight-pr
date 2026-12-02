@@ -18,6 +18,9 @@ export interface ProposalProviders {
   production(sha: string): Promise<Deployment | null>;
   publicReady(slug: string, digest: string, sha: string): Promise<boolean>;
 }
+export function normalizeDeployment(value: Deployment & { uid?: string; state?: string; project?: { id?: string } }): Deployment {
+  return { ...value, id: value.id || value.uid || "", readyState: value.readyState || value.state || "QUEUED", projectId: value.projectId || value.project?.id };
+}
 function scrub(text: string) {
   for (const [key, value] of Object.entries(process.env)) if (/secret|token|password|key/i.test(key) && value && value.length > 6) text = text.split(value).join("[redacted]");
   return text.replace(/(?:Bearer\s+|gh[pousr]_|github_pat_)[a-zA-Z0-9_\-.]+/g, "[redacted]").slice(-12000);
@@ -39,7 +42,7 @@ export class RemoteProposalProviders implements ProposalProviders {
     if (repo.full_name !== PROPOSAL_REPOSITORY || repo.default_branch !== "main") throw new ApiError(503, "Repository o branch predefinito inatteso.");
     const project = await this.request<{ id: string; link?: { repoId?: number; type?: string }; ssoProtection?: { deploymentType: string } }>("vercel", `/v9/projects/${PROPOSAL_PROJECT}`);
     if (project.id !== PROPOSAL_PROJECT || project.link?.type !== "github" || Number(project.link.repoId) !== repo.id) throw new ApiError(503, "La connessione GitHub–Vercel non corrisponde al repository Flight P.R.");
-    if (!project.ssoProtection?.deploymentType) throw new ApiError(503, "Le anteprime Vercel devono avere Deployment Protection attiva.");
+    if (!["all", "all_except_custom_domains", "prod_deployment_urls_and_all_previews"].includes(project.ssoProtection?.deploymentType || "")) throw new ApiError(503, "Le anteprime Vercel devono avere Deployment Protection attiva.");
     const sha = await this.head("main");
     const commit = await this.request<{ tree: { sha: string } }>("github", `/git/commits/${sha}`);
     const tree = await this.request<{ truncated: boolean; tree: { path: string }[] }>("github", `/git/trees/${commit.tree.sha}?recursive=1`);
@@ -65,7 +68,7 @@ export class RemoteProposalProviders implements ProposalProviders {
   }
   private async deployments(sha: string, branch: string, production: boolean) {
     const result = await this.request<{ deployments: Deployment[] }>("vercel", `/v6/deployments?projectId=${PROPOSAL_PROJECT}&sha=${sha}&branch=${encodeURIComponent(branch)}&limit=20`);
-    return result.deployments.find((d) => (d.target === "production") === production && (d.meta?.githubCommitSha || d.gitSource?.sha) === sha) || null;
+    return result.deployments.map(normalizeDeployment).find((d) => (d.target === "production") === production && (d.meta?.githubCommitSha || d.gitSource?.sha) === sha) || null;
   }
   preview(sha: string, branch: string) { return this.deployments(sha, branch, false); }
   production(sha: string) { return this.deployments(sha, "main", true); }
@@ -84,7 +87,7 @@ export class RemoteProposalProviders implements ProposalProviders {
   }
   async publish(sha: string) { await this.request("github", "/git/refs/heads/main", "PATCH", { sha, force: false }); }
   async publicReady(slug: string, digest: string, sha: string) {
-    const deployment = await this.request<Deployment>("vercel", "/v13/deployments/app.flightpr.it");
+    const deployment = normalizeDeployment(await this.request<Deployment>("vercel", "/v13/deployments/app.flightpr.it"));
     if (deployment.projectId !== PROPOSAL_PROJECT || (deployment.meta?.githubCommitSha || deployment.gitSource?.sha) !== sha || deployment.readyState !== "READY") return false;
     const response = await fetch(`https://app.flightpr.it/${slug}`, { redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(10000) });
     const html = await response.text();
