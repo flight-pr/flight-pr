@@ -7,7 +7,7 @@ export function CodeProposalFrame({ slug, title, digest }: { slug: string; title
   useEffect(() => {
     const controller = new AbortController();
     async function preload() {
-      if (["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) { setReady(true); return; }
+      if (!window.location.hostname.endsWith(".vercel.app")) { setReady(true); return; }
       // Same-origin parent requests carry Vercel authentication. The opaque canvas
       // then uses these immutable cached resources without receiving any credentials.
       const response = await fetch("/proposal-preload.json", { cache: "no-store", signal: controller.signal });

@@ -68,7 +68,7 @@ export class RemoteProposalProviders implements ProposalProviders {
   }
   private async deployments(sha: string, branch: string, production: boolean) {
     const result = await this.request<{ deployments: Deployment[] }>("vercel", `/v6/deployments?projectId=${PROPOSAL_PROJECT}&sha=${sha}&branch=${encodeURIComponent(branch)}&limit=20`);
-    return result.deployments.map(normalizeDeployment).find((d) => (d.target === "production") === production && (d.meta?.githubCommitSha || d.gitSource?.sha) === sha) || null;
+    return result.deployments.map(normalizeDeployment).find((d) => (d.target === "production") === production && (d.meta?.githubCommitRef || d.gitSource?.ref) === branch && (d.meta?.githubCommitSha || d.gitSource?.sha) === sha) || null;
   }
   preview(sha: string, branch: string) { return this.deployments(sha, branch, false); }
   production(sha: string) { return this.deployments(sha, "main", true); }

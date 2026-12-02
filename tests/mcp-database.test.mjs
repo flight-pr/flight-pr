@@ -107,7 +107,7 @@ test("PostgreSQL rate limits persist across requests and isolate clients", async
 
 test("code proposals migration protects drafts and reserves slugs across the separate archives", async () => {
   await db.exec('create table public.landing_pages(id uuid primary key default gen_random_uuid(), slug text unique)');
-  await db.exec(await readFile(new URL('../supabase/migrations/20261202231610_code_proposals.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../supabase/migrations/20261202234215_code_proposals.sql', import.meta.url), 'utf8'));
   await db.query("insert into public.code_proposals(slug,title,created_by) values('reserved-proposal','Demo',$1)",[staff]);
   await assert.rejects(db.query("insert into public.site_pages(slug,draft) values('reserved-proposal','{}')"), /Slug reserved/);
   await assert.rejects(db.query("insert into public.landing_pages(slug) values('reserved-proposal')"), /Slug reserved/);
