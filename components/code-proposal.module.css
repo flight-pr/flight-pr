@@ -1,0 +1,6 @@
+.frame { margin: 0; background: #fff; height: 100svh; display: flex; flex-direction: column; }
+.banner { display: flex; gap: 12px 30px; flex-wrap: wrap; align-items: center; justify-content: center; padding: 12px 20px; background: #151a16; color: #fff; font: 13px/1.5 system-ui; }
+.banner span { color: #e0e5df; }
+.frame iframe { display: block; border: 0; width: 100%; flex: 1; min-height: 0; }
+.notice { position: fixed; bottom: 20px; left: 20px; right: 20px; z-index: 9999; background: #151a16; color: #fff; border: 1px solid #fff; padding: 18px; font: 15px/1.5 system-ui; }
+.notice button { margin-left: 20px; border: 0; background: transparent; color: #fff; cursor: pointer; font-size: 24px; }

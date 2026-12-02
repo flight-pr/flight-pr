@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { isCodeProposal } from "@/lib/code-proposals/registry";
 
 // First-level paths owned by code or infrastructure cannot be claimed by the CMS.
 export const reservedPageSlugs = ["api", "intranet", "lp", "t", "portfolio", "matrimoni", "contatti", "privacy", "cookie-policy", "chi-siamo", "eventi", "veronica", "elimua", "manzone", "private-robots", "media", "mcp", "login", "activate", "pages", "signin-with-chatgpt", "signout-with-chatgpt", "callback"];
 export const pageSlugSchema = z.string().min(3).max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-  .refine((value) => !reservedPageSlugs.includes(value), "Questo percorso è riservato al sito esistente.");
+  .refine((value) => !reservedPageSlugs.includes(value) && value !== "proposal-canvas" && !isCodeProposal(value), "Questo percorso è riservato al sito esistente.");
 const text = (max: number) => z.string().trim().max(max);
 export const pageLinkSchema = text(2000).refine((value) => {
   // eslint-disable-next-line no-control-regex -- Block URL parsing ambiguities and unsafe schemes.

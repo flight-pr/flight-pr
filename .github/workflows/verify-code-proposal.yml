@@ -1,0 +1,51 @@
+name: Verify code proposal
+run-name: proposal:${{ inputs.proposal_id }}:${{ inputs.commit }}:${{ inputs.deployment_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      proposal_id:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
+      slug:
+        required: true
+        type: string
+      deployment_id:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: proposal-verification
+    steps:
+      # Always run the trusted verifier on main, never checkout/execute candidate code.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/verify-code-proposal.mjs
+        env:
+          PROPOSAL_ID: ${{ inputs.proposal_id }}
+          PROPOSAL_COMMIT: ${{ inputs.commit }}
+          PROPOSAL_SLUG: ${{ inputs.slug }}
+          PROPOSAL_DEPLOYMENT: ${{ inputs.deployment_id }}
+          PROPOSALS_VERCEL_TOKEN: ${{ secrets.PROPOSALS_VERCEL_TOKEN }}
+          PROPOSALS_VERCEL_BYPASS: ${{ secrets.PROPOSALS_VERCEL_BYPASS }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proposal-verification
+          path: artifacts/proposal-verification/
+          retention-days: 14

@@ -1,4 +1,4 @@
-export const MCP_SCOPES = ["pages:read", "pages:write", "pages:publish", "landings:read", "landings:write", "landings:publish"] as const;
+export const MCP_SCOPES = ["pages:read", "pages:write", "pages:publish", "landings:read", "landings:write", "landings:publish", "proposals:read", "proposals:write", "proposals:publish"] as const;
 export type McpScope = typeof MCP_SCOPES[number];
 export function mcpConfig() {
   if (process.env.MCP_ENABLED !== "true") throw new Error("MCP_DISABLED");
