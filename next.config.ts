@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import codeProposals from "./data/code-proposals.json";
 
 const assetOrigin = new URL(process.env.SITE_ASSETS_URL || "https://drive.flightpr.it");
 const nextConfig: NextConfig = {
@@ -25,7 +26,23 @@ const nextConfig: NextConfig = {
       // Origin without sending the OAuth URL's path/query as its Referer.
       source: "/api/mcp/oauth/authorize",
       headers: [{ key: "Referrer-Policy", value: "strict-origin" }],
-    }];
+    }, {
+      source: "/proposal-canvas/:slug",
+      headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        { key: "Content-Security-Policy", value: `sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' ${assetOrigin.origin} data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'` },
+      ],
+    }, {
+      source: "/media/proposals/:path*",
+      has: [{ type: "host" as const, value: ".*\\.vercel\\.app" }],
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    }, {
+      source: "/_next/static/:path*",
+      headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+    }, ...codeProposals.map((entry: { slug: string }) => ({
+      source: `/${entry.slug}`,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'" }],
+    }))];
   },
 };
 

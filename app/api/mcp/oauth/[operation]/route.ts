@@ -32,7 +32,7 @@ export async function GET(request: Request, context: Context) {
     }
     const nonce = randomToken();
     const signed = signConsent({ request: authorization, user: staff.user.id, nonce, exp: Date.now() + 600000 }, config.secret);
-    const labels: Record<string, string> = { "pages:read": "Leggere le pagine e le bozze del sito principale", "pages:write": "Creare e modificare le bozze del sito principale", "pages:publish": "Pubblicare e ritirare le pagine del sito principale", "landings:read": "Leggere le Proposte web e le bozze su app.flightpr.it", "landings:write": "Creare e modificare le bozze delle Proposte web", "landings:publish": "Pubblicare e ritirare le Proposte web su app.flightpr.it" };
+    const labels: Record<string, string> = { "proposals:read": "Leggere le proposte Next.js e gli esiti delle build", "proposals:write": "Preparare codice, caricare immagini e verificare anteprime protette", "proposals:publish": "Pubblicare su app.flightpr.it esclusivamente il commit verificato", "pages:read": "Leggere le pagine e le bozze del sito principale", "pages:write": "Creare e modificare le bozze del sito principale", "pages:publish": "Pubblicare e ritirare le pagine del sito principale", "landings:read": "Leggere le Proposte web e le bozze su app.flightpr.it", "landings:write": "Creare e modificare le bozze delle Proposte web", "landings:publish": "Pubblicare e ritirare le Proposte web su app.flightpr.it" };
     const permissions = authorization.scope.split(" ").map((scope) => `<li>${escape(labels[scope])}</li>`).join("");
     // Chrome applies form-action to redirects after a form POST too. The
     // callback was already checked against this client's exact allowlist.

@@ -7,16 +7,17 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/proposal-preload-manifest.mjs",
     "start": "next start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:intranet && npm run test:mcp && npm run test:mcp:db",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:intranet && npm run test:mcp && npm run test:mcp:db && npm run test:proposals",
     "test:intranet": "node --import tsx --test tests/intranet-validation.test.ts tests/intranet-quote.test.ts tests/intranet-transfer-token.test.ts tests/intranet-domains.test.ts tests/intranet-media.test.ts tests/portfolio.test.ts tests/contact-request.test.ts",
     "test:intranet:integration": "node tests/support/run-intranet-tests.mjs",
     "test:mcp": "node --import tsx --test tests/site-pages.test.ts",
     "test:mcp:db": "node --test tests/mcp-database.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "image:prepare": "node scripts/prepare-image.mjs",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "test:proposals": "node --import ./tests/support/server-only-loader.mjs --import tsx --test tests/code-proposals.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1156.0",
@@ -30,9 +31,11 @@
     "lucide-react": "^1.45.0",
     "next": "16.4.6",
     "pdf-lib": "^1.17.1",
+    "postcss": "^8.5.23",
     "react": "^19.2.9",
     "react-dom": "^19.2.9",
     "sharp": "^0.35.5",
+    "typescript": "^5.9.3",
     "unzipit": "^2.1.1",
     "zod": "^4.6.7"
   },
@@ -41,6 +44,7 @@
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "9.39.4",
     "@next/eslint-plugin-next": "^16.4.3",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
@@ -57,7 +61,6 @@
     "react-server-dom-webpack": "^19.2.9",
     "tailwindcss": "4.2.1",
     "tsx": "^4.23.15",
-    "typescript": "5.9.3",
     "typescript-eslint": "8.59.3",
     "vinext": "1.0.0-beta.2",
     "vite": "8.0.13",

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { media } from "@/data/media";
 import { usePageTransition } from "./use-page-transition";
 import { FloatingWhatsApp } from "./floating-whatsapp";
+import { isCodeProposal } from "@/lib/code-proposals/registry";
 const nav = [["Home", "/"], ["Matrimoni", "/matrimoni"], ["Portfolio", "/portfolio"]];
 const contactNav = ["Parliamone", "/contatti"];
 export function Navbar({ baseUrl = "", embedded = false }: { baseUrl?: string; embedded?: boolean } = {}) {
@@ -30,6 +31,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   // Client landing pages already ship their own floating contact button.
   const privateArea = ["intranet", "t", "elimua", "manzone", "veronica", "lp"].includes(segments[0]) || /^\/(?:intranet|t|elimua|manzone|veronica|lp)(?:\/|$)/.test(pathname);
   const whatsapp = privateArea ? null : <FloatingWhatsApp contactPage={pathname === "/contatti"}/>;
+  if (isCodeProposal(pathname.split("/")[1]) || pathname.startsWith("/proposal-canvas/")) return <>{children}</>;
   if (["intranet", "t", "lp", "veronica", "elimua", "manzone", "contatti"].includes(segments[0]) || ["/intranet", "/t/", "/lp/", "/veronica/", "/elimua/", "/manzone/", "/contatti"].some((path) => pathname === path || pathname?.startsWith(path.endsWith("/") ? path : `${path}/`))) return <>{children}{whatsapp}</>;
   return <><Navbar />{children}<Footer />{whatsapp}{process.env.NODE_ENV === "development" && <Agentation className="site-annotation-toolbar" endpoint="http://localhost:4747" />}</>;
 }
