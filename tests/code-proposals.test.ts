@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { validatePackage, integrationFiles } from "../lib/code-proposals/package";
 import { CodeProposalService } from "../lib/code-proposals/service";
-import { normalizeDeployment, type ProposalProviders, type Deployment } from "../lib/code-proposals/providers";
+import { RemoteProposalProviders, normalizeDeployment, type ProposalProviders, type Deployment } from "../lib/code-proposals/providers";
 import { parseScopes } from "../lib/mcp/config";
 import { domainRoute } from "../lib/domain-routing";
 import robots from "../app/robots";
@@ -87,4 +87,26 @@ test("registered proposals route on app and protected preview only, robots exclu
 test("Vercel responses normalize uid/state and nested project identity", () => {
  const deployment=normalizeDeployment({uid:"dpl_example",state:"READY",url:"preview.vercel.app",project:{id:"project"}} as Deployment & {uid:string;state:string;project:{id:string}});
  assert.equal(deployment.id,"dpl_example");assert.equal(deployment.readyState,"READY");assert.equal(deployment.projectId,"project");
+});
+
+test("prepare cannot overwrite a concurrently started publication", async () => {
+ const {f,proposal}=await prepared();await f.service.verify(proposal.id,sha);await f.service.preview(proposal.id);
+ const original=f.providers.main;
+ f.providers.main=async()=>{f.rows.code_proposals[0].state="publishing";return original();};
+ await assert.rejects(f.service.prepare({id:proposal.id,expected_version:2,files}),/modificata/);
+ assert.equal(f.rows.code_proposals[0].state,"publishing");
+});
+test("remote Vercel adapter selects only the matching preview branch and commit", async () => {
+ const original=globalThis.fetch, token=process.env.PROPOSALS_VERCEL_TOKEN;process.env.PROPOSALS_VERCEL_TOKEN="fixture-only-token";
+ globalThis.fetch=async input=>{
+  const url=String(input);assert(url.includes("projectId=prj_zIaAud7og1m65zIkM3EsGfwDDTDI"));
+  return Response.json({deployments:[
+   {uid:"wrong-branch",state:"READY",meta:{githubCommitSha:sha,githubCommitRef:"another"}},
+   {uid:"wrong-sha",state:"READY",meta:{githubCommitSha:base,githubCommitRef:"proposal/test"}},
+   {uid:"production",state:"READY",target:"production",meta:{githubCommitSha:sha,githubCommitRef:"proposal/test"}},
+   {uid:"correct",url:"preview.vercel.app",state:"READY",meta:{githubCommitSha:sha,githubCommitRef:"proposal/test"}}
+  ]});
+ };
+ try { const result=await new RemoteProposalProviders().preview(sha,"proposal/test");assert.equal(result?.id,"correct");assert.equal(result?.readyState,"READY"); }
+ finally {globalThis.fetch=original;if(token===undefined)delete process.env.PROPOSALS_VERCEL_TOKEN;else process.env.PROPOSALS_VERCEL_TOKEN=token;}
 });

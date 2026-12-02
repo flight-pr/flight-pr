@@ -39,6 +39,7 @@ try {
     });
     assert(state.images.every(img => img.ok), `Broken images: ${JSON.stringify(state.images.filter(img => !img.ok))}`);
     assert(state.width <= state.viewport + 2, 'Horizontal overflow on proposal');
+    await page.screenshot({ path: `${dir}/${viewport.width}-hero.png`, fullPage: true });
     const links = frame.locator('[data-proposal-content] a[href^="#"]');
     for (let i = 0; i < Math.min(await links.count(), 12); i++) {
       const link = links.nth(i), href = await link.getAttribute('href');
@@ -47,7 +48,7 @@ try {
       if (await link.isVisible()) { await link.click(); assert.equal(new URL(page.url()).pathname, `/${slug}`); }
     }
     await frame.locator('[data-proposal-content]').evaluate(root => {
-      const form = document.createElement('form'); form.method = 'POST'; root.appendChild(form); form.requestSubmit(); form.remove();
+      const form = document.createElement('form'); form.method = 'POST'; root.appendChild(form); form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); form.remove();
     });
     await frame.getByRole('status').filter({ hasText: 'nessuna richiesta' }).waitFor();
     await frame.getByRole('button', { name: 'Chiudi avviso' }).click();
