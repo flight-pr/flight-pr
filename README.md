@@ -129,4 +129,4 @@ client code and source control.
 
 ## Flight P.R. MCP
 
-Per creare e gestire nuove pagine del sito da ChatGPT Work, vedere [configurazione e collegamento MCP](docs/mcp-flight-pr.md).
+Per creare e gestire Proposte web su `app.flightpr.it` e nuove pagine del sito principale da ChatGPT Work, vedere [configurazione e collegamento MCP](docs/mcp-flight-pr.md).

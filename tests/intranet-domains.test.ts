@@ -19,6 +19,7 @@ test("production surfaces route to the existing protected pages", () => {
   assert.equal(domainRoute("app.flightpr.it", "/api/mcp").kind, "deny");
   assert.deepEqual(domainRoute("dash.flightpr.it", "/pages"), { kind: "rewrite", path: "/intranet/pages" });
   assert.deepEqual(domainRoute("dash.flightpr.it", "/pages/11111111-1111-4111-8111-111111111111"), { kind: "rewrite", path: "/intranet/pages/11111111-1111-4111-8111-111111111111" });
+  assert.deepEqual(domainRoute("dash.flightpr.it", "/landings/11111111-1111-4111-8111-111111111111"), { kind: "rewrite", path: "/intranet/landings/11111111-1111-4111-8111-111111111111" });
 });
 test("sharing URLs use public subdomains and preserve local previews", () => {
   assert.equal(publicLandingUrl("villa-aurora"), "https://app.flightpr.it/villa-aurora");

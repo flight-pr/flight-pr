@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { createServerClient } from "@supabase/ssr";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { request as httpRequest } from "node:http";
 import { TEST_PASSWORD, STAFF_ID } from "./support/supabase-mock.mjs";
 
 const base = process.env.INTRANET_TEST_URL;
@@ -17,6 +18,9 @@ let app;
 let tokens;
 let sdk;
 let page;
+let proposalSdk;
+let proposal;
+const proposalInput = { title: "Proposta web officina", slug: "proposta-officina-mcp", heading: "Officina di prova", description: "La prima presentazione della proposta.", image_url: "https://drive.flightpr.it/media/home/about-new.webp", cta_label: "Parliamo del progetto", cta_url: "#contatti", accent: "#112233", offerings: [{ title: "Servizio dimostrativo", description: "Informazioni fittizie di test." }] };
 const content = { title: "Eventi aziendali Roma", description: "Raccontiamo il tuo evento con foto e video.", heading: "Un evento da ricordare.", intro: "Una storia condivisa.", sections: [{ type: "text", heading: "Il nostro approccio", body: "Foto e video per la tua impresa.\n<script>alert('unsafe')</script>" }, { type: "cta", heading: "Parliamone", label: "Contattaci", href: "/contatti" }] };
 async function postForm(path, values, headers = {}) { return fetch(`${base}${path}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", ...headers }, body: new URLSearchParams(values), redirect: "manual" }); }
 async function mockPatch(table, id, body) {
@@ -49,6 +53,20 @@ async function connect(access) {
   const client = new Client({ name: "flight-pr-integration", version: "1.0.0" });
   await client.connect(new StreamableHTTPClientTransport(new URL(resource), { requestInit: { headers: { Authorization: `Bearer ${access}` } } }));
   return client;
+}
+function hosted(host, path) {
+  return new Promise((resolve, reject) => {
+    const request = httpRequest(`${base}${path}`, { headers: { Host: host } }, (response) => {
+      const chunks = []; response.on("data", (chunk) => chunks.push(chunk));
+      response.on("end", () => resolve(new Response(Buffer.concat(chunks), { status: response.statusCode, headers: response.headers })));
+    }); request.on("error", reject); request.end();
+  });
+}
+async function proposalConnection(scopes) {
+  const flow = await authorize(scopes); const approved = await approve(flow);
+  const code = new URL(approved.headers.get("location")).searchParams.get("code");
+  const response = await postForm("/api/mcp/oauth/token", { grant_type: "authorization_code", client_id: app.client_id, code, code_verifier: flow.verifier, redirect_uri: callback, resource });
+  assert.equal(response.status, 200); return connect((await response.json()).access_token);
 }
 
 integration("MCP publishes discoverable OAuth metadata and refuses anonymous or cross-origin requests", async () => {
@@ -90,7 +108,7 @@ integration("OAuth binds single-use codes to PKCE, client and resource", async (
   assert.equal((await postForm("/api/mcp/oauth/token", params)).status, 400);
   const get = await fetch(resource, { headers: { Authorization: `Bearer ${tokens.access_token}` } }); assert.equal(get.status, 405);
   sdk = await connect(tokens.access_token);
-  const { tools } = await sdk.listTools(); assert.equal(tools.length, 7);
+  const { tools } = await sdk.listTools(); assert.equal(tools.length, 14);
   const publish = tools.find((tool) => tool.name === "flight_publish_page"); assert.equal(publish.annotations.readOnlyHint, false); assert.equal(publish.annotations.destructiveHint, true);
   const structure = await sdk.callTool({ name: "flight_describe_pages", arguments: {} }); assert.ok(structure.structuredContent.content_schema);
 });
@@ -153,4 +171,55 @@ integration("OAuth enforces scopes, rotates refresh tokens and rejects suspended
   assert.equal((await fetch(resource, { headers: { Authorization: `Bearer ${expiresTokens.access_token}` } })).status, 401);
   assert.equal((await fetch(resource, { headers: { Authorization: `Bearer ${readOnly.access_token}` } })).status, 401);
   await sdk.close();
+});
+
+integration("landing-only OAuth creates and rereads private proposals in the existing landing archive", async () => {
+  proposalSdk = await proposalConnection("landings:read landings:write");
+  const structure = await proposalSdk.callTool({ name: "flight_describe_landings", arguments: {} });
+  assert.equal(structure.structuredContent.public_origin, "https://app.flightpr.it"); assert.equal(structure.structuredContent.noindex, true);
+  const wrongSystem = await proposalSdk.callTool({ name: "flight_create_page", arguments: { slug: "wrong-system", content } }); assert.equal(wrongSystem.isError, true);
+  const reserved = await proposalSdk.callTool({ name: "flight_create_landing", arguments: { ...proposalInput, slug: "veronica" } }); assert.equal(reserved.isError, true);
+  for (const extra of [{ template: "location" }, { status: "published" }, { image_url: "javascript:alert(1)" }]) assert.equal((await proposalSdk.callTool({ name: "flight_create_landing", arguments: { ...proposalInput, ...extra } })).isError, true);
+  const created = await proposalSdk.callTool({ name: "flight_create_landing", arguments: proposalInput });
+  assert.ok(!created.isError, JSON.stringify(created)); proposal = created.structuredContent.landing;
+  assert.equal(proposal.template, "attivita"); assert.equal(proposal.status, "draft"); assert.equal(proposal.public_url, `https://app.flightpr.it/${proposal.slug}`); assert.equal(proposal.in_sitemap, false);
+  const fetched = await proposalSdk.callTool({ name: "flight_get_landing", arguments: { id: proposal.id } }); assert.equal(fetched.structuredContent.landing.description, proposalInput.description);
+  const list = await proposalSdk.callTool({ name: "flight_list_landings", arguments: {} }); assert.ok(list.structuredContent.landings.some((landing) => landing.id === proposal.id));
+  const staffList = await (await fetch(`${base}/api/intranet/landings`, { headers: { Cookie: staffCookie } })).json(); assert.ok(staffList.some((landing) => landing.id === proposal.id));
+  assert.equal((await hosted("app.flightpr.it", `/${proposal.slug}`)).status, 404);
+  assert.equal((await hosted("flightpr.it", `/${proposal.slug}`)).status, 404);
+  const preview = await fetch(`${base}/intranet/landings/${proposal.id}`, { headers: { Cookie: staffCookie } }); assert.equal(preview.status, 200); const html = await preview.text(); assert.ok(html.includes(proposal.heading)); assert.match(html, /name="robots" content="noindex, nofollow"/);
+  const anonymousPreview = await fetch(`${base}/intranet/landings/${proposal.id}`, { redirect: "manual" }); assert.ok(anonymousPreview.status >= 300 && anonymousPreview.status < 400); assert.match(anonymousPreview.headers.get("location"), /login/);
+  const forbidden = await proposalSdk.callTool({ name: "flight_publish_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at } }); assert.equal(forbidden.isError, true); assert.match(forbidden._meta["mcp/www_authenticate"][0], /landings:publish/);
+  const unknown = await proposalSdk.callTool({ name: "flight_update_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at, changes: { status: "published" } } }); assert.equal(unknown.isError, true);
+  const originalTimestamp = proposal.updated_at;
+  const edit = await proposalSdk.callTool({ name: "flight_update_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at, changes: { description: "Presentazione aggiornata prima della pubblicazione." } } }); assert.ok(!edit.isError, JSON.stringify(edit)); proposal = edit.structuredContent.landing;
+  assert.equal(proposal.cta_label, proposalInput.cta_label); assert.equal(proposal.image_url, proposalInput.image_url); assert.equal(proposal.accent, proposalInput.accent); assert.deepEqual(proposal.offerings, proposalInput.offerings);
+  const stale = await proposalSdk.callTool({ name: "flight_update_landing", arguments: { id: proposal.id, expected_updated_at: originalTimestamp, changes: { description: "Modifica superata" } } }); assert.equal(stale.structuredContent.status, 409);
+  await proposalSdk.close();
+});
+
+integration("proposals publish exclusively on the landing host with noindex and no sitemap entry", async () => {
+  proposalSdk = await proposalConnection("landings:read landings:write landings:publish");
+  const published = await proposalSdk.callTool({ name: "flight_publish_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at } }); assert.ok(!published.isError, JSON.stringify(published)); proposal = published.structuredContent.landing;
+  const response = await hosted("app.flightpr.it", `/${proposal.slug}`); assert.equal(response.status, 200);
+  const html = await response.text(); assert.ok(html.includes(proposal.description)); assert.match(html, /name="robots" content="noindex, nofollow"/); assert.ok(html.includes(`href="https://app.flightpr.it/${proposal.slug}"`)); assert.ok(html.includes("DEMO"));
+  assert.equal((await hosted("flightpr.it", `/${proposal.slug}`)).status, 404);
+  const legacy = await hosted("flightpr.it", `/lp/${proposal.slug}`); assert.equal(legacy.status, 308); assert.equal(legacy.headers.get("location"), proposal.public_url);
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text(); assert.ok(!sitemap.includes(proposal.slug)); assert.ok(!sitemap.includes("https://app.flightpr.it/"));
+  const blocked = await proposalSdk.callTool({ name: "flight_update_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at, changes: { description: "Non pubblicare questa modifica" } } }); assert.equal(blocked.structuredContent.status, 409);
+  assert.ok((await (await hosted("app.flightpr.it", `/${proposal.slug}`)).text()).includes(proposal.description));
+});
+
+integration("proposal withdrawal, staff-editor conflicts and template isolation preserve the existing workflow", async () => {
+  const withdrawn = await proposalSdk.callTool({ name: "flight_unpublish_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at } }); assert.ok(!withdrawn.isError); proposal = withdrawn.structuredContent.landing;
+  assert.equal(proposal.status, "draft"); assert.equal((await hosted("app.flightpr.it", `/${proposal.slug}`)).status, 404);
+  const data = Object.fromEntries(Object.entries(proposal).filter(([key]) => !["id", "created_at", "updated_at", "public_url", "preview_url", "noindex", "in_sitemap"].includes(key)));
+  const edit = await fetch(`${base}/api/intranet/landings?id=${proposal.id}`, { method: "PATCH", headers: { Cookie: staffCookie, Origin: base, "Content-Type": "application/json" }, body: JSON.stringify({ ...data, description: "Modifica fatta dall’editor staff." }) }); assert.equal(edit.status, 200);
+  const conflict = await proposalSdk.callTool({ name: "flight_publish_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at } }); assert.equal(conflict.structuredContent.status, 409);
+  const fetched = await proposalSdk.callTool({ name: "flight_get_landing", arguments: { id: proposal.id } }); proposal = fetched.structuredContent.landing; assert.equal(proposal.description, "Modifica fatta dall’editor staff.");
+  const patch = await proposalSdk.callTool({ name: "flight_update_landing", arguments: { id: proposal.id, expected_updated_at: proposal.updated_at, changes: { hero_subtitle: "Ultima bozza verificata" } } }); assert.ok(!patch.isError, JSON.stringify(patch));
+  const locationResponse = await fetch(`${base}/api/intranet/landings`, { method: "POST", headers: { Cookie: staffCookie, Origin: base, "Content-Type": "application/json" }, body: JSON.stringify({ ...data, slug: "location-isolata-mcp", template: "location" }) }); assert.equal(locationResponse.status, 201); const location = await locationResponse.json();
+  assert.equal((await proposalSdk.callTool({ name: "flight_get_landing", arguments: { id: location.id } })).structuredContent.status, 404);
+  await proposalSdk.close();
 });

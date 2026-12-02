@@ -1,13 +1,32 @@
 # Flight P.R. — MCP per ChatGPT Work
 
-Il progetto include un server MCP remoto Streamable HTTP, integrato in Next.js e utilizzabile da ChatGPT Work per creare nuove pagine su `https://flightpr.it/<slug>`. L’autenticazione usa gli account staff Supabase già esistenti, con consenso OAuth, PKCE S256 e registrazione dinamica dei client (DCR). Non servono chiavi OpenAI né un processo MCP separato.
+Il progetto include un server MCP remoto Streamable HTTP, integrato in Next.js, per due flussi separati: **Proposte web e DEMO su `https://app.flightpr.it/<slug>`** e nuove pagine del sito principale su `https://flightpr.it/<slug>`. Entrambi usano lo stesso endpoint MCP `https://flightpr.it/api/mcp`; il dominio dell’endpoint non determina il dominio delle pagine generate. L’autenticazione usa gli account staff Supabase già esistenti, con consenso OAuth, PKCE S256 e registrazione dinamica dei client (DCR). Non servono chiavi OpenAI né un processo MCP separato.
 
 Il codice e la migrazione sono pronti nel repository. Questo intervento **non applica la migrazione al database remoto, non modifica le variabili Vercel e non pubblica un deployment**. La connessione in ChatGPT richiede prima l’attivazione descritta sotto.
+
+## Proposte web su app.flightpr.it
+
+Per una Proposta web usare **`flight_describe_landings`, `flight_create_landing`, `flight_get_landing` e gli altri strumenti `*_landing`**. Scrivono nella tabella `landing_pages`, la stessa dell’editor **Landing pages** dell’area staff. Non creano record nel CMS del sito principale.
+
+Il template è sempre **Attività**, che include il banner DEMO Flight P.R. e `noindex, nofollow`. Lo strumento non accetta un template diverso né uno stato di pubblicazione nella creazione o nell’aggiornamento: la nuova proposta nasce in bozza, il suo URL pubblico risponde `404` e l’anteprima è visibile solo allo staff. La pubblicazione è separata e produce un URL `https://app.flightpr.it/<slug>`, escluso dalla sitemap. I percorsi principali `/veronica`, `/elimua`, `/manzone` e gli altri percorsi riservati non possono essere sovrascritti.
+
+Le Proposte web riusano lo schema e il rendering delle landing esistenti: titolo, hero, presentazione, fotografie, servizi, gallery, approfondimento, FAQ, contatti e inviti all’azione. Gli strumenti di descrizione restituiscono lo schema completo e alcuni URL di immagini utilizzabili. L’estensione landing non richiede una nuova migrazione SQL; richiede che siano già presenti le migrazioni intranet/landing e, per l’autenticazione MCP, la migrazione OAuth indicata sotto.
+
+I permessi sono **`landings:read`, `landings:write`, `landings:publish`**. Un collegamento con soli scope `pages:*` non acquisisce automaticamente questi permessi: dopo il deploy aggiornare gli strumenti della connessione e autorizzare i nuovi scope OAuth. È possibile collegare solo gli scope `landings:*`, senza accesso al CMS principale. La prima richiesta anonima propone `landings:read`; scrittura e pubblicazione richiedono i rispettivi permessi aggiuntivi.
+
+L’archivio landing conserva una sola copia dei contenuti. Per evitare modifiche immediate e non richieste a una proposta online, `flight_update_landing` accetta solo bozze: per modificare una proposta pubblicata occorre chiedere prima il ritiro esplicito, poi aggiornare e ripubblicare. Ogni modifica o pubblicazione richiede `expected_updated_at`, ottenuto dall’ultima lettura, e controlla anche le modifiche concorrenti fatte nell’editor staff.
 
 ## Cosa può fare
 
 | Strumento | Permesso | Risultato |
 |---|---|---|
+| `flight_describe_landings` | `landings:read` | Schema e immagini per Proposte web su app.flightpr.it |
+| `flight_list_landings` | `landings:read` | Landing Attività esistenti, bozze e pubblicate |
+| `flight_get_landing` | `landings:read` | Contenuti, stato, timestamp e anteprima staff |
+| `flight_create_landing` | `landings:write` | Nuova Proposta web privata nello stesso archivio dell’intranet |
+| `flight_update_landing` | `landings:write` | Aggiornamento parziale di una bozza |
+| `flight_publish_landing` | `landings:publish` | Pubblicazione su app.flightpr.it, noindex ed esclusa dalla sitemap |
+| `flight_unpublish_landing` | `landings:publish` | Ritiro della proposta, conservandola in bozza |
 | `flight_describe_pages` | `pages:read` | Schema dei contenuti, immagini disponibili e percorsi riservati |
 | `flight_list_pages` | `pages:read` | Pagine CMS, stato e versione, con paginazione |
 | `flight_get_page` | `pages:read` | Bozza, copia pubblicata e URL di anteprima |
@@ -16,13 +35,13 @@ Il codice e la migrazione sono pronti nel repository. Questo intervento **non ap
 | `flight_publish_page` | `pages:publish` | Pubblicazione della bozza e aggiunta alla sitemap |
 | `flight_unpublish_page` | `pages:publish` | Ritiro dal sito, conservando la bozza |
 
-Tutti i collegamenti richiedono anche `pages:read`. È possibile autorizzare solo lettura, lettura e modifica, oppure anche pubblicazione. Gli strumenti dichiarano separatamente letture e scritture, compresi gli effetti della pubblicazione, per permettere al client di applicare i propri controlli.
+Ogni famiglia richiede il proprio scope di lettura: `landings:read` per le Proposte web, `pages:read` per il sito principale. È possibile autorizzare solo lettura, lettura e modifica, oppure anche pubblicazione, per una famiglia o per entrambe. Gli strumenti dichiarano separatamente letture e scritture, compresi gli effetti della pubblicazione, per permettere al client di applicare i propri controlli.
 
-Le pagine usano il layout Flight P.R., con navigazione e footer del sito, titolo e descrizione SEO, URL canonico, metadati social e dati strutturati WebPage. Le sezioni disponibili sono testo, immagine, gallery, servizi, FAQ e invito al contatto. Testi semplici e immagini già caricate nella libreria `/media`: nessuna esecuzione di codice fornito dal modello.
+Le pagine del CMS principale usano il layout Flight P.R., con navigazione e footer del sito, titolo e descrizione SEO, URL canonico, metadati social e dati strutturati WebPage. Le sezioni disponibili sono testo, immagine, gallery, servizi, FAQ e invito al contatto. Testi semplici e immagini già caricate nella libreria `/media`: nessuna esecuzione di codice fornito dal modello.
 
 La pubblicazione salva una copia separata dalla bozza. Modificare una pagina online non ne cambia il contenuto pubblico finché non viene pubblicata di nuovo. Ogni modifica richiede `expected_version`: una versione superata restituisce un conflitto, senza sovrascrivere il lavoro successivo. Lo slug resta immutabile. Un nome già usato restituisce un conflitto, senza creare duplicati.
 
-Questa versione gestisce nuove pagine CMS: le pagine principali già definite nel codice (`/`, `/matrimoni`, `/portfolio`, `/contatti`, ecc.) e le landing su `app.flightpr.it` restano nei rispettivi sistemi. Le pagine CMS entrano nella sitemap, ma il menu principale non viene modificato automaticamente.
+Gli strumenti `*_page` gestiscono nuove pagine CMS; le pagine principali già definite nel codice (`/`, `/matrimoni`, `/portfolio`, `/contatti`, ecc.) restano gestite nel codice. Gli strumenti `*_landing` gestiscono invece le Proposte web nel sistema landing esistente. Solo le pagine CMS principali entrano nella sitemap; il menu principale non viene modificato automaticamente.
 
 ## Attivazione in produzione
 
@@ -57,18 +76,26 @@ Per disattivare nuovi accessi e richieste MCP impostare `MCP_ENABLED=false` e ri
 Seguire la procedura OpenAI [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt):
 
 1. Aprire [Plugin di ChatGPT](https://chatgpt.com/plugins), selezionare **+ → Add custom MCP server**.
-2. Nome: **Flight P.R.**. Descrizione: **Crea, aggiorna e pubblica le pagine del sito Flight P.R.**.
+2. Nome: **Flight P.R. — Proposte web**. Descrizione: **Crea, aggiorna e pubblica Proposte web su app.flightpr.it e pagine del sito principale con permessi separati.**.
 3. Collegamento HTTP remoto: `https://flightpr.it/api/mcp`.
 4. Selezionare OAuth con registrazione dinamica del client; il server espone discovery e DCR. Non è previsto un client secret statico.
 5. Copiare l’esatto redirect URI mostrato nelle impostazioni della connessione e verificarlo in `MCP_REDIRECT_URIS`. Il valore predefinito è il callback stabile ChatGPT; se la connessione mostra un callback diverso, aggiungerlo all’elenco, separato da virgole, e ridistribuire. Non usare wildcard. Per client desktop sono accettati callback HTTP loopback esplicitamente autorizzati, con porta e percorso esatti.
 6. Completare **Create as a plugin**, avviare il collegamento e accedere con un account staff Flight P.R. attivo. La pagina Flight P.R. mostra applicazione, account, callback e permessi richiesti: approvare il collegamento per concederli.
-7. Aprire una nuova conversazione Work e selezionare **@Flight P.R.**. Verificare che siano disponibili i sette strumenti. La disponibilità della creazione di connessioni personalizzate dipende dalle impostazioni dell’account/workspace.
+7. Aprire una nuova conversazione Work e selezionare il collegamento Flight P.R. Verificare che siano disponibili i quattordici strumenti, compresi `flight_create_landing` e `flight_get_landing`. Per le Proposte web autorizzare `landings:read landings:write`, aggiungendo `landings:publish` solo se si desidera anche pubblicare e ritirare. La disponibilità della creazione di connessioni personalizzate dipende dalle impostazioni dell’account/workspace.
 
 OpenAI documenta OAuth, DCR, callback e scope in [Authentication](https://developers.openai.com/plugins/build/auth). Dopo modifiche agli strumenti o ai metadati, aggiornare la connessione con **Refresh** e riprovare in una nuova conversazione. Il collegamento nell’account ChatGPT non viene creato automaticamente dal codice di questo repository.
 
 ## Flusso di utilizzo
 
 Esempi di richieste da inviare con il collegamento attivo:
+
+> Crea una Proposta web in bozza per questa attività usando flight_describe_landings e flight_create_landing. Deve risiedere su app.flightpr.it, con banner DEMO, noindex e nessuna voce nella sitemap. Rileggila con flight_get_landing e mostrami il link di anteprima staff. Non pubblicarla.
+
+> Pubblica la Proposta web che abbiamo appena verificato, usando flight_publish_landing con il suo ultimo updated_at.
+
+> Ritira la Proposta web con flight_unpublish_landing, modifica la bozza e mostrala di nuovo prima di ripubblicarla.
+
+Per le pagine del sito principale, usare invece:
 
 > Crea una pagina in bozza per la fotografia degli eventi aziendali a Roma, con titolo, introduzione, servizi, FAQ e un pulsante verso /contatti. Usa lo stile Flight P.R. e mostrami il link di anteprima.
 
@@ -79,6 +106,8 @@ Esempi di richieste da inviare con il collegamento attivo:
 > Ritira questa pagina dal sito, conservando la bozza.
 
 L’anteprima è disponibile allo staff in **Pagine del sito** (`https://dash.flightpr.it/pages`), con link alla bozza e, quando esiste, alla versione pubblica. Il pubblico riceve `404` per una pagina non ancora pubblicata o ritirata. Nessun contenuto di bozza viene incluso nella sitemap o nella risposta della vista SQL pubblica.
+
+Le Proposte web sono visibili nell’editor **Landing pages** (`https://dash.flightpr.it/landings`). Il risultato MCP contiene inoltre un’anteprima staff diretta su `https://dash.flightpr.it/landings/<id>`. Il loro link pubblico rimane esclusivamente `https://app.flightpr.it/<slug>` e non viene aggiunto alla sitemap.
 
 Per revocare tutte le sessioni di un’applicazione per il proprio account: **Collegamenti ChatGPT → Revoca collegamento** (`https://dash.flightpr.it/mcp`). La sospensione o cancellazione di un account staff impedisce l’uso delle sue credenziali MCP.
 
@@ -103,7 +132,7 @@ npm run test:intranet:integration
 npm run build
 ```
 
-I test HTTP avviano un server Next e un servizio Supabase **fittizio su loopback**, con credenziali di test. Verificano OAuth, PKCE, consenso, scope, rotazione, riuso, revoca e sospensione; usano il client SDK MCP reale per leggere gli strumenti e creare/modificare/pubblicare/ritirare una pagina. Verificano anche URL pubblico, anteprima, testo HTML escapato e sitemap. Non inviano richieste al database di produzione.
+I test HTTP avviano un server Next e un servizio Supabase **fittizio su loopback**, con credenziali di test. Verificano OAuth, PKCE, consenso, scope, rotazione, riuso, revoca e sospensione; usano il client SDK MCP reale per leggere gli strumenti e creare/modificare/pubblicare/ritirare pagine e Proposte web. Per le landing verificano anche un token con soli scope `landings:*`, condivisione dell’archivio con l’editor staff, conflitti, URL sul dominio app, noindex, esclusione dalla sitemap e anteprima privata. Non inviano richieste al database di produzione.
 
 `test:mcp:db` usa PGlite (motore PostgreSQL in memoria) per applicare la migrazione reale e verificare RLS, privilegi per colonna, isolamento delle bozze, trigger di versione, transazioni dei token, revoca e limiti delle funzioni SQL. Il test inizializza una tabella staff minima per isolare la migrazione: il deploy deve comunque usare le migrazioni intranet complete del progetto.
 

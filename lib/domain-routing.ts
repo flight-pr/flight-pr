@@ -9,7 +9,7 @@ export function domainRoute(hostname: string, pathname: string): DomainRoute {
     if (pathname === "/robots.txt") return { kind: "rewrite", path: "/private-robots" };
     if (staticAsset || pathname.startsWith("/api/intranet/") || pathname === "/api/cron/transfers") return { kind: "next" };
     if (pathname === "/intranet" || pathname.startsWith("/intranet/")) return { kind: "redirect", origin: DASH_ORIGIN, path: pathname.slice(9) || "/" };
-    if (pathname === "/" || /^\/(?:login|activate|crm|transfers|landings|portfolio|requests|team|quote-settings|pages|mcp)\/?$/.test(pathname) || /^\/pages\/[a-f0-9-]{36}\/?$/.test(pathname)) return { kind: "rewrite", path: pathname === "/" ? "/intranet" : `/intranet${pathname}` };
+    if (pathname === "/" || /^\/(?:login|activate|crm|transfers|landings|portfolio|requests|team|quote-settings|pages|mcp)\/?$/.test(pathname) || /^\/(?:pages|landings)\/[a-f0-9-]{36}\/?$/.test(pathname)) return { kind: "rewrite", path: pathname === "/" ? "/intranet" : `/intranet${pathname}` };
     return { kind: "deny" };
   }
   if (host === "app.flightpr.it") {

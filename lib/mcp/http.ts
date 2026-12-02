@@ -22,7 +22,7 @@ export async function boundedBody(request: Request, max = 32768) {
   }
   return Buffer.concat(chunks).toString("utf8");
 }
-export function authChallenge(scope = "pages:read", error?: string) {
+export function authChallenge(scope = "landings:read", error?: string) {
   const config = mcpConfig();
   return `Bearer resource_metadata="${config.metadataUrl}", scope="${scope}"${error ? `, error="${error}"` : ""}`;
 }

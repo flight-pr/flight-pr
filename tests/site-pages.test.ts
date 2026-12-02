@@ -29,6 +29,9 @@ test("OAuth uses verified PKCE, signed expiring consent data and limited scopes"
   assert.throws(() => readConsent(token, "another-secret"));
   assert.equal(sameSecret("test", "test!"), false);
   assert.deepEqual(parseScopes("pages:read pages:write pages:read"), ["pages:read", "pages:write"]);
+  assert.deepEqual(parseScopes("landings:read landings:write"), ["landings:read", "landings:write"]);
+  assert.throws(() => parseScopes("pages:read landings:write"));
+  assert.throws(() => parseScopes("landings:read pages:publish"));
   for (const scope of ["", "admin", "pages:publish", "pages:read users:write"]) assert.throws(() => parseScopes(scope));
 });
 test("OAuth login returns only to the local consent endpoint", () => {

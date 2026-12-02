@@ -1,4 +1,4 @@
-export const MCP_SCOPES = ["pages:read", "pages:write", "pages:publish"] as const;
+export const MCP_SCOPES = ["pages:read", "pages:write", "pages:publish", "landings:read", "landings:write", "landings:publish"] as const;
 export type McpScope = typeof MCP_SCOPES[number];
 export function mcpConfig() {
   if (process.env.MCP_ENABLED !== "true") throw new Error("MCP_DISABLED");
@@ -27,6 +27,7 @@ export function mcpConfig() {
 }
 export function parseScopes(value: string) {
   const scopes = [...new Set(value.split(" ").filter(Boolean))];
-  if (!scopes.length || scopes.some((scope) => !(MCP_SCOPES as readonly string[]).includes(scope)) || !scopes.includes("pages:read")) throw new Error("invalid_scope");
+  if (!scopes.length || scopes.some((scope) => !(MCP_SCOPES as readonly string[]).includes(scope))) throw new Error("invalid_scope");
+  for (const scope of scopes) if (!scopes.includes(`${scope.split(":")[0]}:read`)) throw new Error("invalid_scope");
   return scopes as McpScope[];
 }
